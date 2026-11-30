@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Café La Bugambilia</title>
+<meta name="description" content="Consejos, cupón y contacto de Café La Bugambilia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ====== CAMBIA AQUÍ LOS COLORES DE CADA NEGOCIO ====== */
+  :root{
+    --principal:#7a2e4d;   /* color de la marca */
+    --acento:#f2b84b;      /* color del cupón y detalles */
+    --fondo:#fbf6f1;
+    --texto:#2a1f22;
+    --suave:#6e5f63;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.5;-webkit-font-smoothing:antialiased}
+  main{max-width:480px;margin:0 auto;padding:0 0 48px}
+  h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.1}
+  .hero{background:var(--principal);color:#fff;padding:48px 24px 36px;border-radius:0 0 28px 28px;text-align:center}
+  .logo{width:84px;height:84px;border-radius:50%;background:#fff;color:var(--principal);display:grid;place-items:center;margin:0 auto 16px;font:800 36px Fraunces,serif;object-fit:cover}
+  .hero h1{font-size:32px;font-weight:800}
+  .hero p{opacity:.85;margin-top:6px}
+  .botones{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:20px 20px 0}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;font-weight:600;text-decoration:none;font-size:16px}
+  .btn.wa{background:#1f9d55;color:#fff}
+  .btn.mapa{background:#fff;color:var(--texto);border:1.5px solid #e6dcd5}
+  section{padding:28px 20px 0}
+  h2{font-size:22px;margin-bottom:12px}
+  .cupon{background:var(--acento);border-radius:18px;padding:22px;text-align:center;position:relative;border:2px dashed rgba(0,0,0,.25)}
+  .cupon .titulo{font:800 26px Fraunces,serif}
+  .cupon .codigo{display:inline-block;margin-top:10px;background:#fff;border-radius:10px;padding:8px 16px;font:600 18px ui-monospace,monospace;letter-spacing:2px}
+  .cupon small{display:block;margin-top:10px;color:rgba(0,0,0,.65)}
+  .consejo{background:#fff;border-radius:16px;padding:16px 18px;margin-bottom:10px;border:1px solid #efe6df}
+  .consejo b{display:block;margin-bottom:2px}
+  .consejo p{color:var(--suave);font-size:15px}
+  .fotos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .fotos img,.fotos .ph{width:100%;aspect-ratio:1;border-radius:14px;object-fit:cover;background:linear-gradient(135deg,var(--principal),var(--acento));opacity:.9}
+  .info{background:#fff;border-radius:16px;padding:6px 18px;border:1px solid #efe6df}
+  .info div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #f1ebe6;font-size:15px}
+  .info div:last-child{border:0}
+  .info span:first-child{color:var(--suave)}
+  .info span:last-child{text-align:right}
+  footer{text-align:center;color:var(--suave);font-size:13px;padding:36px 20px 0}
+</style>
+</head>
+<body>
+<main>
+  <!-- ====== PORTADA ====== -->
+  <header class="hero">
+    <div class="logo">B</div>
+    <h1>Café La Bugambilia</h1>
+    <p>Café de especialidad y pan recién horneado</p>
+  </header>
+
+  <!-- ====== BOTONES: cambia el número y la dirección ====== -->
+  <div class="botones">
+    <a class="btn wa" href="https://wa.me/5212220000000?text=Hola%2C%20vengo%20del%20librito">WhatsApp</a>
+    <a class="btn mapa" href="https://maps.google.com/?q=Café+La+Bugambilia+Puebla">Cómo llegar</a>
+  </div>
+
+  <!-- ====== CUPÓN ====== -->
+  <section>
+    <div class="cupon">
+      <div class="titulo">2x1 en café americano</div>
+      <div class="codigo">LIBRITO</div>
+      <small>Muestra esta pantalla en caja · Válido de lunes a jueves</small>
+    </div>
+  </section>
+
+  <!-- ====== CONSEJOS (contenido extra del librito) ====== -->
+  <section>
+    <h2>Café rico en casa</h2>
+    <div class="consejo"><b>1. Muele justo antes</b><p>El café molido pierde aroma en minutos. Muele solo lo que vas a preparar.</p></div>
+    <div class="consejo"><b>2. Agua casi hirviendo</b><p>Entre 90 y 96 °C. Si hierve, espera 30 segundos antes de servir.</p></div>
+    <div class="consejo"><b>3. La medida justa</b><p>Una cucharada sopera por cada taza de agua es un buen punto de partida.</p></div>
+    <div class="consejo"><b>4. Guárdalo bien</b><p>En un frasco cerrado, lejos de la luz y fuera del refrigerador.</p></div>
+  </section>
+
+  <!-- ====== FOTOS: reemplaza los .ph por <img src="fotos/1.jpg" alt=""> ====== -->
+  <section>
+    <h2>Conócenos</h2>
+    <div class="fotos">
+      <div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div>
+    </div>
+  </section>
+
+  <!-- ====== DATOS ====== -->
+  <section>
+    <h2>Visítanos</h2>
+    <div class="info">
+      <div><span>Horario</span><span>Lun a sáb · 8:00 a 20:00</span></div>
+      <div><span>Dirección</span><span>Calle Ejemplo 123, Bugambilias</span></div>
+      <div><span>Teléfono</span><span>222 000 0000</span></div>
+    </div>
+  </section>
+
+  <footer>Página incluida en tu librito</footer>
+</main>
+</body>
+</html>
