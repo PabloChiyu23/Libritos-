@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Página web y contenido para tu negocio, listos hoy</title>
+<meta name="description" content="Página web con pedidos por WhatsApp y contenido mensual para redes sociales para negocios locales de Puebla y la Sierra Norte. Entrega en una hora.">
+<meta name="theme-color" content="#0f1730">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--tinta:#0f1730;--fondo:#f4f7ff;--coral:#ff5a36;--menta:#19c39b;--cielo:#dfe7ff;--gris:#5b6480;--blanco:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--fondo);color:var(--tinta);font:17px/1.55 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+  .caja{max-width:1140px;margin:0 auto;padding:0 18px}
+  h1,h2,h3{font-family:Syne,sans-serif;letter-spacing:-.02em;line-height:1}
+
+  .barra{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+  .marca{font:800 20px Syne,sans-serif;display:flex;align-items:center;gap:8px}
+  .marca i{width:12px;height:12px;border-radius:50%;background:var(--coral);display:inline-block}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:14px;font-weight:800;text-decoration:none}
+  .btn.prim{background:var(--coral);color:#fff}
+  .btn.sec{background:#fff;color:var(--tinta);border:2px solid var(--tinta)}
+  .btn.wa{background:#25d366;color:#05351b}
+
+  .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;padding:24px 0 50px;align-items:center}
+  .hero h1{font-size:clamp(44px,10vw,86px)}
+  .hero p{font-size:20px;color:var(--gris);max-width:34ch;margin-top:18px}
+  .hero .botones{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+  .garantias{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+  .garantias span{background:#fff;border-radius:999px;padding:7px 14px;font-weight:600;font-size:15px;box-shadow:0 2px 10px rgba(15,23,48,.06)}
+
+  /* teléfonos con demos en vivo */
+  .demos{display:flex;gap:18px;justify-content:center;align-items:flex-start}
+  .tel{width:250px;flex:none}
+  .tel .marco{border-radius:38px;background:var(--tinta);padding:10px;box-shadow:0 24px 50px rgba(15,23,48,.25)}
+  .pantalla{position:relative;width:100%;aspect-ratio:390/760;overflow:hidden;border-radius:30px;background:#0d0f14}
+  .pantalla iframe{position:absolute;top:0;left:0;width:390px;height:760px;border:0;transform-origin:0 0}
+  .tel figcaption{text-align:center;font-weight:800;margin-top:12px;font-size:15px}
+  .tel figcaption a{color:var(--coral)}
+  .tel.b{margin-top:50px}
+
+  section{padding:60px 0}
+  h2{font-size:clamp(36px,7vw,60px);margin-bottom:12px}
+  .bajada{color:var(--gris);max-width:52ch;margin-bottom:26px;font-size:18px}
+
+  .incluye{display:grid;gap:14px}
+  .bloque{background:#fff;border-radius:22px;padding:24px;box-shadow:0 4px 20px rgba(15,23,48,.06)}
+  .bloque h3{font-size:26px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .bloque h3 span{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:none}
+  .bloque ul{list-style:none;display:grid;gap:8px}
+  .bloque li{padding-left:26px;position:relative}
+  .bloque li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:3px;background:var(--menta)}
+  .bloque .nota{margin-top:12px;font-size:14px;color:var(--gris)}
+  .bloque.ia{background:var(--tinta);color:#fff}
+  .bloque.ia li::before{background:var(--coral)}
+  .bloque.ia .nota{color:#aab3d1}
+
+  .precios{display:grid;gap:14px}
+  .precio{background:#fff;border-radius:22px;padding:24px;box-shadow:0 4px 20px rgba(15,23,48,.06);display:flex;flex-direction:column;gap:12px;position:relative}
+  .precio h3{font-size:24px}
+  .precio .monto{font:800 46px/1 Syne,sans-serif}
+  .precio .monto small{font:600 16px Figtree,sans-serif;color:var(--gris)}
+  .precio ul{list-style:none;display:grid;gap:6px;font-size:16px}
+  .precio li{padding-left:22px;position:relative}
+  .precio li::before{content:"✓";position:absolute;left:0;color:var(--menta);font-weight:800}
+  .precio .btn{margin-top:auto}
+  .precio.top{background:var(--tinta);color:#fff;box-shadow:0 20px 40px rgba(15,23,48,.25)}
+  .precio.top .monto small{color:#aab3d1}
+  .sello{position:absolute;top:-12px;right:18px;background:var(--coral);color:#fff;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px}
+  .sueltos{display:grid;gap:12px;margin-bottom:26px}
+  .suelto{background:var(--cielo);border-radius:18px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .suelto b{font-size:18px}
+  .suelto span{display:block;font-size:14px;color:var(--gris)}
+  .suelto strong{font:800 28px Syne,sans-serif;white-space:nowrap}
+  .suelto strong small{font:600 14px Figtree,sans-serif}
+
+  .pasos{list-style:none;display:grid;gap:12px;counter-reset:p}
+  .pasos li{counter-increment:p;background:#fff;border-radius:18px;padding:18px 18px 18px 74px;position:relative;box-shadow:0 4px 20px rgba(15,23,48,.06)}
+  .pasos li::before{content:counter(p);position:absolute;left:18px;top:16px;width:40px;height:40px;border-radius:12px;background:var(--coral);color:#fff;display:grid;place-items:center;font:800 20px Syne,sans-serif}
+  .pasos b{display:block;font-size:18px}
+  .pasos span{color:var(--gris);font-size:16px}
+
+  details{background:#fff;border-radius:16px;padding:16px 18px;margin-bottom:10px;box-shadow:0 4px 20px rgba(15,23,48,.05)}
+  summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+  summary::after{content:"+";font:800 22px Syne,sans-serif;color:var(--coral);transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{margin-top:10px;color:var(--gris)}
+
+  .final{background:var(--coral);color:#fff;border-radius:28px;padding:34px 24px;text-align:center}
+  .final h2{color:#fff}
+  .final p{opacity:.95;margin:0 auto 22px;max-width:40ch}
+  footer{padding:30px 0 50px;color:var(--gris);font-size:14px;text-align:center}
+
+  @media (min-width:900px){
+    .hero{grid-template-columns:1.05fr .95fr;padding-top:40px}
+    .incluye{grid-template-columns:repeat(3,1fr)}
+    .precios{grid-template-columns:repeat(3,1fr);align-items:stretch}
+    .sueltos{grid-template-columns:1fr 1fr}
+    .pasos{grid-template-columns:repeat(4,1fr)}
+    .pasos li{padding:76px 18px 20px}
+    .final{padding:50px}
+  }
+  @media (max-width:600px){.tel{width:46%}.tel .marco{border-radius:28px;padding:7px}.pantalla{border-radius:22px}.tel.b{margin-top:40px}.demos{gap:10px}}
+  @media (prefers-reduced-motion:reduce){summary::after{transition:none}}
+</style>
+</head>
+<body>
+<div class="caja">
+  <header class="barra">
+    <span class="marca"><i></i>Tu negocio en línea</span>
+    <a class="btn wa contacto" href="#">WhatsApp</a>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Tu página web y tu contenido, listos hoy</h1>
+      <p>Te entrego tu página con menú y pedidos por WhatsApp en una hora. Y cada mes, tus publicaciones listas para subir.</p>
+      <div class="botones">
+        <a class="btn prim" href="#precios">Ver precios</a>
+        <a class="btn sec" href="/poseidon">Ver un ejemplo en vivo</a>
+      </div>
+      <div class="garantias"><span>Entrega en 1 hora</span><span>Desde $1,000</span><span>Sin saber de computación</span></div>
+    </div>
+    <div class="demos">
+      <figure class="tel"><div class="marco"><div class="pantalla"><iframe src="/poseidon" title="Ejemplo de página web: Poseidón" loading="lazy"></iframe></div></div><figcaption>La página · <a href="/poseidon">abrir</a></figcaption></figure>
+      <figure class="tel b"><div class="marco"><div class="pantalla"><iframe src="/poseidon/contenido" title="Ejemplo de kit de contenido mensual" loading="lazy"></iframe></div></div><figcaption>El contenido · <a href="/poseidon/contenido">abrir</a></figcaption></figure>
+    </div>
+  </div>
+</div>
+
+<div class="caja">
+  <section id="incluye">
+    <h2>Qué recibes</h2>
+    <p class="bajada">Todo hecho a la medida de tu negocio: tus colores, tu menú y tu forma de hablar.</p>
+    <div class="incluye">
+      <div class="bloque">
+        <h3><span style="background:#ffe3dc">🌐</span>Página web</h3>
+        <ul>
+          <li>Tu menú o catálogo con precios</li>
+          <li>Pedidos que llegan a tu WhatsApp ya escritos</li>
+          <li>Horario, ubicación y botón de cómo llegar</li>
+          <li>Tu promoción del mes</li>
+          <li>Se ve bien en celular y computadora</li>
+          <li>Preparada para que Google y las IA te encuentren</li>
+          <li>Código QR para tu mostrador y tus mesas</li>
+        </ul>
+      </div>
+      <div class="bloque">
+        <h3><span style="background:#d6f6ec">📱</span>Contenido del mes</h3>
+        <ul>
+          <li>8 publicaciones listas para subir</li>
+          <li>Historias para cada día</li>
+          <li>Textos y hashtags ya escritos</li>
+          <li>Estrategia: qué subir, qué día y a qué hora</li>
+          <li>Hoja de ruta con misiones y puntos para crear el hábito de publicar</li>
+        </ul>
+        <p class="nota">Tú solo entras, guardas la imagen y publicas.</p>
+      </div>
+      <div class="bloque ia">
+        <h3><span style="background:#ff5a36">✨</span>La IA del pueblo</h3>
+        <ul>
+          <li>Una guía con inteligencia artificial de tu pueblo, como Zacatlán, Chignahuapan o Huauchinango</li>
+          <li>Los turistas le preguntan dónde comer o qué hacer, y recomienda a los negocios de la red</li>
+          <li>Tu información queda ordenada para que otras IA la encuentren más fácil</li>
+        </ul>
+        <p class="nota">Incluida para todos los negocios de la red. En preparación.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="precios">
+    <h2>Precios</h2>
+    <p class="bajada">Precios de lanzamiento para la Sierra Norte.</p>
+    <div class="sueltos">
+      <div class="suelto"><div><b>Página web</b><span>Pago único. Incluye tu primer mes de contenido gratis.</span></div><strong>$1,000</strong></div>
+      <div class="suelto"><div><b>Contenido mensual</b><span>8 publicaciones, historias, estrategia y hoja de ruta.</span></div><strong>$300<small>/mes</small></strong></div>
+    </div>
+    <div class="precios">
+      <div class="precio">
+        <h3>Arranque</h3>
+        <div class="monto">$1,500 <small>pago único</small></div>
+        <ul><li>Página web</li><li>3 meses de contenido</li><li>Código QR para tu negocio</li><li>Entrega el mismo día</li></ul>
+        <a class="btn sec contacto" data-p="Arranque" href="#">Quiero Arranque</a>
+      </div>
+      <div class="precio top">
+        <span class="sello">El más completo</span>
+        <h3>Impulso</h3>
+        <div class="monto">$3,000 <small>pago único</small></div>
+        <ul><li>Página web</li><li>6 meses de contenido</li><li>Dominio propio .com por un año</li><li>QR impreso para mesas y mostrador</li><li>Lugar destacado en la IA del pueblo</li></ul>
+        <a class="btn prim contacto" data-p="Impulso" href="#">Quiero Impulso</a>
+      </div>
+      <div class="precio">
+        <h3>A tu medida</h3>
+        <div class="monto">Desde $3,000</div>
+        <ul><li>Funciones especiales: reservas, catálogo grande o tienda</li><li>Tu propio chat con IA</li><li>Sesión de fotos de tu negocio</li><li>Lo que tu negocio necesite</li></ul>
+        <a class="btn sec contacto" data-p="A tu medida" href="#">Platiquemos</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cómo funciona</h2>
+    <ol class="pasos">
+      <li><b>Me das tus datos</b><span>Tu menú, precios, horario, WhatsApp y fotos. Unos 10 minutos.</span></li>
+      <li><b>Armo tu página</b><span>Con tus colores y tu estilo, en menos de una hora.</span></li>
+      <li><b>La revisas y se publica</b><span>Te la entrego funcionando, con tu QR listo.</span></li>
+      <li><b>Cada mes, tu contenido</b><span>Recibes tu kit con publicaciones, historias y misiones.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Preguntas</h2>
+    <details><summary>¿Necesito saber de computación?</summary><p>No. Todo se maneja desde tu celular. Para publicar solo guardas la imagen y la subes.</p></details>
+    <details><summary>¿Qué necesito para empezar?</summary><p>Tu WhatsApp, tu menú o lista de productos con precios, tu horario y, si tienes, fotos de tus productos y tu local.</p></details>
+    <details><summary>¿Puedo cambiar precios o promociones?</summary><p>Sí. Con el contenido mensual tienes hasta 2 cambios al mes incluidos.</p></details>
+    <details><summary>¿La página es mía?</summary><p>Sí, es de tu negocio. Con el paquete Impulso además tienes tu propio dominio, por ejemplo tunegocio.com.</p></details>
+    <details><summary>¿Me garantizas salir en Google o en ChatGPT?</summary><p>Nadie puede garantizarlo. Lo que sí hacemos es dejar tu página preparada para que Google y las inteligencias artificiales te encuentren y te recomienden más fácilmente.</p></details>
+  </section>
+
+  <section>
+    <div class="final">
+      <h2>¿La armamos hoy?</h2>
+      <p>Mándame un mensaje y en una hora tu negocio ya tiene página.</p>
+      <a class="btn wa contacto" href="#" style="background:#fff;color:var(--tinta)">Escribir por WhatsApp</a>
+    </div>
+  </section>
+
+  <footer>Los ejemplos de esta página son negocios de demostración.</footer>
+</div>
+
+<script>
+  const WHATSAPP="522220000000"; // cambia por tu número
+  const escala=()=>document.querySelectorAll(".pantalla").forEach(p=>p.firstElementChild.style.transform=`scale(${p.clientWidth/390})`);
+  escala(); addEventListener("resize",escala);
+  const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+  document.querySelectorAll(".contacto").forEach(a=>{
+    const p=a.dataset.p;
+    a.href=wa(p?`Hola, me interesa el paquete ${p} para mi negocio.`:"Hola, me interesa una página web para mi negocio.");
+  });
+</script>
+</body>
+</html>

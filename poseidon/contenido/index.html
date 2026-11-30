@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Poseidón · Kit de contenido del mes</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0f14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--rayo:#ffe600;--celeste:#7fd8ff;--hielo:#d8f4ff;--asfalto:#0d0f14;--gris:#1b1f29;--linea:#2b3140;--blanco:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--asfalto);color:var(--blanco);font:16px/1.5 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;background-image:radial-gradient(rgba(127,216,255,.12) 1.3px,transparent 1.5px);background-size:14px 14px}
+  a{color:inherit}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  :focus-visible{outline:3px solid var(--rayo);outline-offset:3px}
+  .caja{max-width:1160px;margin:0 auto;padding:0 16px}
+  .tag{font-family:"Permanent Marker",cursive}
+  h1,h2,h3{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:.9}
+
+  header{padding:22px 0 10px}
+  .volver{display:inline-block;color:var(--celeste);font-weight:800;font-size:14px;text-decoration:none;margin-bottom:18px}
+  header .tag{color:var(--celeste);font-size:22px;display:block;transform:rotate(-3deg);margin-bottom:12px}
+  header h1{font-size:clamp(54px,13vw,120px);line-height:.95;color:var(--rayo);text-shadow:5px 5px 0 var(--celeste);margin-top:6px}
+  header p{max-width:52ch;color:var(--hielo);margin-top:14px;font-size:17px}
+  .resumen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px;max-width:560px}
+  .resumen div{background:var(--gris);border-radius:6px;padding:12px;border-top:4px solid var(--rayo)}
+  .resumen b{display:block;font:34px/1 Anton,sans-serif;color:var(--rayo)}
+  .resumen span{font-size:13px;color:#a9b6c9}
+
+  nav.saltos{position:sticky;top:0;z-index:20;background:rgba(13,15,20,.94);backdrop-filter:blur(8px);display:flex;gap:8px;overflow-x:auto;padding:10px 16px;margin:18px -16px 0;scrollbar-width:none;border-bottom:2px solid var(--gris)}
+  nav.saltos::-webkit-scrollbar{display:none}
+  nav.saltos a{white-space:nowrap;text-decoration:none;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;border:2px solid var(--celeste);color:var(--celeste)}
+
+  section{padding:46px 0 10px;scroll-margin-top:60px}
+  h2{font-size:clamp(42px,9vw,80px);line-height:1}
+  h2 .tag{display:block;font-size:.32em;color:var(--celeste);text-transform:none;transform:rotate(-3deg);margin-bottom:14px;line-height:1.2}
+  .bajada{color:var(--hielo);opacity:.85;max-width:56ch;margin:10px 0 22px}
+
+  /* estilos */
+  .estilos{display:grid;gap:12px}
+  .estilo{border-radius:8px;padding:20px;position:relative;overflow:hidden}
+  .estilo h3{font-size:34px;margin-bottom:6px}
+  .estilo p{font-size:15px}
+  .estilo .para{display:inline-block;margin-top:10px;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.2)}
+  .e1{background:var(--rayo);color:var(--asfalto)}
+  .e2{background:var(--celeste);color:var(--asfalto)}
+  .e3{background:var(--gris);color:var(--blanco);border-left:6px solid var(--rayo)}
+  .e3 .para{background:rgba(255,230,0,.15);color:var(--rayo)}
+
+  /* publicaciones */
+  .pubs{display:grid;grid-template-columns:1fr;gap:16px}
+  .pub{background:var(--gris);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+  .pub canvas{width:100%;height:auto;display:block;background:#11141b}
+  .pub .info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .pub .cuando{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .pub .cuando b{font:22px Anton,sans-serif;text-transform:uppercase;color:var(--rayo)}
+  .chip{font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px}
+  .chip.c1{background:var(--rayo);color:var(--asfalto)}
+  .chip.c2{background:var(--celeste);color:var(--asfalto)}
+  .chip.c3{background:var(--asfalto);color:var(--rayo);border:1px solid var(--rayo)}
+  .pub .texto{font-size:14px;color:#c7d2e2;white-space:pre-line;background:var(--asfalto);border-radius:6px;padding:10px 12px;max-height:150px;overflow:auto}
+  .acciones{display:flex;gap:8px;margin-top:auto}
+  .acciones button{flex:1;min-height:46px;border-radius:6px;font-weight:800;font-size:14px}
+  .bajar{background:var(--rayo);color:var(--asfalto)}
+  .copiar{border:2px solid var(--celeste)!important;color:var(--celeste)}
+  .historias{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .historias .pub canvas{aspect-ratio:9/16}
+
+  /* estrategia */
+  .semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:6px 0 18px}
+  .dia{background:var(--gris);border-radius:6px;padding:8px 2px;text-align:center;min-height:96px;display:flex;flex-direction:column;gap:4px;align-items:center}
+  .dia b{font:18px Anton,sans-serif}
+  .dia span{font-size:10px;line-height:1.2;color:#a9b6c9;overflow-wrap:anywhere}
+  .dia.post{background:var(--rayo);color:var(--asfalto)}
+  .dia.post span{color:var(--asfalto)}
+  .dia.cerrado{opacity:.45}
+  .porque{display:grid;gap:10px}
+  .porque div{background:var(--gris);border-radius:6px;padding:14px 16px;border-left:6px solid var(--celeste)}
+  .porque b{display:block;font-size:17px;margin-bottom:2px}
+  .porque p{color:#c7d2e2;font-size:15px}
+
+  /* hoja de ruta */
+  .marcador{position:sticky;top:58px;z-index:15;background:var(--rayo);color:var(--asfalto);border-radius:8px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;box-shadow:5px 5px 0 var(--celeste)}
+  .marcador .nivel{font:26px/1 Anton,sans-serif;text-transform:uppercase}
+  .marcador .nivel small{display:block;font:700 13px Archivo,sans-serif;text-transform:none;margin-top:4px}
+  .marcador .pts{text-align:right;font:34px/1 Anton,sans-serif}
+  .marcador .pts small{display:block;font:700 12px Archivo,sans-serif}
+  .barra-niv{grid-column:1/-1;height:12px;border-radius:999px;background:rgba(13,15,20,.2);overflow:hidden}
+  .barra-niv b{display:block;height:100%;background:var(--asfalto);border-radius:999px;transition:width .5s cubic-bezier(.4,1.4,.5,1)}
+  .niveles{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
+  .niveles span{font-size:13px;font-weight:800;padding:5px 10px;border-radius:999px;background:var(--gris);color:#a9b6c9}
+  .niveles span.ok{background:var(--celeste);color:var(--asfalto)}
+  .semana-t{font:30px Anton,sans-serif;text-transform:uppercase;color:var(--celeste);margin:26px 0 8px}
+  .mision{background:var(--gris);border-radius:8px;padding:14px;margin-bottom:10px;display:grid;gap:10px}
+  .mision.cerrado{opacity:.6}
+  .mision .cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .mision .cab b{font:22px Anton,sans-serif;text-transform:uppercase}
+  .mision .cab span{font-size:13px;color:#a9b6c9}
+  .tarea{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:start;cursor:pointer}
+  .tarea input{position:absolute;opacity:0;pointer-events:none}
+  .caja-check{width:30px;height:30px;border-radius:6px;border:3px solid var(--celeste);display:grid;place-items:center;transition:background .2s,transform .15s}
+  .tarea input:checked + .caja-check{background:var(--rayo);border-color:var(--rayo);transform:rotate(-8deg)}
+  .tarea input:checked + .caja-check::after{content:"";width:12px;height:7px;border-left:4px solid var(--asfalto);border-bottom:4px solid var(--asfalto);transform:rotate(-45deg) translate(1px,-2px)}
+  .tarea input:focus-visible + .caja-check{outline:3px solid var(--rayo);outline-offset:2px}
+  .tarea .t{font-size:15px}
+  .tarea .t small{display:block;color:#a9b6c9;font-size:13px}
+  .tarea .pt{font:16px Anton,sans-serif;color:var(--rayo);white-space:nowrap}
+  .tarea.extra .pt{color:var(--celeste)}
+  .tarea.extra .t::before{content:"Extra · ";font-weight:800;color:var(--celeste)}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--celeste);color:var(--asfalto);font:22px Anton,sans-serif;text-transform:uppercase;padding:12px 20px;border-radius:6px;box-shadow:4px 4px 0 var(--rayo);z-index:60;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+  .toast.ver{transform:translate(-50%,0)}
+  .reiniciar{margin-top:10px;font-size:13px;color:#7c889b;text-decoration:underline}
+  footer{padding:40px 0 60px;color:#7c889b;font-size:13px}
+
+  @media (min-width:760px){
+    .estilos{grid-template-columns:repeat(3,1fr)}
+    .pubs{grid-template-columns:repeat(2,1fr)}
+    .historias{grid-template-columns:repeat(4,1fr)}
+    .porque{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (min-width:1080px){.pubs{grid-template-columns:repeat(4,1fr)}}
+  @media (prefers-reduced-motion:reduce){.barra-niv b,.toast,.caja-check{transition:none}}
+</style>
+</head>
+<body>
+<div class="caja">
+  <header>
+    <a class="volver" href="/poseidon">← Página de Poseidón</a>
+    <span class="tag">tu kit del mes</span>
+    <h1>Contenido Poseidón</h1>
+    <p>Todo lo que necesitas para publicar este mes: tus publicaciones listas para descargar, historias para cada día, cuándo subir cada una y tu hoja de ruta con puntos. Solo entra, descarga y publica.</p>
+    <div class="resumen">
+      <div><b>8</b><span>publicaciones</span></div>
+      <div><b>4</b><span>historias que rotan a diario</span></div>
+      <div><b>28</b><span>días de misiones</span></div>
+    </div>
+  </header>
+
+  <nav class="saltos" aria-label="Secciones del kit">
+    <a href="#estilos">Estilos</a><a href="#publicaciones">Publicaciones</a><a href="#historias">Historias</a><a href="#estrategia">Estrategia</a><a href="#ruta">Hoja de ruta</a>
+  </nav>
+
+  <section id="estilos">
+    <h2><span class="tag">uno para cada objetivo</span>Tus 3 estilos</h2>
+    <p class="bajada">Todo usa los colores, letras y rayos de tu página, para que la gente reconozca a Poseidón al primer vistazo.</p>
+    <div class="estilos">
+      <div class="estilo e1"><h3>Trueno del día</h3><p>Un platillo protagonista, foto grande, nombre y precio. Antoja y vende.</p><span class="para">Para vender</span></div>
+      <div class="estilo e2"><h3>¿Esto o esto?</h3><p>Dos platillos frente a frente y la gente vota en comentarios. Hace que te escriban.</p><span class="para">Para que interactúen</span></div>
+      <div class="estilo e3"><h3>Dato Poseidón</h3><p>Consejos de mariscos: cómo saber si están frescos, cómo se prepara un aguachile. Da confianza y Google y las IA lo citan.</p><span class="para">Para dar confianza</span></div>
+    </div>
+  </section>
+
+  <section id="publicaciones">
+    <h2><span class="tag">martes y viernes</span>8 publicaciones</h2>
+    <p class="bajada">Toca "Guardar imagen" y sube la foto con su texto. En iPhone te deja guardarla directo en Fotos.</p>
+    <div class="pubs" id="pubs"></div>
+  </section>
+
+  <section id="historias">
+    <h2><span class="tag">una al día, rotan solas</span>4 historias</h2>
+    <p class="bajada">Tu hoja de ruta te dice cuál subir cada día. En la de encuesta, pon encima el sticker de "Encuesta" de Instagram.</p>
+    <div class="historias pubs" id="hists"></div>
+  </section>
+
+  <section id="estrategia">
+    <h2><span class="tag">por qué así</span>La estrategia</h2>
+    <p class="bajada">Una semana tipo. Los días amarillos llevan publicación; todos los días llevan historia.</p>
+    <div class="semana" id="semana"></div>
+    <div class="porque">
+      <div><b>Martes: el día de la promo</b><p>El 2x1 en tostadas es martes. La publicación sale a las 12:00 para que la vean antes de la comida.</p></div>
+      <div><b>Viernes: el antojo del fin</b><p>El fin de semana es cuando más se antojan los mariscos. Publica a las 18:00 para que planeen su visita del sábado y domingo.</p></div>
+      <div><b>Historias diarias: el hábito</b><p>Las historias mantienen a Poseidón en la cabeza de la gente todos los días. Rotan entre horario, promo, encuesta y pedido.</p></div>
+      <div><b>Los 3 estilos se turnan</b><p>Si solo vendes, la gente se cansa. Mezclar venta, juego y datos útiles hace que te sigan y te recomienden.</p></div>
+      <div><b>Las fotos reales ganan</b><p>Las misiones extra te piden fotos y videos de tu cocina. El mes que viene usamos esas fotos y tu contenido se vuelve 100% tuyo.</p></div>
+      <div><b>Reseñas en Google</b><p>Cada semana hay una misión para pedir reseñas. Es lo que más ayuda a que te encuentren en Google y en las IA.</p></div>
+    </div>
+  </section>
+
+  <section id="ruta">
+    <h2><span class="tag">gana puntos publicando</span>Hoja de ruta</h2>
+    <p class="bajada">Cada día tiene una misión principal (2 minutos) y una extra opcional. Marca lo que hagas y sube de nivel. Tu avance se guarda en este teléfono.</p>
+    <div class="marcador" aria-live="polite">
+      <div class="nivel" id="nivel">Grumete<small id="sig">Te faltan 100 puntos para Marinero</small></div>
+      <div class="pts"><span id="pts">0</span><small>puntos</small></div>
+      <div class="barra-niv"><b id="barra" style="width:0%"></b></div>
+    </div>
+    <div class="niveles" id="niveles"></div>
+    <div id="misiones"></div>
+    <button class="reiniciar" id="reiniciar" type="button">Reiniciar mi avance</button>
+  </section>
+
+  <footer>Kit de contenido de Poseidón Marisquería. Fotos de Unsplash (Vino Li, Menú Acapulco, Aleisha Kalina, Shelley M, Deborah Rainford, Diego Arenas de Rodrigo y Mitili Mitili). Precios y datos de ejemplo.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const C={rayo:"#ffe600",cel:"#7fd8ff",hielo:"#d8f4ff",asf:"#0d0f14",gris:"#1b1f29",bl:"#ffffff"};
+const foto=id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1100&q=75`;
+const F={coctel:"1608176439783-556c7f59f263",aguachile:"1619221881833-5e5aeff458fd",atun:"1769830644804-0ede2ee32a62",tacos:"1624300629298-e9de39c13be5",pescado:"1761314015019-158b483dfdf9",ostion:"1729269524124-1645db0b0ff5",camaron:"1559742811-822873691df8"};
+const imgs={};
+function carga(id){if(!imgs[id])imgs[id]=new Promise(r=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>r(i);i.onerror=()=>r(null);i.src=foto(F[id])});return imgs[id]}
+
+/* ===== utilidades de dibujo ===== */
+function cubre(ctx,img,x,y,w,h){
+  if(!img){ctx.fillStyle="#22283a";ctx.fillRect(x,y,w,h);return}
+  const s=Math.max(w/img.width,h/img.height),iw=img.width*s,ih=img.height*s;
+  ctx.drawImage(img,x+(w-iw)/2,y+(h-ih)/2,iw,ih);
+}
+function puntos(ctx,w,h,color){ctx.fillStyle=color;for(let y=10;y<h;y+=22)for(let x=10;x<w;x+=22){ctx.beginPath();ctx.arc(x,y,2.2,0,7);ctx.fill()}}
+function rayo(ctx,x,y,s,color,rot=0){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(s,s);ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(60,0);ctx.lineTo(18,110);ctx.lineTo(48,110);ctx.lineTo(30,200);ctx.lineTo(86,80);ctx.lineTo(54,80);ctx.lineTo(76,0);ctx.closePath();ctx.fill();ctx.restore()}
+function texto(ctx,t,x,y,{font,color,stroke,sombra,align="left",rot=0}){
+  ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.font=font;ctx.textAlign=align;ctx.textBaseline="alphabetic";
+  if(sombra){ctx.fillStyle=sombra;ctx.fillText(t,8,8)}
+  if(stroke){ctx.lineWidth=10;ctx.strokeStyle=stroke;ctx.lineJoin="round";ctx.strokeText(t,0,0)}
+  ctx.fillStyle=color;ctx.fillText(t,0,0);ctx.restore();
+}
+function ajusta(ctx,t,font,max,base){let s=base;ctx.font=font.replace("{s}",s);while(ctx.measureText(t).width>max&&s>30){s-=4;ctx.font=font.replace("{s}",s)}return font.replace("{s}",s)}
+function etiqueta(ctx,t,x,y,bg,fg,rot,size=44){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.font=`${size}px Anton`;const w=ctx.measureText(t).width+44;ctx.fillStyle=C.asf;ctx.fillRect(8,8,w,size+30);ctx.fillStyle=bg;ctx.fillRect(0,0,w,size+30);ctx.fillStyle=fg;ctx.textBaseline="middle";ctx.fillText(t,22,(size+30)/2+3);ctx.restore()}
+function marca(ctx,x,y,color=C.rayo){ctx.font="54px Anton";ctx.fillStyle=color;ctx.textAlign="left";ctx.fillText("POSEIDÓN",x,y)}
+function lineas(ctx,t,x,y,max,lh){const ps=t.split(" ");let l="",yy=y;for(const p of ps){const prueba=l?l+" "+p:p;if(ctx.measureText(prueba).width>max){ctx.fillText(l,x,yy);l=p;yy+=lh}else l=prueba}ctx.fillText(l,x,yy);return yy}
+
+/* ===== plantillas ===== */
+async function trueno(ctx,W,H,d){
+  const img=await carga(d.foto);
+  ctx.fillStyle=C.asf;ctx.fillRect(0,0,W,H);puntos(ctx,W,H,"rgba(127,216,255,.16)");
+  ctx.save();ctx.translate(60,150);ctx.rotate(-.02);ctx.fillStyle=C.rayo;ctx.fillRect(-14,-14,W-92,H*.6+28);cubre(ctx,img,0,0,W-120,H*.6);ctx.restore();
+  rayo(ctx,W-260,40,1.6,C.rayo,.18);
+  marca(ctx,60,100);
+  texto(ctx,d.marker,W-70,110,{font:"46px 'Permanent Marker'",color:C.cel,align:"right",rot:-.05});
+  const f=ajusta(ctx,d.nombre,"{s}px Anton",W-120,150);
+  texto(ctx,d.nombre,60,H*.6+330,{font:f,color:C.rayo,stroke:C.asf,sombra:C.cel});
+  etiqueta(ctx,d.precio,60,H-170,C.cel,C.asf,-.05,70);
+  ctx.font="34px Archivo";ctx.fillStyle=C.hielo;ctx.textAlign="right";ctx.fillText("Pide por WhatsApp",W-60,H-80);
+}
+async function versus(ctx,W,H,d){
+  const [a,b]=await Promise.all([carga(d.a.foto),carga(d.b.foto)]);
+  ctx.fillStyle=C.cel;ctx.fillRect(0,0,W,H);puntos(ctx,W,H,"rgba(13,15,20,.12)");
+  marca(ctx,60,100,C.asf);
+  const f=ajusta(ctx,d.pregunta,"{s}px Anton",W-120,130);
+  texto(ctx,d.pregunta,W/2,250,{font:f,color:C.asf,align:"center"});
+  const r=230,y=640;
+  [[W*.27,a,d.a.nombre,-.06],[W*.73,b,d.b.nombre,.06]].forEach(([x,img,n,rot])=>{
+    ctx.save();ctx.beginPath();ctx.arc(x,y,r+14,0,7);ctx.fillStyle=C.rayo;ctx.fill();ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.clip();cubre(ctx,img,x-r,y-r,r*2,r*2);ctx.restore();
+    etiqueta(ctx,n,x-150,y+r+30,C.asf,C.rayo,rot,48);
+  });
+  ctx.beginPath();ctx.arc(W/2,y,90,0,7);ctx.fillStyle=C.rayo;ctx.fill();ctx.lineWidth=10;ctx.strokeStyle=C.asf;ctx.stroke();
+  texto(ctx,"VS",W/2,y+30,{font:"90px Anton",color:C.asf,align:"center"});
+  texto(ctx,d.cta,W/2,H-90,{font:"58px 'Permanent Marker'",color:C.asf,align:"center",rot:-.03});
+}
+async function dato(ctx,W,H,d){
+  const img=await carga(d.foto);
+  ctx.fillStyle=C.asf;ctx.fillRect(0,0,W,H);puntos(ctx,W,H,"rgba(255,230,0,.12)");
+  ctx.fillStyle=C.rayo;ctx.fillRect(0,0,22,H);
+  marca(ctx,70,100);
+  texto(ctx,"dato Poseidón",70,200,{font:"54px 'Permanent Marker'",color:C.cel,rot:-.04});
+  ctx.font="104px Anton";ctx.fillStyle=C.rayo;ctx.textAlign="left";
+  const yt=lineas(ctx,d.titulo.toUpperCase(),70,330,W-140,108);
+  ctx.font="44px Archivo";let y=yt+120;
+  d.puntos.forEach((p,i)=>{ctx.fillStyle=C.cel;ctx.font="64px Anton";ctx.fillText(String(i+1),70,y+6);ctx.fillStyle=C.bl;ctx.font="50px Archivo";y=lineas(ctx,p,150,y,W-300,62)+100});
+  ctx.save();ctx.beginPath();ctx.arc(W-150,H-150,110,0,7);ctx.fillStyle=C.rayo;ctx.fill();ctx.beginPath();ctx.arc(W-150,H-150,98,0,7);ctx.clip();cubre(ctx,img,W-248,H-248,196,196);ctx.restore();
+  ctx.font="32px Archivo";ctx.fillStyle="#a9b6c9";ctx.fillText("Guárdalo para tu próximo antojo",70,H-70);
+}
+async function historia(ctx,W,H,d){
+  const img=d.foto?await carga(d.foto):null;
+  ctx.fillStyle=d.fondo;ctx.fillRect(0,0,W,H);puntos(ctx,W,H,d.fondo===C.asf?"rgba(127,216,255,.16)":"rgba(13,15,20,.12)");
+  const tc=d.fondo===C.asf?C.rayo:C.asf;
+  marca(ctx,70,170,tc);
+  if(img){ctx.save();ctx.translate(W/2,760);ctx.rotate(-.05);ctx.fillStyle=C.rayo;ctx.fillRect(-430,-430,860,860);cubre(ctx,img,-410,-410,820,820);ctx.restore()}
+  rayo(ctx,W-260,120,1.4,d.fondo===C.rayo?C.asf:C.rayo,.2);
+  const f=ajusta(ctx,d.titulo,"{s}px Anton",W-140,170);
+  texto(ctx,d.titulo,W/2,img?1360:760,{font:f,color:tc,align:"center",stroke:d.fondo===C.asf?C.asf:null,sombra:d.fondo===C.asf?C.cel:null});
+  ctx.font="54px Archivo";ctx.fillStyle=d.fondo===C.asf?C.hielo:C.asf;ctx.textAlign="center";
+  d.lineas.forEach((l,i)=>ctx.fillText(l,W/2,(img?1460:880)+i*72));
+  if(d.caja){ctx.setLineDash([24,18]);ctx.lineWidth=8;ctx.strokeStyle=tc;ctx.strokeRect(140,1100,W-280,380);ctx.setLineDash([]);ctx.font="46px 'Permanent Marker'";ctx.fillStyle=tc;ctx.fillText(d.caja,W/2,1300)}
+  if(d.marker)texto(ctx,d.marker,W/2,H-150,{font:"64px 'Permanent Marker'",color:d.fondo===C.asf?C.cel:C.asf,align:"center",rot:-.04});
+}
+
+/* ===== contenido del mes ===== */
+const PUBS=[
+  {sem:1,dia:"Martes",hora:"12:00",estilo:1,tipo:trueno,d:{foto:"atun",nombre:"2x1 Tostadas",precio:"Solo martes",marker:"hoy truena"},texto:"Martes de 2x1 en tostadas de ceviche ⚡\nTrae a alguien y compártanlas. Solo hoy en Poseidón.\n\n📍 Calle Ejemplo 10, Puebla\n📲 Pide por WhatsApp: liga en la bio\n\n#Poseidón #Mariscos #Puebla #Tostadas #2x1"},
+  {sem:1,dia:"Viernes",hora:"18:00",estilo:1,tipo:trueno,d:{foto:"coctel",nombre:"Coctel de camarón",precio:"$120",marker:"fin de semana"},texto:"Ya es viernes y el coctel ya está listo 🍤\nCamarón, salsa de la casa, aguacate y pepino.\n\nAbrimos sábado y domingo de 10:00 a 20:00.\n\n#Poseidón #CoctelDeCamarón #Puebla #Mariscos"},
+  {sem:2,dia:"Martes",hora:"12:00",estilo:2,tipo:versus,d:{pregunta:"¿Coctel o aguachile?",a:{foto:"coctel",nombre:"Coctel"},b:{foto:"aguachile",nombre:"Aguachile"},cta:"comenta 🍤 o 🌶️"},texto:"La pregunta que divide a Puebla ⚡\n¿Coctel o aguachile? Comenta 🍤 o 🌶️\n\nY no olvides: hoy martes, 2x1 en tostadas.\n\n#Poseidón #Mariscos #Puebla"},
+  {sem:2,dia:"Viernes",hora:"18:00",estilo:1,tipo:trueno,d:{foto:"ostion",nombre:"Charola Poseidón",precio:"$420 para 2",marker:"para compartir"},texto:"La Charola Poseidón: coctel, aguachile, tostadas y tacos para dos 🔱\nEl plan perfecto para el fin.\n\nPídela por WhatsApp o ven a la marisquería.\n\n#Poseidón #Mariscos #Puebla #PlanDeFinDeSemana"},
+  {sem:3,dia:"Martes",hora:"12:00",estilo:3,tipo:dato,d:{foto:"camaron",titulo:"Así sabes si el camarón está fresco",puntos:["Huele a mar, nunca a amoníaco.","La cáscara está firme y brillante.","La cabeza no está negra ni suelta."]},texto:"Dato Poseidón ⚡ Así sabes si el camarón está fresco:\n1. Huele a mar, nunca a amoníaco.\n2. La cáscara está firme y brillante.\n3. La cabeza no está negra ni suelta.\n\nGuárdalo y compártelo con quien siempre compra mariscos.\n\n#Poseidón #Mariscos #Puebla #Tips"},
+  {sem:3,dia:"Viernes",hora:"18:00",estilo:1,tipo:trueno,d:{foto:"tacos",nombre:"Tacos de camarón",precio:"$45",marker:"capeados"},texto:"Tacos de camarón capeado con col y aderezo de la casa 🌮⚡\nPide tres y ya resolviste la comida.\n\n#Poseidón #TacosDeCamarón #Puebla"},
+  {sem:4,dia:"Martes",hora:"12:00",estilo:2,tipo:versus,d:{pregunta:"¿Tacos o tostadas?",a:{foto:"tacos",nombre:"Tacos"},b:{foto:"atun",nombre:"Tostadas"},cta:"vota en comentarios"},texto:"Hoy se decide ⚡ ¿Tacos o tostadas?\nVota en comentarios. (Pista: las tostadas hoy están 2x1).\n\n#Poseidón #Mariscos #Puebla"},
+  {sem:4,dia:"Viernes",hora:"18:00",estilo:3,tipo:dato,d:{foto:"aguachile",titulo:"3 reglas del aguachile perfecto",puntos:["Limón recién exprimido, nunca de botella.","Camarón crudo y muy frío.","Se sirve al momento, no se deja reposar."]},texto:"Dato Poseidón ⚡ Las 3 reglas del aguachile perfecto:\n1. Limón recién exprimido.\n2. Camarón crudo y muy frío.\n3. Se sirve al momento.\n\nNosotros lo hacemos así. Ven a probarlo este fin.\n\n#Poseidón #Aguachile #Puebla"}
+];
+const HISTS=[
+  {nombre:"Abiertos hoy",d:{fondo:C.asf,foto:"coctel",titulo:"Abiertos hoy",lineas:["11:00 a 19:00","Calle Ejemplo 10, Puebla"],marker:"te esperamos"}},
+  {nombre:"Promo martes",d:{fondo:C.rayo,foto:"atun",titulo:"2x1 tostadas",lineas:["Solo los martes","Menciona esta historia"],marker:"hoy truena"}},
+  {nombre:"Encuesta",d:{fondo:C.cel,titulo:"¿Qué se te antoja?",lineas:["Vota y te mandamos","una sorpresa por DM"],caja:"pon aquí el sticker de encuesta",marker:"⚡"}},
+  {nombre:"Pide por WhatsApp",d:{fondo:C.asf,foto:"pescado",titulo:"Pide sin salir",lineas:["Arma tu pedido en la página","y llega por WhatsApp"],marker:"toca el enlace ⚡"}}
+];
+
+/* ===== render ===== */
+const chip=e=>[null,'<span class="chip c1">Trueno del día</span>','<span class="chip c2">¿Esto o esto?</span>','<span class="chip c3">Dato Poseidón</span>'][e];
+function tarjeta(cont,titulo,etq,texto,W,H,fn,d,nombre){
+  const el=document.createElement("article");el.className="pub";
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;cv.setAttribute("role","img");cv.setAttribute("aria-label",nombre);
+  el.appendChild(cv);
+  const info=document.createElement("div");info.className="info";
+  info.innerHTML=`<div class="cuando"><b>${titulo}</b>${etq||""}</div>${texto?`<div class="texto">${texto}</div>`:""}<div class="acciones"><button class="bajar" type="button">Guardar imagen</button>${texto?'<button class="copiar" type="button">Copiar texto</button>':""}</div>`;
+  el.appendChild(info);cont.appendChild(el);
+  fn(cv.getContext("2d"),W,H,d);
+  info.querySelector(".bajar").onclick=()=>guardar(cv,nombre);
+  const cp=info.querySelector(".copiar");if(cp)cp.onclick=()=>{navigator.clipboard?.writeText(texto).then(()=>avisa("Texto copiado"),()=>avisa("Mantén presionado el texto para copiarlo"))};
+}
+function guardar(cv,nombre){
+  const n=nombre.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\W+/g,"-")+".png";
+  try{cv.toBlob(async b=>{
+    if(!b){avisa("No se pudo crear la imagen");return}
+    const f=new File([b],n,{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==="AbortError")return}}
+    const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);avisa("Imagen guardada");
+  },"image/png")}catch(e){avisa("No se pudo guardar. Haz captura de pantalla")}
+}
+let tt;function avisa(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("ver");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("ver"),2200)}
+
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{
+  const pubs=document.getElementById("pubs");
+  PUBS.forEach((p,i)=>tarjeta(pubs,`Sem ${p.sem} · ${p.dia} ${p.hora}`,chip(p.estilo),p.texto,1080,1350,p.tipo,p.d,`poseidon-publicacion-${i+1}`));
+  const hs=document.getElementById("hists");
+  HISTS.forEach(h=>tarjeta(hs,h.nombre,"","",1080,1920,historia,h.d,`poseidon-historia-${h.nombre}`));
+});
+
+/* ===== semana tipo ===== */
+const SEM=[["Lun","Cerrado · responde mensajes","cerrado"],["Mar","Post promo + historia","post"],["Mié","Historia",""],["Jue","Historia",""],["Vie","Post antojo + historia","post"],["Sáb","Historia",""],["Dom","Historia",""]];
+document.getElementById("semana").innerHTML=SEM.map(([d,t,c])=>`<div class="dia ${c}"><b>${d}</b><span>${t}</span></div>`).join("");
+
+/* ===== hoja de ruta gamificada ===== */
+const DIAS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
+const HIST_DIA={Martes:"Promo martes",Miércoles:"Abiertos hoy",Jueves:"Encuesta",Viernes:"Pide por WhatsApp",Sábado:"Abiertos hoy",Domingo:"Pide por WhatsApp"};
+const EXTRAS=[
+  ["Toma una foto del coctel recién servido junto a la ventana","Con luz natural se ve más fresco"],
+  ["Graba 10 segundos preparando un aguachile","Los videos cortos son lo que más se comparte"],
+  ["Pide a un cliente contento que te deje reseña en Google","Es lo que más te ayuda a aparecer en Google y en las IA"],
+  ["Sube a tu estado de WhatsApp el enlace de tu página","Tus contactos son tus primeros clientes"],
+  ["Toma una foto de tu equipo en la cocina","La gente confía más cuando ve quién cocina"],
+  ["Contesta todos los comentarios de la semana","Cada respuesta hace que Instagram te muestre a más gente"],
+  ["Graba al cliente brindando con su michelada (con permiso)","Contenido real y divertido"],
+  ["Pega el QR de tu página en las mesas","Así cada cliente puede volver a pedir"]
+];
+const MISIONES=[];
+for(let s=1;s<=4;s++)DIAS.forEach((d,i)=>{
+  const n=(s-1)*7+i;
+  const tareas=[];
+  if(d==="Lunes")tareas.push({t:"Responde todos los mensajes y comentarios pendientes",s:"Día de descanso: solo 5 minutos",p:10});
+  else{
+    tareas.push({t:`Sube la historia "${HIST_DIA[d]}"`,s:"Está en la sección Historias",p:10});
+    const pub=PUBS.find(p=>p.sem===s&&p.dia===d);
+    if(pub)tareas.push({t:`Publica: ${pub.d.nombre||pub.d.pregunta||pub.d.titulo}`,s:`A las ${pub.hora}, con su texto copiado`,p:30});
+  }
+  if(d!=="Lunes"&&(i%2===0||d==="Domingo"))tareas.push({...(([t,sub])=>({t,s:sub}))(EXTRAS[n%EXTRAS.length]),p:20,extra:true});
+  if(d==="Sábado")tareas.push({t:"Pide una reseña de Google a un cliente",s:"Misión semanal",p:25,extra:true});
+  MISIONES.push({s,d,id:`s${s}${i}`,tareas});
+});
+const NIVELES=[["Grumete",0],["Marinero",100],["Capitán",300],["Almirante",550],["Poseidón",800]];
+const CLAVE="poseidon-ruta-v1";
+let hecho={};try{hecho=JSON.parse(localStorage.getItem(CLAVE)||"{}")}catch(e){}
+function guarda(){try{localStorage.setItem(CLAVE,JSON.stringify(hecho))}catch(e){}}
+function pintaRuta(){
+  let html="",sem=0;
+  MISIONES.forEach(m=>{
+    if(m.s!==sem){sem=m.s;html+=`<div class="semana-t">Semana ${sem}</div>`}
+    html+=`<div class="mision ${m.d==="Lunes"?"cerrado":""}"><div class="cab"><b>${m.d}</b><span>Día ${(m.s-1)*7+DIAS.indexOf(m.d)+1}</span></div>`+
+      m.tareas.map((t,j)=>{const k=`${m.id}-${j}`;return `<label class="tarea ${t.extra?"extra":""}"><input type="checkbox" data-k="${k}" data-p="${t.p}" ${hecho[k]?"checked":""}><span class="caja-check"></span><span class="t">${t.t}<small>${t.s}</small></span><span class="pt">+${t.p}</span></label>`}).join("")+`</div>`;
+  });
+  document.getElementById("misiones").innerHTML=html;
+  marcador(false);
+}
+function marcador(celebra){
+  const pts=Object.values(hecho).reduce((a,b)=>a+b,0);
+  let n=0;NIVELES.forEach((l,i)=>{if(pts>=l[1])n=i});
+  const sig=NIVELES[n+1];
+  document.getElementById("pts").textContent=pts;
+  const nv=document.getElementById("nivel");
+  nv.firstChild.textContent=NIVELES[n][0];
+  document.getElementById("sig").textContent=sig?`Te faltan ${sig[1]-pts} puntos para ${sig[0]}`:"¡Llegaste al nivel máximo!";
+  document.getElementById("barra").style.width=sig?`${(pts-NIVELES[n][1])/(sig[1]-NIVELES[n][1])*100}%`:"100%";
+  document.getElementById("niveles").innerHTML=NIVELES.map(([nm,p],i)=>`<span class="${i<=n?"ok":""}">${nm} · ${p}</span>`).join("");
+  if(celebra&&celebra!==NIVELES[n][0]&&NIVELES.findIndex(l=>l[0]===celebra)<n)avisa(`¡Subiste a ${NIVELES[n][0]}!`);
+}
+document.getElementById("misiones").addEventListener("change",e=>{
+  const c=e.target;if(!c.dataset.k)return;
+  const antes=document.getElementById("nivel").firstChild.textContent;
+  if(c.checked){hecho[c.dataset.k]=+c.dataset.p;avisa(`+${c.dataset.p} puntos`)}else delete hecho[c.dataset.k];
+  guarda();marcador(antes);
+});
+document.getElementById("reiniciar").onclick=()=>{if(confirmar()){hecho={};guarda();pintaRuta()}};
+function confirmar(){const b=document.getElementById("reiniciar");if(b.dataset.ok){delete b.dataset.ok;b.textContent="Reiniciar mi avance";return true}b.dataset.ok=1;b.textContent="Toca otra vez para borrar tu avance";setTimeout(()=>{delete b.dataset.ok;b.textContent="Reiniciar mi avance"},3000);return false}
+pintaRuta();
+</script>
+</body>
+</html>
