@@ -3,259 +3,307 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cuatro Patas, clínica veterinaria</title>
-<meta name="description" content="Consultas, vacunas, cirugía, estética y urgencias para perros y gatos en Bugambilias, Puebla.">
-<meta name="theme-color" content="#14301f">
+<title>Cuatro Patas · Clínica veterinaria en Bugambilias</title>
+<meta name="description" content="Consultas, vacunas, estética y urgencias para perros y gatos en Bugambilias, Puebla.">
+<meta name="theme-color" content="#4f3cff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800;900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --salvia:#eef2e6;
-    --bosque:#14301f;
-    --lila:#c9bbff;
-    --girasol:#ffd23f;
-    --alerta:#c8322f;
-    --musgo:#4c6656;
-    --blanco:#ffffff;
+    --violeta:#4f3cff;
+    --tinta:#16123a;
+    --menta:#bdf5d9;
+    --chicle:#ff9ec7;
+    --sol:#ffd84a;
+    --fondo:#f7f6ff;
+    --alerta:#ff4d4d;
+    --tema:var(--sol);
+    --r:30px;
   }
+  body.gato{--tema:var(--chicle)}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--salvia);color:var(--bosque);font:18px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  :focus-visible{outline:3px solid var(--bosque);outline-offset:3px;border-radius:8px}
-  .caja{max-width:1160px;margin:0 auto;padding:0 20px}
+  html{scroll-behavior:smooth}
+  body{background:var(--fondo);color:var(--tinta);font:17px/1.5 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  :focus-visible{outline:3px solid var(--violeta);outline-offset:3px;border-radius:14px}
+  .app{max-width:1180px;margin:0 auto;padding:12px 14px 0}
+  h1,h2,h3{font-family:Unbounded,sans-serif;letter-spacing:-.02em}
 
-  .urgencia{display:block;background:var(--alerta);color:#fff;text-align:center;padding:10px 16px;font-weight:700;text-decoration:none;font-size:16px}
-  .urgencia span{text-decoration:underline;text-underline-offset:3px}
+  .cab{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 12px}
+  .logo{display:flex;align-items:center;gap:10px;font:700 17px Unbounded,sans-serif}
+  .logo span{width:38px;height:38px;border-radius:12px;background:var(--violeta);display:grid;place-items:center}
+  .urg{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;box-shadow:0 4px 18px rgba(22,18,58,.08)}
+  .urg i{width:9px;height:9px;border-radius:50%;background:var(--alerta);position:relative}
+  .urg i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--alerta);animation:late 1.6s infinite}
+  @keyframes late{from{transform:scale(.5);opacity:1}to{transform:scale(1.4);opacity:0}}
 
-  .tope{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-  .marca{display:flex;align-items:center;gap:10px;font:900 24px/1 Gabarito,sans-serif;text-decoration:none}
-  .marca svg{width:34px;height:34px}
-  .tope a.wa{font-weight:700;text-decoration:none;border-bottom:2px solid var(--bosque)}
+  .switch{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:999px;padding:5px;position:relative;box-shadow:0 4px 18px rgba(22,18,58,.08);margin-bottom:12px}
+  .switch::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--tinta);transition:transform .45s cubic-bezier(.4,1.5,.5,1)}
+  body.gato .switch::before{transform:translateX(100%)}
+  .switch button{position:relative;z-index:1;padding:12px;border-radius:999px;font:700 15px Unbounded,sans-serif;transition:color .3s}
+  .switch button[aria-pressed="true"]{color:#fff}
 
-  /* portada */
-  .portada{position:relative;display:grid;gap:30px;padding:10px 0 60px}
-  h1{font:900 clamp(48px,10vw,96px)/.92 Gabarito,sans-serif;letter-spacing:-.025em;max-width:9ch}
-  .entrada{font-size:20px;color:var(--musgo);max-width:34ch;margin-top:18px}
-  .botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:16px;font:800 17px Gabarito,sans-serif;text-decoration:none;border:0;cursor:pointer}
-  .btn.oscuro{background:var(--bosque);color:var(--salvia)}
-  .btn.claro{background:var(--blanco);color:var(--bosque)}
-  .huellas{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-  .huellas svg{position:absolute;width:38px;height:38px;opacity:.28;animation:pisa .35s both}
-  @keyframes pisa{from{opacity:0}}
-  .texto{position:relative;padding-bottom:84px}
-  .texto > *:not(.huellas){position:relative;z-index:1}
+  .hero{background:var(--tema);border-radius:var(--r);overflow:hidden;position:relative;display:grid;transition:background .5s}
+  .hero-txt{padding:26px 22px 0;position:relative;z-index:2}
+  .hero h1{font-size:clamp(30px,8.2vw,60px);line-height:1.02;font-weight:900}
+  .hero p{margin-top:12px;font-size:18px;max-width:32ch}
+  .hero-foto{position:relative;height:340px;margin-top:10px;background:rgba(22,18,58,.06)}
+  .hero-foto img{object-position:center 30%;transition:opacity .35s}
+  .hero-foto img.fuera{opacity:0}
+  .flota{position:absolute;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:18px;padding:10px 14px;font-size:14px;font-weight:700;box-shadow:0 10px 26px rgba(22,18,58,.14);z-index:3}
+  .flota small{display:block;font-weight:500;opacity:.7;font-size:12px}
+  .f1{left:14px;bottom:16px}
+  .f2{right:14px;top:16px;transform:rotate(4deg)}
 
-  /* calendario de vacunas */
-  .carnet{background:var(--lila);border-radius:28px;padding:24px}
-  .carnet h2{font:800 30px/1.05 Gabarito,sans-serif;margin-bottom:6px}
-  .carnet .nota{font-size:15px;color:#3b3466}
-  .especie{display:grid;grid-template-columns:1fr 1fr;background:rgba(20,48,31,.08);border-radius:14px;padding:4px;margin:18px 0 12px}
-  .especie input{position:absolute;opacity:0;pointer-events:none}
-  .especie label{text-align:center;padding:10px;border-radius:11px;font:800 17px Gabarito,sans-serif;cursor:pointer}
-  .especie input:checked + label{background:var(--bosque);color:var(--salvia)}
-  .especie input:focus-visible + label{outline:3px solid var(--bosque);outline-offset:2px}
-  .campo{display:grid;gap:4px;margin-bottom:10px;font-size:15px;font-weight:700}
-  .campo input{min-height:50px;border:2px solid transparent;border-radius:12px;padding:0 14px;font:18px "Atkinson Hyperlegible",sans-serif;background:var(--blanco);color:var(--bosque);width:100%}
-  .campo input:focus{border-color:var(--bosque);outline:none}
-  .dosis{list-style:none;margin-top:16px;border-top:2px solid rgba(20,48,31,.15)}
-  .dosis li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-bottom:2px solid rgba(20,48,31,.15)}
-  .dosis b{font:800 18px Gabarito,sans-serif}
-  .dosis small{grid-column:1;color:#3b3466;font-size:14px}
-  .dosis time{grid-row:1/3;grid-column:2;align-self:center;text-align:right;font-weight:700;font-size:15px}
-  .dosis .estado{display:block;font-size:13px;font-weight:400}
-  .dosis li.pasada{opacity:.55}
-  .dosis li.siguiente{background:var(--girasol);margin:0 -12px;padding:12px;border-radius:14px;border-bottom-color:transparent}
-  .carnet .btn{width:100%;margin-top:16px}
+  .accesos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 0}
+  .acceso{background:#fff;border-radius:22px;padding:14px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:700;text-align:center;box-shadow:0 4px 18px rgba(22,18,58,.06);transition:transform .15s}
+  .acceso:active{transform:scale(.95)}
+  .acceso svg{width:42px;height:42px;flex:none}
 
-  section{padding:70px 0}
-  section + section{border-top:2px solid rgba(20,48,31,.12)}
-  h2.titulo{font:900 clamp(36px,6vw,58px)/.98 Gabarito,sans-serif;letter-spacing:-.02em;margin-bottom:14px}
-  .bajada{color:var(--musgo);max-width:50ch;margin-bottom:28px}
+  section{padding:46px 0 0}
+  h2{font-size:clamp(28px,6vw,48px);line-height:1.04;font-weight:900;margin-bottom:8px}
+  .bajada{opacity:.75;max-width:46ch;margin-bottom:18px}
 
-  /* servicios */
-  .servicios{display:grid;gap:0;border-top:2px solid var(--bosque)}
-  .servicio{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:start;padding:18px 0;border-bottom:2px solid var(--bosque)}
-  .servicio svg{width:52px;height:52px}
-  .servicio h3{font:800 22px/1.1 Gabarito,sans-serif}
-  .servicio p{color:var(--musgo);font-size:16px;margin-top:4px}
-  .servicio .precio{font-weight:700;white-space:nowrap;font-size:16px;text-align:right}
-  .servicio .precio small{display:block;font-weight:400;color:var(--musgo)}
+  .servicios{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .sv{border-radius:24px;padding:16px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+  .sv h3{font-size:17px;font-weight:700;line-height:1.15}
+  .sv .pr{font:700 22px Unbounded,sans-serif}
+  .sv .pr small{display:block;font:500 12px Onest,sans-serif;opacity:.75}
+  .sv.foto{color:#fff;grid-column:span 2;min-height:230px;padding:0;background:#8a83c9}
+  .sv.foto img{position:absolute;inset:0}
+  .sv.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,18,58,0) 35%,rgba(22,18,58,.75))}
+  .sv.foto .cap{position:relative;z-index:1;margin-top:auto;padding:18px;display:flex;justify-content:space-between;align-items:end;gap:10px}
+  .sv.foto .cap small{display:block;font:500 14px Onest,sans-serif;opacity:.85;margin-top:4px}
+  .sv.ancho{grid-column:span 2}
+  .menta{background:var(--menta)} .chicle{background:var(--chicle)} .violeta{background:var(--violeta);color:#fff} .tinta{background:var(--tinta);color:#fff} .sol{background:var(--sol)}
 
-  /* cupón */
-  .cupon{background:var(--girasol);border-radius:28px;padding:28px;display:grid;gap:16px;align-items:center}
-  .cupon strong{font:900 clamp(32px,6vw,52px)/.95 Gabarito,sans-serif;letter-spacing:-.02em}
-  .cupon p{font-size:17px}
-  .codigo{display:inline-block;background:var(--bosque);color:var(--girasol);padding:8px 16px;border-radius:12px;font:800 22px Gabarito,sans-serif;letter-spacing:.06em}
+  .vac{background:#fff;border-radius:var(--r);padding:20px;box-shadow:0 10px 34px rgba(22,18,58,.08)}
+  .vac .fila{display:grid;gap:10px}
+  .campo{display:grid;gap:4px;font-size:14px;font-weight:700}
+  .campo input{min-height:52px;border-radius:16px;border:2px solid #e6e3ff;background:var(--fondo);padding:0 14px;font:17px Onest,sans-serif;color:var(--tinta);width:100%}
+  .campo input:focus{border-color:var(--violeta);outline:none}
+  .avance{margin:20px 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .avance strong{font:700 18px Unbounded,sans-serif}
+  .avance span{font-size:14px;opacity:.7}
+  .pista{position:relative;height:12px;border-radius:999px;background:#eeecff;overflow:hidden}
+  .pista b{position:absolute;inset:0 auto 0 0;background:var(--violeta);border-radius:999px;transition:width .6s cubic-bezier(.4,1.3,.5,1)}
+  .dosis{list-style:none;margin-top:14px;display:grid;gap:8px}
+  .dosis li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:12px;border-radius:18px;background:var(--fondo)}
+  .dosis .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;background:#e6e3ff}
+  .dosis li.hecha .ic{background:var(--menta)}
+  .dosis li.toca{background:var(--tema);transition:background .5s}
+  .dosis li.toca .ic{background:var(--tinta);color:#fff}
+  .dosis b{display:block;font-weight:700}
+  .dosis small{opacity:.7;font-size:13px}
+  .dosis time{font-weight:700;font-size:14px;text-align:right}
+  .dosis time small{display:block;font-weight:500}
+  .btn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;font:700 15px Unbounded,sans-serif;padding:0 20px;text-align:center}
+  .btn.prim{background:var(--violeta);color:#fff;margin-top:14px}
+  .nota{font-size:13px;opacity:.65;margin-top:10px}
 
-  /* visita */
-  .datos{display:grid;gap:0}
-  .datos div{padding:14px 0;border-bottom:2px solid rgba(20,48,31,.12)}
-  .datos dt{font-size:15px;color:var(--musgo)}
-  .datos dd{font-size:20px;font-weight:700}
-  .pie{padding:10px 0 110px;color:var(--musgo);font-size:15px}
+  .boleto{display:grid;grid-template-columns:1fr auto;background:var(--tinta);color:#fff;border-radius:24px;position:relative;overflow:hidden}
+  .boleto::before,.boleto::after{content:"";position:absolute;width:28px;height:28px;border-radius:50%;background:var(--fondo);right:96px}
+  .boleto::before{top:-14px} .boleto::after{bottom:-14px}
+  .boleto .izq{padding:22px}
+  .boleto .izq strong{display:block;font:900 clamp(22px,5vw,40px)/1.05 Unbounded,sans-serif;margin-bottom:8px}
+  .boleto .izq span{opacity:.75;font-size:15px}
+  .boleto .der{width:110px;border-left:3px dashed rgba(255,255,255,.35);display:grid;place-items:center;background:var(--tema);color:var(--tinta);transition:background .5s}
+  .boleto .der b{writing-mode:vertical-rl;transform:rotate(180deg);font:900 22px Unbounded,sans-serif;letter-spacing:.06em}
 
-  .fija{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(238,242,230,0),var(--salvia) 40%)}
-  .fija a{display:flex;max-width:520px;margin:0 auto;min-height:56px;align-items:center;justify-content:center;border-radius:16px;background:#1f9d55;color:#fff;font:800 17px Gabarito,sans-serif;text-decoration:none}
+  .visita{display:grid;gap:10px}
+  .tarjeta{background:#fff;border-radius:24px;padding:20px;box-shadow:0 4px 18px rgba(22,18,58,.06)}
+  .tarjeta h3{font-size:18px;margin-bottom:10px}
+  .tarjeta div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #eeecff;font-size:15px}
+  .tarjeta div:last-child{border:0}
+  .tarjeta b{text-align:right}
+
+  .pie{font-size:13px;opacity:.65;padding:30px 0 130px}
+  .pie a{text-decoration:underline}
+
+  .barra-abajo{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:flex;gap:8px;max-width:520px;margin:0 auto}
+  .barra-abajo a{flex:1;min-height:58px;border-radius:999px;display:flex;align-items:center;justify-content:center;font:700 15px Unbounded,sans-serif;box-shadow:0 10px 30px rgba(22,18,58,.25)}
+  .barra-abajo .ag{background:#25d366;color:#06381c}
+  .barra-abajo .ll{flex:0 0 58px;background:var(--alerta);color:#fff}
 
   @media (min-width:900px){
-    .portada{grid-template-columns:1.15fr .85fr;align-items:center;gap:64px;padding:30px 0 90px}
-    .dos{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
-    .cupon{grid-template-columns:1fr auto;padding:40px 48px}
-    .fija{display:none}
+    .app{padding:18px 28px 0}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .cab{padding:0;flex:1;justify-content:flex-start;gap:20px}
+    .switch{width:320px;margin:0}
+    .hero{grid-template-columns:1.1fr .9fr;min-height:520px;margin-top:16px}
+    .hero-txt{padding:56px 48px;align-self:center}
+    .hero-foto{height:auto;margin:0}
+    .accesos{gap:14px}
+    .acceso{flex-direction:row;justify-content:center;font-size:15px;padding:16px}
+    .servicios{grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:14px}
+    .sv.foto{grid-row:span 2;min-height:0}
+    .sv.ancho{grid-column:span 4;min-height:0;flex-direction:row;align-items:end}
+    .sv.ancho .pr{text-align:right}
+    .doble{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+    .vac .fila{grid-template-columns:1fr 1fr}
+    .visita{grid-template-columns:1fr 1fr}
+    .barra-abajo{display:none}
     .pie{padding-bottom:40px}
   }
-  @media (prefers-reduced-motion:reduce){.huellas svg{animation:none;opacity:.28}}
+  @media (prefers-reduced-motion:reduce){.urg i::after{animation:none}.switch::before,.pista b{transition:none}}
 </style>
 </head>
 <body>
-<a class="urgencia" href="tel:2220000000">¿Es una urgencia? Llama ahora al <span>222 000 0000</span></a>
-
-<div class="caja">
-  <header class="tope">
-    <a class="marca" href="#">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ffd23f"/><g fill="#14301f"><ellipse cx="20" cy="25" rx="7" ry="6"/><circle cx="12" cy="17" r="3"/><circle cx="17" cy="12.5" r="3"/><circle cx="23" cy="12.5" r="3"/><circle cx="28" cy="17" r="3"/></g></svg>
-      Cuatro Patas
-    </a>
-    <a class="wa" href="#">Agendar cita</a>
-  </header>
-
-  <div class="portada">
-    <div class="texto">
-      <div class="huellas" id="huellas" aria-hidden="true"></div>
-      <h1>Perros y gatos sanos en Bugambilias</h1>
-      <p class="entrada">Consultas, vacunas, cirugía y estética en una clínica de barrio. Te atendemos con cita o sin cita, y las urgencias por teléfono.</p>
-      <div class="botones">
-        <a class="btn oscuro wa" href="#">Agendar por WhatsApp</a>
-        <a class="btn claro" href="#servicios">Ver servicios y precios</a>
-      </div>
+<div class="app">
+  <div class="top">
+    <header class="cab">
+      <a class="logo" href="#"><span><svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><g fill="#fff"><ellipse cx="20" cy="26" rx="8" ry="7"/><circle cx="10" cy="16" r="3.6"/><circle cx="16" cy="10" r="3.6"/><circle cx="24" cy="10" r="3.6"/><circle cx="30" cy="16" r="3.6"/></g></svg></span>Cuatro Patas</a>
+      <a class="urg" href="tel:2220000000"><i></i>Urgencias</a>
+    </header>
+    <div class="switch" role="group" aria-label="¿Para quién es?">
+      <button type="button" data-m="perro" aria-pressed="true">Perro</button>
+      <button type="button" data-m="gato" aria-pressed="false">Gato</button>
     </div>
-
-    <form class="carnet" id="carnet" onsubmit="return false">
-      <h2>¿Qué vacuna le toca?</h2>
-      <p class="nota">Pon la fecha de nacimiento y te mostramos su calendario.</p>
-      <div class="especie" role="radiogroup" aria-label="Especie">
-        <input type="radio" name="especie" id="perro" value="perro" checked><label for="perro">Perro</label>
-        <input type="radio" name="especie" id="gato" value="gato"><label for="gato">Gato</label>
-      </div>
-      <label class="campo">Nombre<input id="mascota" placeholder="Por ejemplo, Canela" maxlength="20" autocomplete="off"></label>
-      <label class="campo">Fecha de nacimiento<input type="date" id="nacio"></label>
-      <ul class="dosis" id="dosis" aria-live="polite"></ul>
-      <a class="btn oscuro" id="agendarVacuna" href="#">Agendar esta vacuna</a>
-      <p class="nota" style="margin-top:12px">Es una guía general. En la consulta ajustamos el calendario a la salud de tu mascota.</p>
-    </form>
   </div>
-</div>
 
-<div class="caja">
-  <section id="servicios" class="dos">
-    <div>
-      <h2 class="titulo">Servicios y precios</h2>
-      <p class="bajada">Precios de referencia. Te confirmamos el total antes de cualquier procedimiento.</p>
+  <div class="hero">
+    <div class="hero-txt">
+      <h1 id="titulo">Consultas, vacunas y mimos para tu perro</h1>
+      <p>Clínica de barrio en Bugambilias. Llegas con o sin cita, y las urgencias se atienden por teléfono todos los días.</p>
     </div>
-    <div class="servicios" id="servicios-lista"></div>
+    <div class="hero-foto">
+      <img id="heroImg" alt="Perro feliz con fondo amarillo">
+      <div class="flota f1">Vacunas desde $280<small>con carnet incluido</small></div>
+      <div class="flota f2" id="abierto">Abierto hoy<small>9:00 a 20:00</small></div>
+    </div>
+  </div>
+
+  <nav class="accesos" aria-label="Accesos rápidos">
+    <a class="acceso wa" href="#"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="14" fill="#bdf5d9"/><path d="M13 15h16M13 21h16M13 27h9" stroke="#16123a" stroke-width="3" stroke-linecap="round"/></svg>Agendar</a>
+    <a class="acceso" href="#vacunas"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="14" fill="#ffd84a"/><path d="M27 11l4 4M29 13L17 25l-4 1 1-4 12-12M20 18l3 3M11 31l3-3" fill="none" stroke="#16123a" stroke-width="3" stroke-linecap="round"/></svg>Vacunas</a>
+    <a class="acceso" href="tel:2220000000"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="14" fill="#ff4d4d"/><path d="M21 12v12" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="21" cy="30" r="2.5" fill="#fff"/></svg>Urgencia</a>
+    <a class="acceso" href="https://maps.google.com/?q=Bugambilias+Puebla"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="14" fill="#ff9ec7"/><path d="M21 32s-8-8-8-14a8 8 0 0 1 16 0c0 6-8 14-8 14z" fill="#16123a"/><circle cx="21" cy="18" r="3" fill="#ff9ec7"/></svg>Llegar</a>
+  </nav>
+
+  <section>
+    <h2>Lo que hacemos</h2>
+    <p class="bajada">Precios de referencia. Siempre te confirmamos el total antes de empezar.</p>
+    <div class="servicios">
+      <div class="sv foto"><img id="svFoto" alt="Veterinaria revisando a un perro salchicha" loading="lazy"><div class="cap"><h3>Consulta general<small>revisión completa y plan de cuidados</small></h3><span class="pr">$350</span></div></div>
+      <div class="sv sol"><h3>Vacunas</h3><span class="pr"><small>desde</small>$280</span></div>
+      <div class="sv menta"><h3>Desparasitación</h3><span class="pr"><small>desde</small>$150</span></div>
+      <div class="sv chicle"><h3>Baño y corte</h3><span class="pr"><small>desde</small>$250</span></div>
+      <div class="sv violeta"><h3>Esterilización</h3><span class="pr"><small>con valoración</small>Cotiza</span></div>
+      <a class="sv tinta ancho" href="tel:2220000000"><h3>Urgencias todos los días</h3><span class="pr"><small>atropellamientos, intoxicaciones o dificultad para respirar</small>Llama primero</span></a>
+    </div>
+  </section>
+
+  <section id="vacunas" class="doble">
+    <div>
+      <h2 id="vacTitulo">¿Qué vacuna le toca a tu perro?</h2>
+      <p class="bajada">Pon su fecha de nacimiento y te mostramos su calendario, cuánto lleva y qué sigue.</p>
+    </div>
+    <div class="vac">
+      <div class="fila">
+        <label class="campo">Nombre<input id="mascota" placeholder="Por ejemplo, Canela" maxlength="20" autocomplete="off"></label>
+        <label class="campo">Fecha de nacimiento<input type="date" id="nacio"></label>
+      </div>
+      <div class="avance"><strong id="lleva">Lleva 1 de 5</strong><span id="falta"></span></div>
+      <div class="pista"><b id="barra" style="width:20%"></b></div>
+      <ul class="dosis" id="dosis" aria-live="polite"></ul>
+      <a class="btn prim" id="agendarVac" href="#">Agendar vacuna</a>
+      <p class="nota">Es una guía general. En la consulta ajustamos el calendario a la salud de tu mascota.</p>
+    </div>
   </section>
 
   <section>
-    <div class="cupon">
-      <div>
-        <strong>20% menos en la primera consulta</strong>
-        <p>Muestra esta pantalla en recepción o menciónalo al agendar.</p>
-      </div>
-      <span class="codigo">LIBRITO</span>
+    <div class="boleto">
+      <div class="izq"><strong>20% menos en tu primera consulta</strong><span>Muestra esta pantalla en recepción o menciónalo al agendar.</span></div>
+      <div class="der"><b>LIBRITO</b></div>
     </div>
   </section>
 
-  <section class="dos" id="visita">
-    <div>
-      <h2 class="titulo">Visítanos</h2>
-      <p class="bajada">Hay estacionamiento frente a la clínica y sala de espera separada para gatos.</p>
-      <a class="btn oscuro" href="https://maps.google.com/?q=Bugambilias+Puebla">Abrir en el mapa</a>
+  <section class="visita">
+    <div class="tarjeta">
+      <h3>Horario</h3>
+      <div><span>Lunes a sábado</span><b>9:00 a 20:00</b></div>
+      <div><span>Domingo</span><b>Solo urgencias</b></div>
+      <div><span>Urgencias</span><b><a href="tel:2220000000">222 000 0000</a></b></div>
     </div>
-    <dl class="datos">
-      <div><dt>Consultas</dt><dd>Lunes a sábado, de 9:00 a 20:00</dd></div>
-      <div><dt>Urgencias</dt><dd>Todos los días, llamando al <a href="tel:2220000000">222 000 0000</a></dd></div>
-      <div><dt>Dirección</dt><dd>Calle Ejemplo 78, Bugambilias, Puebla</dd></div>
-    </dl>
+    <div class="tarjeta">
+      <h3>Dónde estamos</h3>
+      <div><span>Dirección</span><b>Calle Ejemplo 78, Bugambilias</b></div>
+      <div><span>Estacionamiento</span><b>Frente a la clínica</b></div>
+      <div><span>Gatos</span><b>Sala de espera aparte</b></div>
+    </div>
   </section>
 
-  <p class="pie">Esta página viene con tu librito de Cuatro Patas.</p>
+  <p class="pie">Esta página viene con tu librito de Cuatro Patas. Fotos de <a href="https://unsplash.com/@escape_your_mind?utm_source=libritos&utm_medium=referral">Michael G</a>, <a href="https://unsplash.com/@kabofoods?utm_source=libritos&utm_medium=referral">Kabo</a>, <a href="https://unsplash.com/@alexandermassph?utm_source=libritos&utm_medium=referral">Alexander Mass</a> y <a href="https://unsplash.com/@thisisareku?utm_source=libritos&utm_medium=referral">Alexandre Boucey</a> en <a href="https://unsplash.com/?utm_source=libritos&utm_medium=referral">Unsplash</a>.</p>
 </div>
 
-<div class="fija"><a class="wa" href="#">Agendar por WhatsApp</a></div>
+<div class="barra-abajo">
+  <a class="ag wa" href="#">Agendar por WhatsApp</a>
+  <a class="ll" href="tel:2220000000" aria-label="Llamar a urgencias"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+</div>
 
 <script>
   const WHATSAPP="5212220000000";
   const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
-  document.querySelectorAll(".wa").forEach(a=>a.href=wa("Hola, vengo del librito de Cuatro Patas. Quiero agendar una cita."));
-
-  // iconos de línea
-  const ico={
-    consulta:`<circle cx="26" cy="26" r="25" fill="#c9bbff"/><path d="M17 14v10a9 9 0 0 0 18 0V14M26 33v4a6 6 0 0 0 12 0v-5" fill="none" stroke="#14301f" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="30" r="3" fill="#14301f"/>`,
-    vacuna:`<circle cx="26" cy="26" r="25" fill="#ffd23f"/><g fill="none" stroke="#14301f" stroke-width="3" stroke-linecap="round"><path d="M33 13l6 6M36 16l-17 17-5 1 1-5 17-17M24 22l3 3M20 26l3 3M14 38l4-4"/></g>`,
-    pastilla:`<circle cx="26" cy="26" r="25" fill="#ffffff"/><g transform="rotate(-40 26 26)"><rect x="12" y="19" width="28" height="14" rx="7" fill="none" stroke="#14301f" stroke-width="3"/><path d="M26 19v14" stroke="#14301f" stroke-width="3"/></g>`,
-    cirugia:`<circle cx="26" cy="26" r="25" fill="#c9bbff"/><path d="M15 26h22M26 15v22" stroke="#14301f" stroke-width="5" stroke-linecap="round"/>`,
-    bano:`<circle cx="26" cy="26" r="25" fill="#ffd23f"/><g fill="none" stroke="#14301f" stroke-width="3"><circle cx="20" cy="22" r="6"/><circle cx="32" cy="20" r="4"/><circle cx="31" cy="32" r="5"/></g>`,
-    urgencia:`<circle cx="26" cy="26" r="25" fill="#c8322f"/><path d="M26 15v14" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="36" r="2.6" fill="#fff"/>`
-  };
-  const SERVICIOS=[
-    ["consulta","Consulta general","Revisión completa, peso y plan de cuidados.","$350"],
-    ["vacuna","Vacunas","Cachorros, gatitos y refuerzos anuales. Te damos carnet.","desde $280"],
-    ["pastilla","Desparasitación","Interna cada tres meses y externa contra pulgas y garrapatas.","desde $150"],
-    ["cirugia","Esterilización","Perros y gatos, con valoración previa y seguimiento.","Cotiza"],
-    ["bano","Baño y corte","Con citas por talla para que no esperen juntos.","desde $250"],
-    ["urgencia","Urgencias","Atropellamientos, intoxicaciones o dificultad para respirar.","Llama primero"]
-  ];
-  document.getElementById("servicios-lista").innerHTML=SERVICIOS.map(([i,t,d,p])=>`
-    <div class="servicio"><svg viewBox="0 0 52 52" aria-hidden="true">${ico[i]}</svg>
-      <div><h3>${t}</h3><p>${d}</p></div>
-      <div class="precio">${p}</div></div>`).join("");
-
-  // calendario general de vacunas (semanas de edad)
-  const PLAN={
-    perro:[[6,"Puppy","Moquillo y parvovirus"],[8,"Múltiple","Primera dosis"],[12,"Múltiple","Refuerzo"],[16,"Rabia","Primera dosis"],[52,"Refuerzo anual","Múltiple y rabia"]],
-    gato:[[8,"Triple felina","Primera dosis"],[12,"Triple felina","Refuerzo"],[16,"Rabia","Primera dosis"],[52,"Refuerzo anual","Triple felina y rabia"]]
-  };
+  const foto=(id,w)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
   const $=id=>document.getElementById(id);
+
+  const MODO={
+    perro:{titulo:"Consultas, vacunas y mimos para tu perro",img:foto("1658337921250-10578c1372fa",900),alt:"Perro feliz con fondo amarillo",sv:foto("1770836037793-95bdbf190f71",900),svAlt:"Veterinaria revisando a un perro salchicha",
+      plan:[[6,"Puppy","moquillo y parvovirus"],[8,"Múltiple","primera dosis"],[12,"Múltiple","refuerzo"],[16,"Rabia","primera dosis"],[52,"Refuerzo anual","múltiple y rabia"]]},
+    gato:{titulo:"Consultas, vacunas y mimos para tu gato",img:foto("1596854372745-0906a0593bca",900),alt:"Gato atigrado naranja",sv:foto("1597838816882-4435b1977fbe",900),svAlt:"Gato atigrado con cara de sorpresa",
+      plan:[[8,"Triple felina","primera dosis"],[12,"Triple felina","refuerzo"],[16,"Rabia","primera dosis"],[52,"Refuerzo anual","triple felina y rabia"]]}
+  };
+  let modo="perro";
+
+  function ponModo(m){
+    modo=m; document.body.classList.toggle("gato",m==="gato");
+    document.querySelectorAll(".switch button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
+    const M=MODO[m], img=$("heroImg");
+    $("titulo").textContent=M.titulo;
+    $("vacTitulo").textContent=`¿Qué vacuna le toca a tu ${m}?`;
+    img.classList.add("fuera");
+    setTimeout(()=>{img.src=M.img;img.alt=M.alt;img.classList.remove("fuera")},180);
+    $("svFoto").src=M.sv; $("svFoto").alt=M.svAlt;
+    document.querySelectorAll(".wa").forEach(a=>a.href=wa(`Hola, vengo del librito de Cuatro Patas. Quiero agendar una cita para mi ${m}.`));
+    calcular();
+  }
+  document.querySelector(".switch").addEventListener("click",e=>{const b=e.target.closest("button");if(b)ponModo(b.dataset.m)});
+
+  const ah=new Date(), dia=ah.getDay(), hr=ah.getHours()+ah.getMinutes()/60;
+  if(dia===0){$("abierto").innerHTML="Hoy solo urgencias<small>llama al 222 000 0000</small>"}
+  else if(hr<9||hr>=20){$("abierto").innerHTML=`Cerrado ahora<small>abrimos ${hr<9?"hoy":"mañana"} a las 9:00</small>`}
+
   const hoy=new Date(); hoy.setHours(0,0,0,0);
-  const inicial=new Date(hoy); inicial.setDate(inicial.getDate()-7*7);
-  $("nacio").value=inicial.toISOString().slice(0,10);
-  $("nacio").max=hoy.toISOString().slice(0,10);
-  const fmt=d=>d.toLocaleDateString("es-MX",{day:"numeric",month:"short",year:"numeric"});
-
+  const ini=new Date(hoy); ini.setDate(ini.getDate()-63);
+  const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  $("nacio").value=iso(ini); $("nacio").max=iso(hoy);
+  const fmt=d=>d.toLocaleDateString("es-MX",{day:"numeric",month:"short"});
   function calcular(){
-    const especie=document.querySelector("input[name=especie]:checked").value;
-    const nombre=$("mascota").value.trim()||(especie==="perro"?"tu perro":"tu gato");
-    const v=$("nacio").value;
-    if(!v){$("dosis").innerHTML="<li><b>Pon la fecha de nacimiento</b><small>Si no la sabes, pon una aproximada.</small></li>";return}
-    const nac=new Date(v+"T00:00:00");
-    let sig=null;
-    $("dosis").innerHTML=PLAN[especie].map(([sem,vac,det])=>{
+    const plan=MODO[modo].plan, nombre=$("mascota").value.trim()||`tu ${modo}`;
+    const v=$("nacio").value; if(!v) return;
+    const nac=new Date(v+"T00:00:00"); let sig=null, hechas=0;
+    $("dosis").innerHTML=plan.map(([sem,vac,det],i)=>{
       const f=new Date(nac); f.setDate(f.getDate()+sem*7);
-      let clase="",estado="";
-      if(f<hoy){clase="pasada";estado="ya debió aplicarse"}
-      else if(!sig){sig={vac,f};clase="siguiente";estado="le toca"}
-      return `<li class="${clase}"><b>${vac}</b><small>${det} · ${sem<52?sem+" semanas":"al año"}</small><time datetime="${f.toISOString().slice(0,10)}">${fmt(f)}<span class="estado">${estado}</span></time></li>`;
+      let c="",ic=i+1;
+      if(f<hoy){c="hecha";ic="✓";hechas++}
+      else if(!sig){sig={vac,f};c="toca";ic="→"}
+      const dias=Math.round((f-hoy)/864e5);
+      const cuando=c==="hecha"?"ya debió aplicarse":c==="toca"?(dias===0?"hoy":`en ${dias} días`):"";
+      return `<li class="${c}"><span class="ic">${ic}</span><div><b>${vac}</b><small>${det}, ${sem<52?sem+" semanas":"al año"}</small></div><time>${fmt(f)}<small>${cuando}</small></time></li>`;
     }).join("");
-    const btn=$("agendarVacuna");
-    if(sig){btn.textContent=`Agendar ${sig.vac.toLowerCase()} para ${nombre}`;btn.href=wa(`Hola, vengo del librito de Cuatro Patas. Quiero agendar la vacuna ${sig.vac} para ${nombre}, le toca el ${fmt(sig.f)}.`)}
-    else{btn.textContent=`Agendar revisión para ${nombre}`;btn.href=wa(`Hola, vengo del librito de Cuatro Patas. Quiero agendar una revisión de vacunas para ${nombre}.`)}
+    $("lleva").textContent=`Lleva ${hechas} de ${plan.length}`;
+    $("barra").style.width=`${Math.max(4,hechas/plan.length*100)}%`;
+    $("falta").textContent=sig?`Sigue: ${sig.vac.toLowerCase()}`:"Calendario completo";
+    const a=$("agendarVac");
+    if(sig){a.textContent=`Agendar ${sig.vac.toLowerCase()} para ${nombre}`;a.href=wa(`Hola, vengo del librito de Cuatro Patas. Quiero agendar la vacuna ${sig.vac} para ${nombre}, le toca el ${fmt(sig.f)}.`)}
+    else{a.textContent=`Agendar revisión para ${nombre}`;a.href=wa(`Hola, vengo del librito de Cuatro Patas. Quiero agendar una revisión para ${nombre}.`)}
   }
-  document.getElementById("carnet").addEventListener("input",calcular);
-  calcular();
-
-  // huellas que cruzan la portada una sola vez
-  const huella=`<svg viewBox="0 0 40 40"><g fill="#14301f"><ellipse cx="20" cy="26" rx="8" ry="7"/><circle cx="10" cy="16" r="3.6"/><circle cx="16" cy="10" r="3.6"/><circle cx="24" cy="10" r="3.6"/><circle cx="30" cy="16" r="3.6"/></g></svg>`;
-  const caja=$("huellas"); const pasos=9;
-  for(let i=0;i<pasos;i++){
-    const d=document.createElement("div"); d.innerHTML=huella; const s=d.firstChild;
-    const t=i/(pasos-1);
-    s.style.left=(t*90)+"%";
-    s.style.bottom=(i%2?10:34)+"px";
-    s.style.transform=`rotate(${90+(i%2?8:-8)}deg)`;
-    s.style.animationDelay=(0.3+i*0.18)+"s";
-    caja.appendChild(s);
-  }
+  $("mascota").addEventListener("input",calcular);
+  $("nacio").addEventListener("input",calcular);
+  ponModo("perro");
 </script>
 </body>
 </html>
