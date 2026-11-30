@@ -13,29 +13,43 @@ body{margin:0;background:var(--cal);color:var(--tinta);font:16px/1.5 'Instrument
 header{background:var(--bug);color:#fff;padding:18px;border-bottom:3px solid var(--tinta)}
 h1,h2{font-family:'Bricolage Grotesque',sans-serif;margin:0}
 h1{font-size:26px}
-main{max-width:860px;margin:0 auto;padding:18px}
-.card{background:#fff;border:3px solid var(--tinta);border-radius:20px;padding:16px;margin-bottom:14px}
-input,button,select{font:inherit}
-input{border:3px solid var(--tinta);border-radius:999px;padding:12px 16px;width:100%;margin:10px 0}
-.btn{border:3px solid var(--tinta);border-radius:999px;padding:10px 18px;background:var(--maiz);font-weight:700;cursor:pointer;color:var(--tinta)}
-.cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.cifras div{background:#fff;border:3px solid var(--tinta);border-radius:16px;padding:12px;text-align:center}
-.cifras b{display:block;font:800 32px 'Bricolage Grotesque',sans-serif;color:var(--bug)}
-.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-.filtros button{border:2px solid var(--tinta);border-radius:999px;padding:6px 12px;background:#fff;cursor:pointer}
+h2{font-size:22px;margin:26px 0 10px}
+main{max-width:860px;margin:0 auto;padding:18px 18px 60px}
+.card{background:#fff;border:3px solid var(--tinta);border-radius:20px;padding:16px;margin-bottom:12px}
+input,button,select,textarea{font:inherit}
+input,textarea{border:3px solid var(--tinta);border-radius:16px;padding:12px 16px;width:100%;margin:8px 0;background:#fff;color:var(--tinta)}
+textarea{min-height:70px;resize:vertical}
+.btn{border:3px solid var(--tinta);border-radius:999px;padding:9px 16px;background:var(--maiz);font-weight:700;cursor:pointer;color:var(--tinta)}
+.btn.verde{background:var(--hoja);color:#fff}
+.btn.blanco{background:#fff}
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cifras div{background:#fff;border:3px solid var(--tinta);border-radius:16px;padding:10px;text-align:center;font-size:14px}
+.cifras b{display:block;font:800 28px 'Bricolage Grotesque',sans-serif;color:var(--bug)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:18px 0 4px;position:sticky;top:0;background:var(--cal);padding:8px 0;z-index:2}
+.tabs button{flex:none;border:3px solid var(--tinta);border-radius:999px;padding:8px 14px;background:#fff;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--tinta);color:#fff}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.filtros button{border:2px solid var(--tinta);border-radius:999px;padding:5px 11px;background:#fff;cursor:pointer;font-size:14px}
 .filtros button.on{background:var(--tinta);color:#fff}
-.ap{display:grid;gap:6px}
-.ap .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--rosa);padding:3px 9px;border-radius:999px;width:max-content}
-.ap small{color:var(--suave)}
-.ap .x{justify-self:end;background:none;border:0;color:#a11;cursor:pointer;font-size:14px;text-decoration:underline}
+.ap{display:grid;gap:8px}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--rosa);padding:3px 9px;border-radius:999px;width:max-content}
+small{color:var(--suave)}
+.acc{display:flex;gap:8px;flex-wrap:wrap}
+.link{background:none;border:0;color:#a11;cursor:pointer;font-size:14px;text-decoration:underline;padding:0}
+.bar{display:grid;grid-template-columns:140px 1fr 36px;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.bar span.b{height:16px;border-radius:999px;background:var(--bug);border:2px solid var(--tinta);min-width:4px}
+.lista2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lista2 ol{margin:6px 0 0;padding-left:20px}
 .oculto{display:none}
+.nota{font-size:14px;color:var(--suave);margin:0 0 10px}
+@media(max-width:600px){.cifras{grid-template-columns:repeat(2,1fr)}.lista2{grid-template-columns:1fr}.bar{grid-template-columns:110px 1fr 30px}}
 </style>
 </head>
 <body>
-<header><h1>Buga escucha 🌺</h1><div>Panel privado · lo que la colonia le cuenta a Buga</div></header>
+<header><h1>Buga escucha 🌺</h1><div>Panel privado · el cerebro de Buga</div></header>
 <main>
   <div class="card" id="login">
-    <h2>Escribe tu clave</h2>
+    <h2 style="margin-top:0">Escribe tu clave</h2>
     <form id="f"><input id="pin" type="password" autocomplete="current-password" placeholder="Clave del panel"><button class="btn">Entrar</button></form>
     <p id="err" style="color:#a11"></p>
   </div>
@@ -43,40 +57,104 @@ input{border:3px solid var(--tinta);border-radius:999px;padding:12px 16px;width:
     <div class="cifras">
       <div><b id="cm">0</b>🎨 Mural</div>
       <div><b id="ch">0</b>🐝 Huerto</div>
-      <div><b id="ca">0</b>Aportes</div>
+      <div><b id="ca">0</b>Por revisar</div>
+      <div><b id="cr">0</b>Recuerdos</div>
     </div>
-    <div class="filtros" id="filtros"></div>
-    <div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn" id="copiar" type="button">Copiar para Claude</button><button class="btn" id="recargar" type="button" style="background:#fff">Actualizar</button></div>
-    <div id="lista"></div>
+    <div class="tabs" id="tabs">
+      <button data-t="revisar" class="on">Por revisar</button>
+      <button data-t="memoria">Memoria de Buga</button>
+      <button data-t="intereses">Qué le interesa a la gente</button>
+    </div>
+
+    <section id="t-revisar">
+      <p class="nota">Lo que la gente le contó a Buga. <b>Aprobar</b> lo convierte en algo que Buga sabe (puedes corregir el texto antes). <b>Descartar</b> lo borra.</p>
+      <div class="filtros" id="filtros"></div>
+      <div class="acc" style="margin-bottom:12px"><button class="btn" id="copiar" type="button">Copiar todo para Claude</button><button class="btn blanco" id="recargar" type="button">Actualizar</button></div>
+      <div id="lista"></div>
+    </section>
+
+    <section id="t-memoria" class="oculto">
+      <p class="nota">Esto es lo que Buga sabe de la colonia además de su información base. Lo usa en sus pláticas a partir de unos 2 minutos después de agregarlo.</p>
+      <div class="card">
+        <b>Enséñale algo a Buga</b>
+        <textarea id="nuevo" maxlength="300" placeholder="Ej.: En Camelias abrió una panadería que hace conchas de nata los domingos."></textarea>
+        <button class="btn verde" id="ensenar" type="button">Que Buga lo sepa</button>
+      </div>
+      <div id="mem"></div>
+    </section>
+
+    <section id="t-intereses" class="oculto">
+      <p class="nota">De qué platica la gente con Buga (anónimo). Úsalo para decidir qué publicar.</p>
+      <div class="card" id="cats"></div>
+      <div class="lista2">
+        <div class="card"><b>Calles que más salen</b><ol id="calles"></ol></div>
+        <div class="card"><b>Negocios que más salen</b><ol id="negocios"></ol></div>
+      </div>
+      <div class="card"><b>Temas recientes</b><ol id="recientes"></ol></div>
+    </section>
   </div>
 </main>
 <script>
 let PIN='';try{PIN=sessionStorage.getItem('buga-pin')||''}catch(e){}
-let datos=null,filtro='todos';
+let datos=null,filtro='todos',tab='revisar';
 const nombres={todos:'Todos',idea:'Ideas',problema:'Problemas',recomendacion:'Recomendaciones',historia:'Historias',evento:'Eventos',opinion_proyecto:'Sobre el proyecto'};
+const cats={comida:'Comida y recetas',negocios:'Negocios',eventos:'Eventos',problemas_colonia:'Problemas de la colonia',naturaleza:'Naturaleza y plantas',historia:'Historia',cultura_musica:'Cultura y música',bienestar:'Bienestar',mascotas:'Mascotas',proyecto_mural_huerto:'Mural o huerto',clima:'Clima',familia_escuela:'Familia y escuela',otro:'Otro'};
+const $=id=>document.getElementById(id);
 async function carga(body){
   const r=await fetch('/api/buga-panel',{method:body?'POST':'GET',headers:{'x-pin':PIN,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
-  if(r.status===401){document.getElementById('err').textContent='Clave incorrecta.';document.getElementById('login').classList.remove('oculto');document.getElementById('app').classList.add('oculto');return}
+  if(r.status===401){$('err').textContent='Clave incorrecta.';$('login').classList.remove('oculto');$('app').classList.add('oculto');return}
+  if(!r.ok){alert('No se pudo cargar. Intenta de nuevo.');return}
   datos=await r.json();try{sessionStorage.setItem('buga-pin',PIN)}catch(e){}
-  document.getElementById('login').classList.add('oculto');document.getElementById('app').classList.remove('oculto');pinta()}
+  $('login').classList.add('oculto');$('app').classList.remove('oculto');pinta()}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function fecha(f){return new Date(f).toLocaleString('es-MX',{dateStyle:'medium',timeStyle:'short'})}
 function pinta(){
-  document.getElementById('cm').textContent=datos.conteo.mural;document.getElementById('ch').textContent=datos.conteo.huerto;document.getElementById('ca').textContent=datos.aportes.length;
-  const fl=document.getElementById('filtros');fl.innerHTML='';
+  $('cm').textContent=datos.conteo.mural;$('ch').textContent=datos.conteo.huerto;$('ca').textContent=datos.aportes.length;$('cr').textContent=datos.memoria.length;
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  ['revisar','memoria','intereses'].forEach(t=>$('t-'+t).classList.toggle('oculto',t!==tab));
+  // Por revisar
+  const fl=$('filtros');fl.innerHTML='';
   Object.keys(nombres).forEach(k=>{const n=k==='todos'?datos.aportes.length:datos.aportes.filter(a=>a.tipo===k).length;if(k!=='todos'&&!n)return;
-    const b=document.createElement('button');b.textContent=nombres[k]+' ('+n+')';b.className=filtro===k?'on':'';b.onclick=()=>{filtro=k;pinta()};fl.appendChild(b)});
-  const l=document.getElementById('lista');l.innerHTML='';
+    const b=el('button',filtro===k?'on':'',nombres[k]+' ('+n+')');b.onclick=()=>{filtro=k;pinta()};fl.appendChild(b)});
+  const l=$('lista');l.innerHTML='';
   const vis=datos.aportes.filter(a=>filtro==='todos'||a.tipo===filtro);
-  if(!vis.length)l.innerHTML='<div class="card">Todavía no hay aportes. Comparte la página para que la gente platique con Buga.</div>';
-  vis.forEach(a=>{const c=document.createElement('div');c.className='card ap';
-    const f=new Date(a.fecha).toLocaleString('es-MX',{dateStyle:'medium',timeStyle:'short'});
-    c.innerHTML='<span class="tag"></span><div class="t"></div><small></small><button class="x" type="button">Borrar</button>';
-    c.querySelector('.tag').textContent=nombres[a.tipo]||a.tipo;c.querySelector('.t').textContent=a.resumen;
-    c.querySelector('small').textContent=[f,a.calle&&('Calle: '+a.calle),a.negocio&&('Negocio: '+a.negocio)].filter(Boolean).join(' · ');
-    c.querySelector('.x').onclick=()=>{if(confirm('¿Borrar este aporte?'))carga({borrar:a.url})};l.appendChild(c)})}
-document.getElementById('f').onsubmit=e=>{e.preventDefault();PIN=document.getElementById('pin').value.trim();carga()};
-document.getElementById('recargar').onclick=()=>carga();
-document.getElementById('copiar').onclick=()=>{const t='Buga escucha · '+new Date().toLocaleDateString('es-MX')+'\nVotos: mural '+datos.conteo.mural+', huerto '+datos.conteo.huerto+'\n\n'+datos.aportes.map(a=>'- ['+(nombres[a.tipo]||a.tipo)+'] '+a.resumen+(a.calle?' (calle: '+a.calle+')':'')+(a.negocio?' (negocio: '+a.negocio+')':'')).join('\n');
-  navigator.clipboard.writeText(t).then(()=>{document.getElementById('copiar').textContent='¡Copiado!';setTimeout(()=>document.getElementById('copiar').textContent='Copiar para Claude',1500)})};
+  if(!vis.length)l.appendChild(el('div','card','No hay nada por revisar. Comparte la página para que la gente platique con Buga.'));
+  vis.forEach(a=>{const c=el('div','card ap');c.appendChild(el('span','tag',nombres[a.tipo]||a.tipo));
+    const ta=el('textarea');ta.value=a.resumen;ta.maxLength=300;c.appendChild(ta);
+    c.appendChild(el('small',null,[fecha(a.fecha),a.calle&&('Calle: '+a.calle),a.negocio&&('Negocio: '+a.negocio)].filter(Boolean).join(' · ')));
+    const acc=el('div','acc');const ok=el('button','btn verde','Aprobar → Buga lo sabe');ok.type='button';
+    ok.onclick=()=>{ok.disabled=true;ok.textContent='Guardando…';carga({aprobar:{url:a.url,texto:ta.value}})};
+    const no=el('button','link','Descartar');no.type='button';no.onclick=()=>{if(confirm('¿Descartar este aporte?'))carga({borrar:a.url})};
+    acc.append(ok,no);c.appendChild(acc);l.appendChild(c)});
+  // Memoria
+  const m=$('mem');m.innerHTML='';
+  if(!datos.memoria.length)m.appendChild(el('div','card','Buga todavía no tiene recuerdos aprobados. Aprueba aportes o enséñale algo arriba.'));
+  datos.memoria.forEach(x=>{const c=el('div','card ap');c.appendChild(el('div',null,x.texto));
+    c.appendChild(el('small',null,fecha(x.fecha)+(x.de==='aporte'?' · vino de una plática':' · lo agregaste tú')));
+    const o=el('button','link','Olvidar');o.type='button';o.onclick=()=>{if(confirm('¿Que Buga olvide esto?'))carga({olvidar:x.url})};c.appendChild(o);m.appendChild(c)});
+  // Intereses
+  const t=datos.temas,pc=t.porCategoria,max=Math.max(1,...Object.values(pc));
+  const cc=$('cats');cc.innerHTML='<b>Temas de plática</b>';
+  const orden=Object.entries(pc).sort((a,b)=>b[1]-a[1]);
+  if(!orden.some(([,n])=>n))cc.appendChild(el('p','nota','Todavía no hay pláticas.'));
+  orden.filter(([,n])=>n).forEach(([k,n])=>{const r=el('div','bar');r.appendChild(el('span',null,cats[k]||k));const b=el('span','b');b.style.width=(n*100/max)+'%';const w=el('span');w.appendChild(b);r.appendChild(w);r.appendChild(el('b',null,n));cc.appendChild(r)});
+  const lst=(id,arr)=>{const o=$(id);o.innerHTML='';if(!arr.length){o.appendChild(el('li',null,'—'));return}arr.forEach(x=>o.appendChild(el('li',null,x.nombre+' ('+x.n+')')))};
+  lst('calles',t.calles);lst('negocios',t.negocios);
+  const rc=$('recientes');rc.innerHTML='';(t.detalles.length?t.detalles:[{detalle:'—'}]).forEach(x=>rc.appendChild(el('li',null,(x.detalle||'')+(x.categoria?' · '+(cats[x.categoria]||x.categoria):''))));
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;pinta()});
+$('f').onsubmit=e=>{e.preventDefault();PIN=$('pin').value.trim();carga()};
+$('recargar').onclick=()=>carga();
+$('ensenar').onclick=()=>{const v=$('nuevo').value.trim();if(!v)return;$('nuevo').value='';carga({recordar:v})};
+$('copiar').onclick=()=>{const t=datos.temas;const txt='Buga escucha · '+new Date().toLocaleDateString('es-MX')
+  +'\nVotos: mural '+datos.conteo.mural+', huerto '+datos.conteo.huerto
+  +'\n\nTEMAS DE PLÁTICA:\n'+Object.entries(t.porCategoria).filter(([,n])=>n).sort((a,b)=>b[1]-a[1]).map(([k,n])=>'- '+(cats[k]||k)+': '+n).join('\n')
+  +'\nCalles: '+t.calles.map(x=>x.nombre+' ('+x.n+')').join(', ')
+  +'\nNegocios: '+t.negocios.map(x=>x.nombre+' ('+x.n+')').join(', ')
+  +'\nTemas recientes: '+t.detalles.map(x=>x.detalle).filter(Boolean).join('; ')
+  +'\n\nPOR REVISAR:\n'+datos.aportes.map(a=>'- ['+(nombres[a.tipo]||a.tipo)+'] '+a.resumen+(a.calle?' (calle: '+a.calle+')':'')+(a.negocio?' (negocio: '+a.negocio+')':'')).join('\n')
+  +'\n\nMEMORIA DE BUGA:\n'+datos.memoria.map(x=>'- '+x.texto).join('\n');
+  navigator.clipboard.writeText(txt).then(()=>{$('copiar').textContent='¡Copiado!';setTimeout(()=>$('copiar').textContent='Copiar todo para Claude',1500)})};
 if(PIN)carga();
 </script>
 </body>

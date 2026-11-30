@@ -53,6 +53,70 @@ export async function aportes(max = 300) {
   return datos.filter(Boolean);
 }
 
+
+// ---------- Memoria de Buga (solo lo que el usuario aprueba) ----------
+export async function recordar(texto, de) {
+  const t = String(texto || '').trim().slice(0, 300);
+  if (!t) throw new Error('vacío');
+  await put(`buga/memoria/${Date.now()}.json`, JSON.stringify({ texto: t, de: de || 'panel', fecha: new Date().toISOString() }), {
+    access: 'public', addRandomSuffix: true, contentType: 'application/json'
+  });
+}
+
+async function leerPrefijo(prefix, max) {
+  const out = []; let cursor;
+  do {
+    const r = await list({ prefix, cursor, limit: 1000 });
+    out.push(...r.blobs); cursor = r.hasMore ? r.cursor : undefined;
+  } while (cursor && out.length < 3000);
+  out.sort((a, b) => b.pathname.localeCompare(a.pathname));
+  const sel = out.slice(0, max);
+  const datos = await Promise.all(sel.map(async b => {
+    try { const j = await (await fetch(b.url, { cache: 'no-store' })).json(); return { ...j, url: b.url, ruta: b.pathname }; }
+    catch { return null; }
+  }));
+  return datos.filter(Boolean);
+}
+
+export const memoria = (max = 150) => leerPrefijo('buga/memoria/', max);
+
+let cacheMemoria = { t: 0, texto: '' };
+export async function memoriaParaPrompt() {
+  if (Date.now() - cacheMemoria.t < 120000) return cacheMemoria.texto;
+  const m = await memoria(150).catch(() => []);
+  const texto = m.reverse().map(x => '- ' + x.texto).join('\n');
+  cacheMemoria = { t: Date.now(), texto };
+  return texto;
+}
+
+// ---------- Temas: de qué quiere hablar la gente (conteo anónimo) ----------
+export const CATEGORIAS = ['comida', 'negocios', 'eventos', 'problemas_colonia', 'naturaleza', 'historia', 'cultura_musica', 'bienestar', 'mascotas', 'proyecto_mural_huerto', 'clima', 'familia_escuela', 'otro'];
+
+export async function anotarTema(a) {
+  const categoria = CATEGORIAS.includes(a.categoria) ? a.categoria : 'otro';
+  const limpio = {
+    fecha: new Date().toISOString(), categoria,
+    detalle: a.detalle ? String(a.detalle).slice(0, 120) : null,
+    calle: a.calle ? String(a.calle).slice(0, 60) : null,
+    negocio: a.negocio ? String(a.negocio).slice(0, 80) : null
+  };
+  await put(`buga/temas/${categoria}/${Date.now()}.json`, JSON.stringify(limpio), {
+    access: 'public', addRandomSuffix: true, contentType: 'application/json'
+  });
+}
+
+export async function resumenTemas() {
+  const porCategoria = {};
+  await Promise.all(CATEGORIAS.map(async c => { porCategoria[c] = await contarPrefijo(`buga/temas/${c}/`); }));
+  const recientes = await leerPrefijo('buga/temas/', 400);
+  const cuenta = k => {
+    const m = {};
+    recientes.forEach(r => { const v = (r[k] || '').trim(); if (v) { const key = v.toLowerCase(); m[key] = m[key] || { nombre: v, n: 0 }; m[key].n++; } });
+    return Object.values(m).sort((a, b) => b.n - a.n).slice(0, 10);
+  };
+  return { porCategoria, calles: cuenta('calle'), negocios: cuenta('negocio'), detalles: recientes.slice(0, 30).map(r => ({ categoria: r.categoria, detalle: r.detalle, fecha: r.fecha })) };
+}
+
 export async function borrar(url) {
   if (!/^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/buga\//.test(url)) throw new Error('url');
   await del(url);
