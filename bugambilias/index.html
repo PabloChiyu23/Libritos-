@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Buga · Colonia Bugambilias, Puebla · Guía, negocios y vida local</title>
+<meta name="description" content="Buga es la anfitriona de la colonia Bugambilias, Puebla: negocios recomendados, Tianguis Alternativo, calles con nombre de flor, la Guía Paraíso impresa y retos para hacer de la colonia un paraíso.">
+<meta name="theme-color" content="#b5185e">
+<link rel="canonical" href="https://libritos-two.vercel.app/bugambilias">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Buga · Hagamos de Bugambilias un paraíso">
+<meta property="og:description" content="Negocios, calles-flor, tianguis y la Guía Paraíso de la colonia Bugambilias, Puebla.">
+<meta property="og:url" content="https://libritos-two.vercel.app/bugambilias">
+<meta property="og:image" content="https://libritos-two.vercel.app/bugambilias/img/p1.webp">
+<link rel="icon" href="img/flor-bugambilias.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://libritos-two.vercel.app/bugambilias#buga",
+      "name": "Buga · En Bugambilias",
+      "alternateName": ["Buga", "Guía Paraíso Bugambilias"],
+      "description": "Personaje y medio local de la colonia Bugambilias, Puebla: Instagram @en.bugambilias y la Guía Paraíso, boletín impreso mensual con negocios y vida de la colonia.",
+      "url": "https://libritos-two.vercel.app/bugambilias",
+      "logo": "https://libritos-two.vercel.app/bugambilias/img/logo-color.webp",
+      "image": "https://libritos-two.vercel.app/bugambilias/img/buga-saluda.webp",
+      "sameAs": ["https://www.instagram.com/en.bugambilias/"],
+      "areaServed": {"@id": "https://libritos-two.vercel.app/bugambilias#colonia"}
+    },
+    {
+      "@type": "Place",
+      "@id": "https://libritos-two.vercel.app/bugambilias#colonia",
+      "name": "Colonia Bugambilias",
+      "description": "Colonia del sur de la ciudad de Puebla con calles con nombre de flor (Dalias, Lirios, Nardos, Camelias, Orquídeas, Tulipanes, Margaritas), la Laguna de San Baltazar y vista a los volcanes.",
+      "address": {"@type": "PostalAddress", "addressLocality": "Puebla", "addressRegion": "Puebla", "addressCountry": "MX"}
+    },
+    {
+      "@type": "LocalBusiness",
+      "name": "Tianguis Alternativo de Puebla",
+      "description": "Tianguis de productores locales desde 2007: verdura y fruta orgánica, pan de masa madre, quesos, semillas y productos para cuidar el planeta.",
+      "address": {"@type": "PostalAddress", "streetAddress": "Dalias 6105-A", "addressLocality": "Bugambilias, Puebla", "addressRegion": "Puebla", "addressCountry": "MX"},
+      "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Saturday", "opens": "10:00"}],
+      "sameAs": ["https://www.instagram.com/tianguisalternativodepuebla/"]
+    },
+    {
+      "@type": "CafeOrCoffeeShop",
+      "name": "Simbiosis Mx",
+      "description": "Café de especialidad, matcha ceremonial, tisanas, chocolate, cold brew y métodos de filtrado.",
+      "servesCuisine": "Café de especialidad",
+      "priceRange": "$100 promedio",
+      "address": {"@type": "PostalAddress", "streetAddress": "Av. Las Margaritas 618, local 4A, Plaza Alpa", "addressLocality": "Bugambilias, Puebla", "addressRegion": "Puebla", "addressCountry": "MX"},
+      "sameAs": ["https://www.instagram.com/simbiosis.kfs.mx/"]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bug:#b5185e;--flor:#f43868;--rosa:#f6c6d8;--hoja:#1e4a38;--tal:#1f3e8f;--maiz:#e9b23b;
+  --ladrillo:#c2532b;--cal:#f7f0e4;--tinta:#241c1e;--vino:#8a122e;--suave:#6b5d5f;
+  --r:28px;--borde:3px solid var(--tinta);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cal);color:var(--tinta);font:17px/1.55 'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(34px,8vw,56px);line-height:.95;font-weight:800}
+h3{font-size:24px;line-height:1.1;font-weight:800}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.eyebrow{display:inline-block;justify-self:start;width:max-content;max-width:100%;font:700 13px/1 'Instrument Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:8px 12px;border-radius:999px;background:var(--tinta);color:var(--cal);margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 22px;border-radius:999px;border:var(--borde);font:700 17px 'Instrument Sans',sans-serif;text-decoration:none;cursor:pointer;background:var(--cal);color:var(--tinta);box-shadow:4px 4px 0 var(--tinta);transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--tinta)}
+.btn.rosa{background:var(--rosa)}.btn.maiz{background:var(--maiz)}.btn.oscuro{background:var(--tinta);color:var(--cal);box-shadow:4px 4px 0 var(--bug)}
+.ico{width:20px;height:20px;flex:none}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--bug);border-bottom:var(--borde)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.top img{height:40px;width:auto}
+.top nav{display:none;gap:22px}
+.top nav a{color:#fff;text-decoration:none;font-weight:600}
+.top .ig{color:#fff;display:flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:15px}
+@media(min-width:900px){.top nav{display:flex}}
+
+/* hero */
+.hero{background:var(--bug);color:#fff;position:relative;overflow:hidden;border-bottom:var(--borde)}
+.hero::before{content:"";position:absolute;inset:0;background:url(img/patron.webp) center/420px;opacity:.13;mix-blend-mode:screen}
+.hero .wrap{position:relative;display:grid;gap:6px;padding-top:34px}
+.hero h1{font-size:clamp(46px,13vw,104px);line-height:.88;font-weight:800;letter-spacing:-.04em}
+.hero h1 em{font-style:normal;color:var(--rosa);display:block}
+.hero p.lead{font-size:20px;max-width:30ch;margin:16px 0 22px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .buga{width:min(66vw,420px);justify-self:center;margin-top:18px;margin-bottom:-6px;transform-origin:50% 90%;animation:hola 3.6s ease-in-out infinite}
+.globo{position:absolute;right:6%;top:-4px;background:#fff;color:var(--tinta);border:var(--borde);border-radius:22px;padding:10px 14px;font:800 17px 'Bricolage Grotesque',sans-serif;transform:rotate(4deg)}
+.buga-box{position:relative;justify-self:center}
+@keyframes hola{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1.2fr 1fr;align-items:end;padding-top:64px}.hero .copy{padding-bottom:70px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ticker */
+.ticker{background:var(--maiz);border-bottom:var(--borde);overflow:hidden;white-space:nowrap;font:800 20px 'Bricolage Grotesque',sans-serif}
+.ticker div{display:inline-block;padding:12px 0;animation:corre 28s linear infinite}
+.ticker span{margin:0 18px}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+section{padding:64px 0}
+.sec-head{display:grid;gap:10px;margin-bottom:28px}
+.sec-head p{margin:0;color:var(--suave);font-size:18px;max-width:52ch}
+
+/* mándaselo */
+.manda{background:var(--rosa);border-bottom:var(--borde)}
+.manda-card{background:#fff;border:var(--borde);border-radius:var(--r);box-shadow:8px 8px 0 var(--tinta);padding:22px;display:grid;gap:18px;max-width:760px}
+.manda-frase{font:800 clamp(30px,7vw,48px)/1.05 'Bricolage Grotesque',sans-serif;min-height:3.2em}
+.manda-frase b{color:var(--bug)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2px solid var(--tinta);background:var(--cal);border-radius:999px;padding:9px 14px;font:600 15px 'Instrument Sans',sans-serif;cursor:pointer;color:var(--tinta)}
+.chip[aria-pressed=true]{background:var(--tinta);color:var(--cal)}
+.manda-acc{display:flex;gap:12px;flex-wrap:wrap}
+.btn.wa{background:#25d366}
+.manda .side{display:none}
+@media(min-width:900px){.manda .wrap{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:center}.manda .side{display:block}}
+
+/* recomienda */
+.bento{display:grid;gap:16px}
+.card{border:var(--borde);border-radius:var(--r);overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.card .body{padding:20px;display:grid;gap:10px}
+.card .meta{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:16px}
+.card .meta li{display:flex;gap:8px}
+.card .meta li::before{content:"✿";color:var(--bug)}
+.card.tianguis{background:var(--hoja);color:var(--cal)}
+.card.tianguis .meta li::before{color:var(--maiz)}
+.card.cafe{background:var(--cal)}
+.card .fig{background:var(--maiz);display:flex;justify-content:center;padding:18px 0 0}
+.card.tianguis .fig{background:#2b6650}
+.card .fig img{height:220px!important;width:auto}
+.card.tu{background:var(--tal);color:#fff;justify-content:center}
+.card.tu .body{padding:28px}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--maiz);color:var(--tinta);width:max-content}
+@media(min-width:760px){.bento{grid-template-columns:1fr 1fr}.card.tu{grid-column:span 2}}
+@media(min-width:1040px){.bento{grid-template-columns:1.1fr 1fr 1fr}.card.tu{grid-column:auto}}
+
+/* calles */
+.calles{background:var(--tinta);color:var(--cal);border-top:var(--borde);border-bottom:var(--borde)}
+.calles .sec-head p{color:#cfc4bd}
+.flores{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.flor{background:#000;font:inherit;color:inherit;border-radius:22px;border:2px solid #3a3032;padding:10px 10px 14px;text-align:center;cursor:pointer;transition:transform .15s;position:relative}
+.flor:active,.flor.on{transform:scale(.97) rotate(-2deg)}
+.flor img{aspect-ratio:1;object-fit:contain;width:100%;transition:transform .3s}
+.flor.on img{transform:scale(1.08) rotate(8deg)}
+.placa{display:inline-block;background:var(--tal);color:#fff;border:2px solid #fff;border-radius:8px;padding:4px 12px;font:800 16px 'Bricolage Grotesque',sans-serif;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 0 0 3px var(--tal)}
+.flor small{display:block;color:#bfb3ad;margin-top:8px;font-size:14px;min-height:2.6em}
+@media(min-width:760px){.flores{grid-template-columns:repeat(4,1fr)}}
+
+/* paraiso */
+.pasos{display:grid;gap:18px;counter-reset:p}
+.paso{border:var(--borde);border-radius:var(--r);background:#fff;overflow:hidden;align-self:start}
+.paso img{aspect-ratio:1;object-fit:contain;background:#fff;width:100%}
+.paso .t{padding:16px 18px 20px;border-top:var(--borde);display:flex;gap:14px;align-items:center}
+.paso .n{counter-increment:p;flex:none;width:46px;height:46px;border-radius:50%;background:var(--bug);color:#fff;display:grid;place-items:center;font:800 22px 'Bricolage Grotesque',sans-serif}
+.paso .n::before{content:counter(p)}
+.paso p{margin:2px 0 0;color:var(--suave);font-size:15px}
+@media(max-width:759px){.pasos{grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin:0 -18px;padding-left:18px;padding-right:18px}.paso{scroll-snap-align:start}}
+@media(min-width:760px){.pasos{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1040px){.pasos{grid-template-columns:repeat(5,1fr)}.paso .t{flex-direction:column;align-items:flex-start;gap:10px}.paso h3{font-size:21px}}
+
+/* reto */
+.reto{background:var(--maiz);border-top:var(--borde);border-bottom:var(--borde)}
+.reto .wrap{display:grid;gap:28px}
+.dias{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.dia{display:flex;align-items:center;gap:14px;background:var(--cal);border:var(--borde);border-radius:18px;padding:12px 16px;cursor:pointer;font-weight:600;user-select:none}
+.dia .box{flex:none;width:30px;height:30px;border:var(--borde);border-radius:9px;display:grid;place-items:center;background:#fff;font-weight:800}
+.dia.ok{background:var(--hoja);color:var(--cal)}
+.dia.ok .box{background:var(--maiz);color:var(--tinta)}
+.dia.ok .box::before{content:"✓"}
+.dia em{font-style:normal;white-space:nowrap;color:var(--suave);font-size:14px;margin-left:auto}
+.dia.ok em{color:#cfe0d6}
+.reto img{border:var(--borde);border-radius:var(--r);background:#fff}
+.cuenta{font:800 22px 'Bricolage Grotesque',sans-serif}
+@media(min-width:900px){.reto .wrap{grid-template-columns:1fr 1fr;align-items:center}}
+
+/* guia */
+.guia .wrap{display:grid;gap:22px}
+.guia-box{border:var(--borde);border-radius:var(--r);background:var(--vino);color:#fff;padding:26px;position:relative;overflow:hidden}
+.guia-box h2 span{display:block;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;font-size:1.15em;color:var(--rosa)}
+.guia-box ul{padding-left:20px;margin:16px 0 22px}
+.guia-box li{margin:6px 0}
+.guia-box .buga{position:absolute;right:-30px;bottom:-20px;width:190px;opacity:.95}
+.guia-box .contenido{position:relative;z-index:1;max-width:520px}
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cifra{border:var(--borde);border-radius:20px;background:#fff;padding:14px;text-align:center}
+.cifra b{display:block;font:800 clamp(28px,7vw,42px)/1 'Bricolage Grotesque',sans-serif;color:var(--bug)}
+.cifra span{font-size:14px;color:var(--suave)}
+@media(min-width:900px){.guia .wrap{grid-template-columns:1.4fr 1fr;align-items:stretch}.cifras{grid-template-columns:1fr}.cifra{display:grid;place-content:center}.guia-box .buga{width:200px;right:-20px}.guia-box .contenido{max-width:72%}}
+@media(max-width:600px){.guia-box{padding-bottom:170px}}
+
+/* participa */
+.part{display:grid;gap:14px}
+.part a{display:flex;align-items:center;gap:16px;text-decoration:none;border:var(--borde);border-radius:22px;padding:16px 18px;background:#fff;box-shadow:5px 5px 0 var(--tinta);transition:transform .12s,box-shadow .12s}
+.part a:active{transform:translate(5px,5px);box-shadow:none}
+.part img{width:72px;height:72px!important;object-fit:contain;flex:none}
+.part b{display:block;font:800 21px/1.1 'Bricolage Grotesque',sans-serif}
+.part span{color:var(--suave);font-size:15px}
+.part .flecha{margin-left:auto;font-size:26px;font-weight:800}
+@media(min-width:900px){.part{grid-template-columns:repeat(3,1fr)}}
+
+footer{background:var(--tinta);color:var(--cal);padding:48px 0 120px;border-top:var(--borde)}
+footer .wrap{display:grid;gap:18px}
+footer img{height:56px;width:auto}
+footer p{margin:0;color:#cfc4bd;max-width:60ch}
+footer a{color:var(--rosa)}
+
+/* barra fija */
+.fija{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:flex;gap:10px}
+.fija .btn{flex:1;min-height:54px;font-size:16px;padding:10px 12px}
+@media(min-width:900px){.fija{left:auto;right:24px;bottom:24px}.fija .btn{flex:none}}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--tinta);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:.25s;z-index:40;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#inicio" aria-label="Buga, inicio"><img src="img/logo-blanco.webp" alt="Buga" width="81" height="40"></a>
+    <nav aria-label="Secciones">
+      <a href="#recomienda">Buga recomienda</a>
+      <a href="#calles">Calles-flor</a>
+      <a href="#paraiso">Paraíso</a>
+      <a href="#guia">Guía Paraíso</a>
+    </nav>
+    <a class="ig" href="https://www.instagram.com/en.bugambilias/" target="_blank" rel="noopener">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@en.bugambilias
+    </a>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div class="copy">
+      <span class="eyebrow" style="background:var(--cal);color:var(--bug)">Colonia Bugambilias · Puebla</span>
+      <h1>Hola, soy Buga. <em>Hagamos de esto un paraíso.</em></h1>
+      <p class="lead">Soy la anfitriona de Bugambilias: te cuento qué pasa, dónde comprar aquí a la vuelta y cómo hacer más bonita la colonia, cuadra por cuadra.</p>
+      <div class="ctas">
+        <a class="btn maiz" href="#recomienda">¿A dónde voy hoy?</a>
+        <a class="btn" href="https://www.instagram.com/en.bugambilias/" target="_blank" rel="noopener">Sígueme en Instagram</a>
+      </div>
+    </div>
+    <div class="buga-box">
+      <div class="globo">¡Bienvenid@!</div>
+      <img class="buga" src="img/buga-saluda.webp" alt="Buga, una bugambilia magenta con pico largo, saludando" width="520" height="567">
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span>✿ Dalias</span><span>✿ Lirios</span><span>✿ Nardos</span><span>✿ Camelias</span><span>✿ Orquídeas</span><span>✿ Tulipanes</span><span>✿ Margaritas</span><span>✿ Buga es de quien la vive, aunque sea por un rato</span>
+  <span>✿ Dalias</span><span>✿ Lirios</span><span>✿ Nardos</span><span>✿ Camelias</span><span>✿ Orquídeas</span><span>✿ Tulipanes</span><span>✿ Margaritas</span><span>✿ Buga es de quien la vive, aunque sea por un rato</span>
+</div></div>
+
+<!-- MÁNDASELO -->
+<section class="manda" id="mandaselo">
+  <div class="wrap">
+    <div>
+      <div class="sec-head">
+        <span class="eyebrow">Mándaselo a…</span>
+        <h2>Elige a quién y mándalo por WhatsApp</h2>
+      </div>
+      <div class="manda-card">
+        <div class="manda-frase" id="frase" aria-live="polite"></div>
+        <div class="chips" id="chips" role="group" aria-label="Elige una frase"></div>
+        <div class="manda-acc">
+          <a class="btn wa" id="btnWa" href="#" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.2.3 0 .6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+            Mandar por WhatsApp
+          </a>
+          <button class="btn" id="btnOtra" type="button">Otra frase ↻</button>
+        </div>
+      </div>
+    </div>
+    <img class="side" src="img/buga-corazon.webp" alt="" width="300" height="395" loading="lazy">
+  </div>
+</section>
+
+<!-- RECOMIENDA -->
+<section id="recomienda">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Buga recomienda</span>
+      <h2>Compra aquí a la vuelta</h2>
+      <p>Negocios y proyectos de la colonia que ya conocí. Cada vez que compras cerca, Bugambilias se pone más bonita.</p>
+    </div>
+    <div class="bento">
+      <article class="card tianguis">
+        <div class="fig"><img src="img/buga-mercado.webp" alt="Buga con su canasta del mercado" loading="lazy" width="520" height="597"></div>
+        <div class="body">
+          <span class="tag">Cada sábado</span>
+          <h3>Tianguis Alternativo de Puebla</h3>
+          <p style="margin:0">Productores de la región desde 2007: verdura y fruta orgánica, pan de masa madre, quesos, semillas y cosas para cuidar el planeta.</p>
+          <ul class="meta">
+            <li>Dalias 6105-A, Bugambilias</li>
+            <li>Sábados desde las 10:00</li>
+            <li>Lleva tu bolsa</li>
+          </ul>
+          <a class="btn maiz" href="https://www.instagram.com/tianguisalternativodepuebla/" target="_blank" rel="noopener" style="margin-top:6px">Ver su Instagram</a>
+        </div>
+      </article>
+      <article class="card cafe">
+        <div class="fig" style="background:var(--rosa)"><img src="img/buga-cafe.webp" alt="Buga con una taza de café" loading="lazy" width="520" height="653"></div>
+        <div class="body">
+          <span class="tag">Para las mañanas de 8°</span>
+          <h3>Simbiosis Mx</h3>
+          <p style="margin:0">Café de especialidad, matcha ceremonial, tisanas, chocolate, cold brew y filtrados.</p>
+          <ul class="meta">
+            <li>Plaza Alpa, Av. Las Margaritas 618, local 4A</li>
+            <li>Ticket promedio: $100</li>
+          </ul>
+          <a class="btn rosa" href="https://www.instagram.com/simbiosis.kfs.mx/" target="_blank" rel="noopener" style="margin-top:6px">Ver su Instagram</a>
+        </div>
+      </article>
+      <article class="card tu">
+        <div class="body">
+          <img src="img/buga-senala.webp" alt="" width="150" height="185" loading="lazy" style="width:130px">
+          <h3 style="font-size:32px">¿Tienes un negocio en Bugambilias?</h3>
+          <p style="margin:0">Cuéntame de él. Puedes aparecer gratis aquí y en Instagram, pedir una muestra de 3 publicaciones o anunciarte en la Guía Paraíso.</p>
+          <a class="btn maiz" href="https://tally.so/r/WJ8bvJ" target="_blank" rel="noopener" style="margin-top:8px">Quiero aparecer</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CALLES -->
+<section class="calles" id="calles">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" style="background:var(--tal)">De aquí soy</span>
+      <h2>Las calles con nombre de flor</h2>
+      <p>En Bugambilias hasta la dirección florece. Toca tu calle.</p>
+    </div>
+    <div class="flores" id="flores"></div>
+  </div>
+</section>
+
+<!-- PARAÍSO -->
+<section id="paraiso">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Buena vecindad</span>
+      <h2>Cómo hacer de Bugambilias un paraíso</h2>
+      <p>Un paraíso no se encuentra: se construye, cuadra por cuadra. Cinco pasos chiquitos.</p>
+    </div>
+    <div class="pasos">
+      <div class="paso"><img src="img/p1.webp" alt="Buga saluda a una vecina que barre su banqueta" loading="lazy" width="640" height="640"><div class="t"><span class="n"></span><div><h3>Saluda primero</h3><p>Un buenos días cambia la cuadra.</p></div></div></div>
+      <div class="paso"><img src="img/p2.webp" alt="Buga sale de la tiendita con su bolsa" loading="lazy" width="640" height="640"><div class="t"><span class="n"></span><div><h3>Compra aquí a la vuelta</h3><p>Tu dinero se queda en la colonia.</p></div></div></div>
+      <div class="paso"><img src="img/p3.webp" alt="Buga platica con el señor de los tamales" loading="lazy" width="640" height="640"><div class="t"><span class="n"></span><div><h3>Aprende un nombre</h3><p>El de quien te vende los tamales, por ejemplo.</p></div></div></div>
+      <div class="paso"><img src="img/p4.webp" alt="Buga barre su banqueta" loading="lazy" width="640" height="640"><div class="t"><span class="n"></span><div><h3>Deja tu banqueta mejor</h3><p>Barrer, regar, una maceta.</p></div></div></div>
+      <div class="paso"><img src="img/p5.webp" alt="Buga le deja agua a un perrito" loading="lazy" width="640" height="640"><div class="t"><span class="n"></span><div><h3>Cuida a quien no tiene voz</h3><p>Un traste de agua afuera ayuda.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RETO -->
+<section class="reto" id="reto">
+  <div class="wrap">
+    <div>
+      <div class="sec-head">
+        <span class="eyebrow">Reto 7 días con Buga</span>
+        <h2>Hábitos chiquitos, colonia más bonita</h2>
+        <p style="color:var(--tinta)">Ve palomeando cada día. Se guarda en este teléfono.</p>
+      </div>
+      <ul class="dias" id="dias"></ul>
+      <p class="cuenta" id="cuenta"></p>
+    </div>
+    <img src="img/r1.webp" alt="Buga camina por la colonia sin celular y saluda a un gato" loading="lazy" width="640" height="640">
+  </div>
+</section>
+
+<!-- GUÍA -->
+<section class="guia" id="guia">
+  <div class="wrap">
+    <div class="guia-box">
+      <div class="contenido">
+        <span class="eyebrow" style="background:var(--cal);color:var(--vino)">Impresa y gratis</span>
+        <h2>Guía <span>Paraíso</span></h2>
+        <p style="font-size:19px;margin:14px 0 0">La guía mensual de Bugambilias en papel: historia de la colonia, agenda, recetas, crucigrama, mascotas perdidas y encontradas, y los negocios de aquí.</p>
+        <ul>
+          <li>Llega a partir de diciembre 2026.</li>
+          <li>Patrocinio: presencia en la guía + hasta 4 publicaciones al mes en Instagram.</li>
+        </ul>
+        <a class="btn maiz" href="https://tally.so/r/WJ8bvJ" target="_blank" rel="noopener">Quiero patrocinar</a>
+      </div>
+      <img class="buga" src="img/buga-megafono.webp" alt="" loading="lazy" width="520" height="568">
+    </div>
+    <div class="cifras">
+      <div class="cifra"><b>300</b><span>ejemplares al mes</span></div>
+      <div class="cifra"><b>16</b><span>páginas</span></div>
+      <div class="cifra"><b>$0</b><span>para quien la lee</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTICIPA -->
+<section style="padding-top:0" id="participa">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Tu turno</span>
+      <h2>Buga te escucha</h2>
+    </div>
+    <div class="part">
+      <a href="https://tally.so/r/5XZVRP" target="_blank" rel="noopener"><img src="img/buga-letrero.webp" alt="" loading="lazy"><div><b>Buga pregunta</b><span>¿Qué le hace falta a Bugambilias para ser un paraíso?</span></div><span class="flecha">›</span></a>
+      <a href="https://tally.so/r/vXXYvX" target="_blank" rel="noopener"><img src="img/buga-celebra.webp" alt="" loading="lazy"><div><b>Comparte con Buga</b><span>Historias, fotos viejas, eventos, mascotas perdidas.</span></div><span class="flecha">›</span></a>
+      <a href="https://www.instagram.com/en.bugambilias/" target="_blank" rel="noopener"><img src="img/flor-bugambilias.webp" alt="" loading="lazy"><div><b>Sígueme en Instagram</b><span>@en.bugambilias: lo de hoy en la colonia.</span></div><span class="flecha">›</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo-blanco.webp" alt="Buga" width="114" height="56">
+    <p>Buga es un personaje hecho con inteligencia artificial para la colonia Bugambilias, Puebla. Es de quien la vive, aunque sea por un rato.</p>
+    <p>Instagram: <a href="https://www.instagram.com/en.bugambilias/" target="_blank" rel="noopener">@en.bugambilias</a> · ¿Negocio? <a href="https://tally.so/r/WJ8bvJ" target="_blank" rel="noopener">Escríbele a Buga</a></p>
+  </div>
+</footer>
+
+<div class="fija">
+  <a class="btn wa" id="fijaWa" href="#" target="_blank" rel="noopener">
+    <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Compartir</a>
+  <a class="btn oscuro" href="https://tally.so/r/WJ8bvJ" target="_blank" rel="noopener">Tengo un negocio</a>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const URL_PAG='https://libritos-two.vercel.app/bugambilias';
+const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
+
+/* Mándaselo */
+const frases=[
+  ['quien te debe un cafecito','☕'],
+  ['quien siempre dice "un sábado voy al tianguis"','🥕'],
+  ['quien vive en una calle con nombre de flor','🌸'],
+  ['quien te invitaría unos tacos','🌮'],
+  ['quien empieza el reto contigo','✅'],
+  ['quien saluda primero en la cuadra','👋']
+];
+let fi=0;
+const elF=document.getElementById('frase'),elC=document.getElementById('chips'),bW=document.getElementById('btnWa');
+frases.forEach(([f,e],i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=e+' '+f.split(' ').slice(0,4).join(' ')+(f.split(' ').length>4?'…':'');b.onclick=()=>pon(i);elC.appendChild(b)});
+function pon(i){fi=i;const[f,e]=frases[i];elF.innerHTML='Mándaselo a <b>'+f+'</b> '+e;
+  [...elC.children].forEach((c,j)=>c.setAttribute('aria-pressed',j===i));
+  bW.href=wa('Mándaselo a '+f+' '+e+'\n\nBuga, de la colonia Bugambilias, te manda esto 🌺 '+URL_PAG);}
+document.getElementById('btnOtra').onclick=()=>pon((fi+1)%frases.length);
+pon(0);
+document.getElementById('fijaWa').href=wa('Mira la página de Buga, de la colonia Bugambilias 🌺 '+URL_PAG);
+
+/* Calles */
+const calles=[['dalias','Dalias','Ahí está el Tianguis Alternativo, los sábados.'],['lirios','Lirios','Busca la palmera de Lirios y Nardos.'],['nardos','Nardos','Huele a noche: el nardo abre de noche.'],['camelias','Camelias','Camelia: flor de invierno, como ahorita.'],['orquideas','Orquídeas','La más elegante del barrio.'],['tulipanes','Tulipanes','Rojo como el atardecer de aquí.'],['margaritas','Margaritas','La avenida: café, plazas y vida.'],['bugambilias','Bugambilias','La que le da nombre a todo.']];
+const elFl=document.getElementById('flores'),toast=document.getElementById('toast');
+calles.forEach(([k,n,d])=>{const a=document.createElement('button');a.type='button';a.className='flor';
+  a.innerHTML='<img src="img/flor-'+k+'.webp" alt="Flor de '+n.toLowerCase()+'" loading="lazy" width="300" height="300"><span class="placa">'+(k==='bugambilias'?'Col. ':'Calle ')+n+'</span><small>'+d+'</small>';
+  a.onclick=()=>{document.querySelectorAll('.flor.on').forEach(x=>x!==a&&x.classList.remove('on'));a.classList.toggle('on');
+    if(a.classList.contains('on')){toast.textContent='¡'+n+' es de aquí! 🌸';toast.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('on'),1600)}};
+  elFl.appendChild(a)});
+
+/* Reto */
+const retos=['Camina 15 minutos sin celular','Desayuna sin pantallas','Escribe tres cosas que agradeces','Muévete con una canción','Haz algo amable en secreto','Apaga el celular una hora antes de dormir','Cuéntale a Buga qué hábito te quedas'];
+let hechos=[];try{hechos=JSON.parse(localStorage.getItem('buga-reto')||'[]')}catch(e){}
+const elD=document.getElementById('dias'),elN=document.getElementById('cuenta');
+function cuenta(){const n=hechos.length;elN.textContent=n===7?'¡Lo lograste! 7 de 7 🌺 Cuéntaselo a Buga en Instagram.':n+' de 7 días hechos'}
+retos.forEach((r,i)=>{const li=document.createElement('li');li.className='dia'+(hechos.includes(i)?' ok':'');li.tabIndex=0;li.setAttribute('role','checkbox');li.setAttribute('aria-checked',hechos.includes(i));
+  li.innerHTML='<span class="box"></span><span>'+r+'</span><em>Día '+(i+1)+'</em>';
+  const t=()=>{hechos=hechos.includes(i)?hechos.filter(x=>x!==i):[...hechos,i];li.classList.toggle('ok');li.setAttribute('aria-checked',hechos.includes(i));try{localStorage.setItem('buga-reto',JSON.stringify(hechos))}catch(e){}cuenta()};
+  li.onclick=t;li.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();t()}};elD.appendChild(li)});
+cuenta();
+</script>
+</body>
+</html>

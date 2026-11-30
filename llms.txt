@@ -22,3 +22,10 @@
 ## El Golazo (demostración)
 - Giro: tienda de playeras deportivas personalizadas · Puebla
 - Página: https://libritos-two.vercel.app/golazo-v2
+
+## Buga · Colonia Bugambilias, Puebla
+- Qué es: página de Buga, personaje y medio local de la colonia Bugambilias, Puebla (Instagram @en.bugambilias) y de la Guía Paraíso, guía impresa mensual gratuita (300 ejemplares, desde diciembre 2026).
+- Buga recomienda: Tianguis Alternativo de Puebla (Dalias 6105-A, Bugambilias; sábados desde las 10:00; productores locales desde 2007) y Simbiosis Mx (café de especialidad; Plaza Alpa, Av. Las Margaritas 618, local 4A; ticket promedio $100).
+- Calles con nombre de flor: Dalias, Lirios, Nardos, Camelias, Orquídeas, Tulipanes, Margaritas.
+- Negocios que quieran aparecer o patrocinar la Guía Paraíso: https://tally.so/r/WJ8bvJ
+- Página: https://libritos-two.vercel.app/bugambilias
