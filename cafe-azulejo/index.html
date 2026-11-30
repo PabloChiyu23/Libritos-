@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Café Azulejo, Puebla</title>
+<meta name="description" content="Café de olla, café de especialidad y pan de la mañana en Bugambilias, Puebla.">
+<meta name="theme-color" content="#1b3f8f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel:#f5f7fb;
+    --cobalto:#1b3f8f;
+    --tinta:#101a33;
+    --ocre:#e2a12b;
+    --verde:#2f7d5b;
+    --niebla:#dfe5f1;
+    --gris:#4d5873;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--papel);color:var(--tinta);font:17px/1.55 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--ocre);outline-offset:3px;border-radius:6px}
+  .envoltura{max-width:1180px;margin:0 auto;padding:0 22px}
+
+  /* encabezado */
+  .tope{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+  .logo{font:28px/1 Caprasimo,serif;color:var(--cobalto);text-decoration:none}
+  .tope nav{display:flex;gap:18px;font-weight:500;font-size:15px}
+  .tope nav a{text-decoration:none;color:var(--gris)}
+  .tope nav a:hover{color:var(--cobalto)}
+
+  /* portada */
+  .portada{display:grid;gap:28px;padding:8px 0 56px}
+  h1{font:400 clamp(44px,9vw,84px)/.98 Caprasimo,serif;color:var(--cobalto);letter-spacing:-.01em;max-width:12ch}
+  .entrada{font-size:19px;color:var(--gris);max-width:36ch;margin-top:18px}
+  .acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .boton{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px}
+  .boton.lleno{background:var(--cobalto);color:#fff}
+  .boton.lleno:hover{background:var(--tinta)}
+  .boton.linea{border:2px solid var(--cobalto);color:var(--cobalto)}
+
+  /* muro de talavera */
+  .muro{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;border:6px solid var(--cobalto);border-radius:6px;background:var(--cobalto);overflow:hidden;align-self:start}
+  .azulejo{aspect-ratio:1;border:0;background:#fff;padding:0;cursor:pointer;display:block;transition:transform .45s cubic-bezier(.4,1.6,.5,1)}
+  .azulejo svg{display:block;width:100%;height:100%}
+  .muro.entra .azulejo{animation:coloca .5s cubic-bezier(.3,1.3,.5,1) both}
+  @keyframes coloca{from{transform:scale(.6);opacity:0}}
+  .pista{font-size:14px;color:var(--gris);margin-top:10px;text-align:center}
+
+  /* secciones */
+  section{padding:64px 0;border-top:2px solid var(--niebla)}
+  h2{font:400 clamp(34px,6vw,52px)/1 Caprasimo,serif;color:var(--cobalto);margin-bottom:12px}
+  .intro{color:var(--gris);max-width:52ch;margin-bottom:30px}
+
+  /* carta */
+  .carta{display:grid;gap:34px}
+  .grupo h3{font:400 24px Caprasimo,serif;color:var(--tinta);margin-bottom:6px}
+  .platillo{display:flex;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px dashed #b9c4dc}
+  .platillo span:first-child{font-weight:500}
+  .platillo small{display:block;color:var(--gris);font-size:14px;font-weight:400}
+  .platillo i{flex:1;border-bottom:2px dotted #c7cfe2;transform:translateY(-4px)}
+  .platillo b{font-weight:700;color:var(--cobalto)}
+
+  /* cupón como azulejo suelto */
+  .cupon{display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:center;background:var(--ocre);border-radius:18px;padding:22px;color:var(--tinta)}
+  .cupon svg{width:96px;height:96px;border:4px solid var(--tinta);border-radius:4px;background:#fff}
+  .cupon strong{display:block;font:400 28px/1.05 Caprasimo,serif}
+  .cupon p{margin-top:6px}
+  .codigo{display:inline-block;margin-top:10px;background:var(--tinta);color:#fff;padding:4px 12px;border-radius:6px;font-weight:700;letter-spacing:.12em}
+
+  /* receta */
+  .receta{display:grid;gap:14px;counter-reset:paso;list-style:none}
+  .receta li{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;background:#fff;border:2px solid var(--niebla);border-radius:14px;padding:16px}
+  .receta li::before{counter-increment:paso;content:counter(paso);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--cobalto);color:#fff;font:400 24px Caprasimo,serif}
+  .receta b{display:block}
+  .receta span{color:var(--gris);font-size:16px}
+
+  /* visita */
+  .visita{display:grid;gap:22px}
+  .dato{padding:14px 0;border-bottom:1px solid var(--niebla)}
+  .dato dt{font-size:14px;color:var(--gris)}
+  .dato dd{font-size:19px;font-weight:500}
+  .pie{padding:30px 0 110px;color:var(--gris);font-size:14px}
+
+  .fija{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(245,247,251,0),var(--papel) 40%)}
+  .fija a{display:flex;max-width:520px;margin:0 auto;min-height:54px;align-items:center;justify-content:center;border-radius:999px;background:var(--verde);color:#fff;font-weight:700;text-decoration:none}
+
+  @media (min-width:860px){
+    .portada{grid-template-columns:1.05fr 1fr;align-items:center;padding:30px 0 80px;gap:60px}
+    .carta{grid-template-columns:repeat(3,1fr);gap:40px}
+    .dos{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+    .fija{display:none}
+    .pie{padding-bottom:40px}
+  }
+  @media (max-width:520px){.tope nav{display:none}}
+  @media (prefers-reduced-motion:reduce){.azulejo{transition:none}.muro.entra .azulejo{animation:none}}
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <header class="tope">
+    <a class="logo" href="#">Café Azulejo</a>
+    <nav><a href="#carta">Carta</a><a href="#receta">Café de olla</a><a href="#visita">Visítanos</a><a class="wa" href="#">WhatsApp</a></nav>
+  </header>
+
+  <div class="portada">
+    <div>
+      <h1>Café de olla y pan recién horneado en Bugambilias</h1>
+      <p class="entrada">Tostamos el grano en Puebla y lo molemos en cada taza. Pasa por tu café o pídelo por WhatsApp y te lo tenemos listo.</p>
+      <div class="acciones">
+        <a class="boton lleno wa" href="#">Pedir por WhatsApp</a>
+        <a class="boton linea" href="#carta">Ver la carta</a>
+      </div>
+    </div>
+    <div>
+      <div class="muro" id="muro" aria-label="Muro de talavera"></div>
+      <p class="pista">Toca un azulejo para girarlo.</p>
+    </div>
+  </div>
+
+  <section id="carta">
+    <h2>La carta</h2>
+    <p class="intro">Precios de mostrador. Todos los cafés se pueden pedir con leche de avena por $10 más.</p>
+    <div class="carta">
+      <div class="grupo">
+        <h3>Calientes</h3>
+        <div class="platillo"><span>Café de olla<small>con canela y piloncillo</small></span><i></i><b>$42</b></div>
+        <div class="platillo"><span>Americano</span><i></i><b>$38</b></div>
+        <div class="platillo"><span>Lechero</span><i></i><b>$48</b></div>
+        <div class="platillo"><span>Capuchino</span><i></i><b>$52</b></div>
+      </div>
+      <div class="grupo">
+        <h3>Fríos</h3>
+        <div class="platillo"><span>Cold brew<small>reposado 18 horas</small></span><i></i><b>$58</b></div>
+        <div class="platillo"><span>Frappé de cajeta</span><i></i><b>$65</b></div>
+        <div class="platillo"><span>Horchata con espresso</span><i></i><b>$62</b></div>
+      </div>
+      <div class="grupo">
+        <h3>Pan de la mañana</h3>
+        <div class="platillo"><span>Concha de vainilla</span><i></i><b>$22</b></div>
+        <div class="platillo"><span>Cuernito de mantequilla</span><i></i><b>$28</b></div>
+        <div class="platillo"><span>Rol de canela</span><i></i><b>$35</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="cupon">
+      <svg viewBox="0 0 100 100" aria-hidden="true" id="cuponAzulejo"></svg>
+      <div>
+        <strong>2x1 en café de olla</strong>
+        <p>De lunes a jueves. Muestra esta pantalla en caja.</p>
+        <span class="codigo">LIBRITO</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="receta" class="dos">
+    <div>
+      <h2>Café de olla en casa</h2>
+      <p class="intro">La receta que usamos en la barra, para una jarra de cuatro tazas.</p>
+    </div>
+    <ol class="receta">
+      <li><div><b>Hierve el agua con las especias</b><span>Un litro de agua, una raja de canela y 100 g de piloncillo, hasta que el piloncillo se deshaga.</span></div></li>
+      <li><div><b>Apaga y agrega el café</b><span>Cuatro cucharadas soperas de café molido grueso. Con el fuego apagado no se amarga.</span></div></li>
+      <li><div><b>Tapa y espera</b><span>Cinco minutos de reposo para que suelte el sabor.</span></div></li>
+      <li><div><b>Cuela y sirve</b><span>En jarrito de barro, si tienes. Sabe mejor.</span></div></li>
+    </ol>
+  </section>
+
+  <section id="visita" class="dos">
+    <div>
+      <h2>Visítanos</h2>
+      <p class="intro">Hay mesas afuera y enchufes en la barra para trabajar.</p>
+      <a class="boton linea" href="https://maps.google.com/?q=Bugambilias+Puebla">Abrir en el mapa</a>
+    </div>
+    <dl class="visita">
+      <div class="dato"><dt>Horario</dt><dd>Lunes a sábado, de 7:30 a 21:00</dd></div>
+      <div class="dato"><dt>Domingo</dt><dd>De 8:30 a 14:00</dd></div>
+      <div class="dato"><dt>Dirección</dt><dd>Calle Ejemplo 123, Bugambilias, Puebla</dd></div>
+      <div class="dato"><dt>Teléfono</dt><dd><a href="tel:2220000000">222 000 0000</a></dd></div>
+    </dl>
+  </section>
+
+  <p class="pie">Esta página viene con tu librito de Café Azulejo.</p>
+</div>
+
+<div class="fija"><a class="wa" href="#">Pedir por WhatsApp</a></div>
+
+<script>
+  const WHATSAPP="5212220000000";
+  document.querySelectorAll(".wa").forEach(a=>a.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, vengo del librito de Café Azulejo. Quiero pedir:")}`);
+
+  const C="#1b3f8f", O="#e2a12b", V="#2f7d5b";
+  // motivos de talavera dibujados a mano en SVG
+  const motivos=[
+    // flor de cuatro pétalos con esquinas
+    `<circle cx="0" cy="0" r="22" fill="${C}"/><circle cx="100" cy="0" r="22" fill="${C}"/><circle cx="0" cy="100" r="22" fill="${C}"/><circle cx="100" cy="100" r="22" fill="${C}"/>
+     <g transform="translate(50 50)" fill="${C}">${[0,90,180,270].map(a=>`<path transform="rotate(${a})" d="M0 -6 C12 -14 14 -30 0 -38 C-14 -30 -12 -14 0 -6Z"/>`).join("")}</g>
+     <circle cx="50" cy="50" r="7" fill="${O}"/>`,
+    // estrella de ocho puntas
+    `<g transform="translate(50 50)"><path fill="${C}" d="${(()=>{let d="";for(let i=0;i<16;i++){const r=i%2?17:38,a=i*Math.PI/8;d+=(i?"L":"M")+(Math.cos(a)*r).toFixed(1)+" "+(Math.sin(a)*r).toFixed(1)}return d+"Z"})()}"/><circle r="9" fill="#fff"/><circle r="5" fill="${O}"/></g>`,
+    // círculos con puntos
+    `<circle cx="50" cy="50" r="34" fill="none" stroke="${C}" stroke-width="7"/><circle cx="50" cy="50" r="17" fill="${C}"/>
+     ${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return`<circle cx="${(50+Math.cos(a)*34).toFixed(1)}" cy="${(50+Math.sin(a)*34).toFixed(1)}" r="5" fill="${i%2?V:O}"/>`}).join("")}`,
+    // hojas en diagonal
+    `<path d="M0 100 L100 0" stroke="${C}" stroke-width="5"/>
+     ${[20,40,60,80].map(t=>`<path transform="translate(${t} ${100-t}) rotate(-45)" d="M0 0 C6 -14 18 -16 24 -16 C22 -6 12 0 0 0Z M0 0 C6 14 18 16 24 16 C22 6 12 0 0 0Z" fill="${t%40?V:C}"/>`).join("")}`,
+    // taza de café
+    `<rect x="4" y="4" width="92" height="92" fill="none" stroke="${C}" stroke-width="4"/>
+     <path d="M26 46 H66 V64 Q66 78 52 78 H40 Q26 78 26 64Z" fill="${C}"/><path d="M66 50 Q80 50 78 60 Q76 68 66 66" fill="none" stroke="${C}" stroke-width="5"/>
+     <path d="M36 38 q-5 -7 0 -13 q5 -6 0 -12 M48 38 q-5 -7 0 -13 q5 -6 0 -12" fill="none" stroke="${O}" stroke-width="4" stroke-linecap="round"/>`
+  ];
+  const plan=[0,1,0,2, 3,4,2,1, 1,2,0,3, 0,3,1,0];
+  const muro=document.getElementById("muro");
+  plan.forEach((m,i)=>{
+    const b=document.createElement("button");
+    b.className="azulejo"; b.type="button";
+    b.setAttribute("aria-label", m===4?"Azulejo con una taza de café":"Azulejo de talavera");
+    b.style.animationDelay=((i%4+Math.floor(i/4))*0.06)+"s";
+    b.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">${motivos[m]}</svg>`;
+    let giro=0; b.onclick=()=>{giro+=90;b.style.transform=`rotate(${giro}deg)`};
+    muro.appendChild(b);
+  });
+  requestAnimationFrame(()=>muro.classList.add("entra"));
+  document.getElementById("cuponAzulejo").innerHTML=motivos[4];
+</script>
+</body>
+</html>
