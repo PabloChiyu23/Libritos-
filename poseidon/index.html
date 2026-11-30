@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Poseidón · Marisquería en Puebla · Cocteles, aguachiles y tostadas</title>
+<meta name="description" content="Poseidón, marisquería en Puebla. Cocteles de camarón, aguachiles, ceviches, tostadas y tacos de mariscos. Arma tu pedido y mándalo por WhatsApp.">
+<meta name="theme-color" content="#0d0f14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Restaurant",
+  "name":"Poseidón Marisquería",
+  "description":"Marisquería juvenil en Puebla: cocteles de camarón, aguachiles, ceviches, tostadas, tacos de mariscos y charolas para compartir.",
+  "url":"https://libritos-two.vercel.app/poseidon",
+  "telephone":"+522220000000",
+  "image":"https://images.unsplash.com/photo-1608176439783-556c7f59f263?auto=format&fit=crop&w=1200&q=75",
+  "servesCuisine":["Mariscos","Comida mexicana"],
+  "priceRange":"$40 - $420 MXN",
+  "address":{"@type":"PostalAddress","streetAddress":"Calle Ejemplo 10","addressLocality":"Puebla","addressRegion":"Puebla","addressCountry":"MX"},
+  "openingHoursSpecification":[
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"11:00","closes":"19:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"10:00","closes":"20:00"}
+  ],
+  "hasMenu":"https://libritos-two.vercel.app/poseidon#menu",
+  "acceptsReservations":false
+}
+</script>
+<style>
+  :root{
+    --rayo:#ffe600;
+    --celeste:#7fd8ff;
+    --hielo:#d8f4ff;
+    --asfalto:#0d0f14;
+    --gris:#1b1f29;
+    --blanco:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--asfalto);color:var(--blanco);font:16px/1.5 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  :focus-visible{outline:3px solid var(--rayo);outline-offset:3px}
+  .tag{font-family:"Permanent Marker",cursive}
+  .anton{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+  .caja{max-width:1160px;margin:0 auto;padding:0 16px}
+
+  /* fondo de puntos tipo esténcil */
+  .puntos{background-image:radial-gradient(rgba(127,216,255,.18) 1.4px,transparent 1.6px);background-size:14px 14px}
+
+  /* ===== PORTADA ===== */
+  .hero{position:relative;overflow:hidden;padding:18px 0 40px}
+  .barra{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:5}
+  .logo{display:flex;align-items:center;gap:8px;font:26px/1 Anton,sans-serif;color:var(--rayo);letter-spacing:.02em}
+  .logo svg{width:28px;height:34px}
+  .barra a.pide{background:var(--rayo);color:var(--asfalto);font-weight:800;padding:10px 16px;border-radius:4px;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--celeste)}
+  .titulo{position:relative;z-index:3;margin-top:36px}
+  .titulo .sobre{display:inline-block;color:var(--celeste);font-size:30px;transform:rotate(-6deg);margin-left:6px}
+  .titulo h1{font:clamp(76px,21vw,220px)/.82 Anton,Impact,sans-serif;color:var(--rayo);text-transform:uppercase;-webkit-text-stroke:3px var(--asfalto);text-shadow:6px 6px 0 var(--celeste);letter-spacing:-.01em;margin-top:6px}
+  .titulo p{max-width:30ch;font-size:18px;margin-top:16px;color:var(--hielo)}
+  .titulo p b{color:var(--rayo)}
+  .botones{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 22px;font:20px Anton,sans-serif;text-transform:uppercase;letter-spacing:.03em;border-radius:4px}
+  .btn.ama{background:var(--rayo);color:var(--asfalto);box-shadow:5px 5px 0 var(--celeste)}
+  .btn.cel{background:transparent;color:var(--celeste);border:3px solid var(--celeste)}
+  .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--celeste)}
+
+  .foto-hero{position:relative;margin:34px auto 0;width:280px;height:280px;border-radius:50%;overflow:hidden;border:8px solid var(--rayo);z-index:2;transform:rotate(8deg);background:var(--gris)}
+  .sticker{position:absolute;z-index:4;background:var(--celeste);color:var(--asfalto);padding:8px 12px;font-size:18px;transform:rotate(-8deg);box-shadow:3px 3px 0 var(--asfalto)}
+  .sticker.s1{position:relative;display:table;margin:-30px auto 0}
+  .rayo{position:absolute;z-index:1;pointer-events:none}
+  .rayo path{fill:var(--rayo)}
+  .r1{width:130px;left:62%;top:420px;transform:rotate(12deg)}
+  .r2{width:90px;left:4%;bottom:30px;transform:rotate(-18deg);opacity:.9}
+  .r2 path{fill:var(--celeste)}
+  .flash{position:fixed;inset:0;background:var(--rayo);z-index:50;pointer-events:none;opacity:0}
+  .trueno .flash{animation:flash .7s ease-out}
+  .trueno .r1{animation:golpe .7s ease-out}
+  @keyframes flash{0%{opacity:0}8%{opacity:.85}16%{opacity:0}26%{opacity:.5}40%,100%{opacity:0}}
+  @keyframes golpe{0%{transform:rotate(12deg) scale(.4) translateY(-80px);opacity:0}25%{opacity:1;transform:rotate(12deg) scale(1.15)}100%{transform:rotate(12deg) scale(1)}}
+  .trueno .titulo h1{animation:tiembla .45s .1s}
+  @keyframes tiembla{20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
+
+  /* ===== CINTA ===== */
+  .cinta{background:var(--rayo);color:var(--asfalto);transform:rotate(-2.5deg);margin:0 -20px;padding:12px 0;overflow:hidden;white-space:nowrap;border-top:4px solid var(--asfalto);border-bottom:4px solid var(--asfalto);position:relative;z-index:6}
+  .cinta div{display:inline-block;animation:corre 18s linear infinite;font:28px Anton,sans-serif;text-transform:uppercase}
+  .cinta span{margin:0 16px}
+  @keyframes corre{to{transform:translateX(-50%)}}
+
+  section{padding:56px 0}
+  h2{font:clamp(48px,11vw,96px)/.88 Anton,sans-serif;text-transform:uppercase;color:var(--blanco)}
+  h2 .tag{display:block;font-size:.34em;line-height:1.1;color:var(--celeste);text-transform:none;transform:rotate(-3deg);margin-bottom:12px}
+  .bajada{color:var(--hielo);opacity:.85;margin:10px 0 24px;max-width:46ch}
+
+  /* ===== DESTACADOS ===== */
+  .muro{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .pieza{position:relative;border-radius:6px;overflow:hidden;background:var(--gris);aspect-ratio:1}
+  
+  .pieza .cin{position:absolute;left:10px;bottom:10px;right:10px;display:flex;justify-content:space-between;align-items:end;gap:8px}
+  .pieza b{background:var(--asfalto);color:var(--rayo);font:20px/1 Anton,sans-serif;text-transform:uppercase;padding:6px 8px}
+  .pieza i{font-style:normal;background:var(--rayo);color:var(--asfalto);font:20px/1 Anton,sans-serif;padding:6px 8px;transform:rotate(-4deg)}
+  .cinta-adh{position:absolute;top:-6px;left:50%;width:70px;height:22px;background:rgba(216,244,255,.75);transform:translateX(-50%) rotate(-4deg);z-index:2}
+
+  /* ===== MENÚ ===== */
+  .cats{position:sticky;top:0;z-index:20;background:var(--asfalto);display:flex;gap:8px;overflow-x:auto;padding:12px 16px;margin:0 -16px;scrollbar-width:none;border-bottom:2px solid var(--gris)}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{white-space:nowrap;padding:9px 14px;border:2px solid var(--celeste);color:var(--celeste);border-radius:999px;font-weight:800;font-size:14px}
+  .cat[aria-selected="true"]{background:var(--rayo);border-color:var(--rayo);color:var(--asfalto)}
+  .grupo{padding-top:26px;scroll-margin-top:70px}
+  .grupo h3{font:34px/1 Anton,sans-serif;text-transform:uppercase;color:var(--rayo);display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .grupo h3 svg{width:22px;height:30px}
+  .platillo{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:16px 0;border-bottom:2px dashed #2b3140;align-items:center}
+  .platillo .n{font-weight:800;font-size:18px}
+  .platillo .d{grid-column:1;color:#a9b6c9;font-size:14px}
+  .platillo .der{grid-row:1/3;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .precios{display:flex;gap:6px}
+  .precio{font:22px/1 Anton,sans-serif;color:var(--blanco)}
+  .tam{display:flex;gap:6px}
+  .mas{min-width:44px;height:44px;border-radius:6px;background:var(--celeste);color:var(--asfalto);font:22px/1 Anton,sans-serif;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;gap:6px;transition:transform .12s}
+  .mas small{font:700 12px Archivo,sans-serif}
+  .mas:active{transform:scale(.92)}
+  .mas.bum{animation:bum .35s}
+  @keyframes bum{40%{transform:scale(1.18) rotate(-6deg);background:var(--rayo)}}
+
+  /* ===== PROMO ===== */
+  .promo{position:relative;background:var(--celeste);color:var(--asfalto);padding:30px 22px;border-radius:6px;transform:rotate(-1.5deg);box-shadow:8px 8px 0 var(--rayo)}
+  .promo strong{display:block;font:clamp(40px,10vw,80px)/.9 Anton,sans-serif;text-transform:uppercase}
+  .promo p{font-weight:600;margin-top:10px;max-width:36ch}
+  .promo .tag{position:absolute;right:16px;top:-18px;background:var(--asfalto);color:var(--rayo);padding:6px 12px;transform:rotate(6deg);font-size:18px}
+
+  /* ===== VISITA ===== */
+  .visita{display:grid;gap:14px}
+  .tarj{background:var(--gris);border-radius:6px;padding:20px;border-left:6px solid var(--rayo)}
+  .tarj h3{font:28px Anton,sans-serif;text-transform:uppercase;margin-bottom:10px;color:var(--celeste)}
+  .tarj div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #2b3140}
+  .tarj div:last-child{border:0}
+  .tarj .hoy{color:var(--rayo);font-weight:800}
+  .pie{color:#7c889b;font-size:13px;padding:20px 0 130px}
+  .pie a{text-decoration:underline}
+
+  /* ===== PEDIDO FIJO ===== */
+  .pedido{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;max-width:560px;margin:0 auto}
+  .pedido a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;padding:0 10px 0 20px;background:#25d366;color:#04331a;border-radius:6px;box-shadow:5px 5px 0 var(--rayo);font:22px Anton,sans-serif;text-transform:uppercase}
+  .pedido .cuenta{background:var(--asfalto);color:var(--rayo);border-radius:4px;padding:8px 12px;font-size:18px}
+  .pedido .vaciar{position:absolute;right:0;top:-34px;background:var(--asfalto);color:#a9b6c9;font-size:13px;padding:4px 10px;border-radius:4px;display:none}
+  .pedido.lleno .vaciar{display:block}
+
+  @media (min-width:900px){
+    .caja{padding:0 28px}
+    .hero{min-height:640px;padding-top:26px}
+    .titulo{max-width:58%}
+    .titulo h1{font-size:min(12.5vw,160px)}
+    .foto-hero{position:absolute;margin:0;width:440px;height:440px;right:3%;top:110px}
+    .sticker.s1{position:absolute;margin:0;right:7%;top:520px}
+    .r1{width:200px;left:50%;top:70px}
+    .muro{grid-template-columns:repeat(4,1fr)}
+    .pieza.alta:first-child{grid-row:span 2;aspect-ratio:auto}
+    .pieza.alta:last-child{grid-column:span 2;aspect-ratio:auto}
+    .menu-layout{display:grid;grid-template-columns:.7fr 1.3fr;gap:50px;align-items:start}
+    .menu-layout .cats{position:sticky;top:20px;flex-direction:column;overflow:visible;margin:0;padding:0;border:0}
+    .menu-layout .cat{text-align:left;border-radius:6px;font-size:16px;padding:12px 16px}
+    .visita{grid-template-columns:1fr 1fr}
+    .pedido{left:auto;right:24px;width:420px}
+  }
+  @media (prefers-reduced-motion:reduce){.cinta div{animation:none}.trueno .flash,.trueno .r1,.trueno .titulo h1{animation:none}}
+</style>
+</head>
+<body>
+<div class="flash" aria-hidden="true"></div>
+
+<header class="hero puntos" id="hero">
+  <div class="caja">
+    <div class="barra">
+      <a class="logo" href="#"><svg viewBox="0 0 28 34" aria-hidden="true"><path fill="#ffe600" d="M14 0l3 6h-2v8l5-4V5h-1.5L21 0l2.5 5H22v7l-7 5v17h-2V17L6 12V5H4.5L7 0l2.5 5H8v5l5 4V6h-2z"/></svg>POSEIDÓN</a>
+      <a class="pide wa" href="#">Pedir</a>
+    </div>
+
+    <svg class="rayo r1" viewBox="0 0 100 200" aria-hidden="true"><path d="M60 0 L18 110 H48 L30 200 L86 80 H54 L76 0Z"/></svg>
+    <svg class="rayo r2" viewBox="0 0 100 200" aria-hidden="true"><path d="M60 0 L18 110 H48 L30 200 L86 80 H54 L76 0Z"/></svg>
+
+    <div class="titulo">
+      <span class="tag sobre">marisquería</span>
+      <h1>Poseidón</h1>
+      <p>Cocteles, aguachiles y tostadas que <b>truenan</b>. Mariscos frescos, porciones grandes y salsas de la casa.</p>
+      <div class="botones">
+        <a class="btn ama" href="#menu">Ver el menú</a>
+        <a class="btn cel wa" href="#">WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="foto-hero"><img id="fotoHero" alt="Camarones con limón" loading="eager"></div>
+    <span class="sticker s1 tag">recién llegado del mar</span>
+  </div>
+</header>
+
+<div class="cinta" aria-hidden="true"><div id="cinta"></div></div>
+
+<main class="caja">
+  <section>
+    <h2><span class="tag">lo que más truena</span>Los favoritos</h2>
+    <div class="muro" id="muro"></div>
+  </section>
+
+  <section id="menu">
+    <h2><span class="tag">toca + para armar tu pedido</span>El menú</h2>
+    <p class="bajada">Agrega lo que quieras y manda tu pedido completo por WhatsApp. Te confirmamos el total y el tiempo de entrega.</p>
+    <div class="menu-layout">
+      <nav class="cats" id="cats" role="tablist" aria-label="Categorías del menú"></nav>
+      <div id="carta"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="promo">
+      <span class="tag">solo con esta página</span>
+      <strong>Martes 2x1 en tostadas</strong>
+      <p>Menciona la página al pedir o enséñala en caja. Aplica en tostadas de ceviche.</p>
+    </div>
+  </section>
+
+  <section class="visita">
+    <div class="tarj">
+      <h3>Horario</h3>
+      <div id="horario"></div>
+    </div>
+    <div class="tarj">
+      <h3>Dónde estamos</h3>
+      <div><span>Dirección</span><b>Calle Ejemplo 10, Puebla</b></div>
+      <div><span>Para llevar</span><b>Sí, pide por WhatsApp</b></div>
+      <div><span>Cómo llegar</span><b><a href="https://maps.google.com/?q=Puebla">Abrir mapa</a></b></div>
+    </div>
+  </section>
+
+  <p class="pie">Poseidón Marisquería · Puebla. Fotos de <a href="https://unsplash.com/@vinomamba24?utm_source=libritos&utm_medium=referral">Vino Li</a>, <a href="https://unsplash.com/@menuacapulco?utm_source=libritos&utm_medium=referral">Menú Acapulco</a>, <a href="https://unsplash.com/@aleishakalina?utm_source=libritos&utm_medium=referral">Aleisha Kalina</a>, <a href="https://unsplash.com/@simple_luxuries?utm_source=libritos&utm_medium=referral">Shelley M</a>, <a href="https://unsplash.com/@debsrainford?utm_source=libritos&utm_medium=referral">Deborah Rainford</a>, <a href="https://unsplash.com/@diegoarenasderodrigo?utm_source=libritos&utm_medium=referral">Diego Arenas de Rodrigo</a> y <a href="https://unsplash.com/@mitiliemitili?utm_source=libritos&utm_medium=referral">Mitili Mitili</a> en <a href="https://unsplash.com/?utm_source=libritos&utm_medium=referral">Unsplash</a>.</p>
+</main>
+
+<div class="pedido" id="pedido">
+  <button class="vaciar" id="vaciar" type="button">Vaciar pedido</button>
+  <a id="btnPedido" href="#"><span id="txtPedido">Pedir por WhatsApp</span><span class="cuenta" id="cuenta">⚡</span></a>
+</div>
+
+<script>
+  const WHATSAPP="522220000000";
+  const NEGOCIO="Poseidón";
+  const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+  const foto=(id,w)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`;
+  const $=id=>document.getElementById(id);
+  const base=`Hola, vengo de la página de ${NEGOCIO}.`;
+  document.querySelectorAll(".wa").forEach(a=>a.href=wa(base+" Quiero hacer un pedido."));
+  $("fotoHero").src=foto("1559742811-822873691df8",700);
+
+  // trueno al entrar y al tocar la portada
+  const trueno=()=>{document.body.classList.remove("trueno");void document.body.offsetWidth;document.body.classList.add("trueno")};
+  window.addEventListener("load",()=>setTimeout(trueno,250));
+  $("hero").addEventListener("click",e=>{if(!e.target.closest("a"))trueno()});
+
+  // cinta
+  const fr=["¡Truena el antojo!","Cocteles","Aguachiles","Tostadas","Tacos de mar","Micheladas"];
+  $("cinta").innerHTML=[...fr,...fr].map(f=>`<span>${f}</span><span>⚡</span>`).join("");
+
+  // favoritos
+  const FAV=[
+    ["Coctel de camarón","$120","1608176439783-556c7f59f263","alta"],
+    ["Aguachile","$150","1619221881833-5e5aeff458fd",""],
+    ["Tostada de atún","$65","1769830644804-0ede2ee32a62",""],
+    ["Tacos de camarón","$45","1624300629298-e9de39c13be5",""],
+    ["Pescado frito","$180","1761314015019-158b483dfdf9",""],
+    ["Ostiones","$190","1729269524124-1645db0b0ff5","alta"]
+  ];
+  $("muro").innerHTML=FAV.map(([n,p,id,c],i)=>`<div class="pieza ${c}">${i%2?'<span class="cinta-adh"></span>':""}<img src="${foto(id,c?600:420)}" alt="${n}" loading="lazy"><div class="cin"><b>${n}</b><i>${p}</i></div></div>`).join("");
+
+  // menú: [nombre, descripción, precios {chico, grande} o {u}]
+  const MENU=[
+    ["Cocteles",[
+      ["Coctel de camarón","Camarón, salsa de la casa, aguacate y pepino",{"chico":120,"grande":160}],
+      ["Campechano","Camarón y pulpo",{"chico":140,"grande":190}],
+      ["Vuelve a la vida","Camarón, pulpo, ostión y caracol",{"grande":210}]
+    ]],
+    ["Aguachiles y ceviches",[
+      ["Ceviche de pescado","Pescado curado en limón, jitomate y cebolla",{"u":110}],
+      ["Aguachile verde","Camarón en chile serrano, pepino y cebolla morada",{"u":150}],
+      ["Aguachile negro","Camarón con salsa negra de la casa",{"u":165}]
+    ]],
+    ["Tostadas",[
+      ["Tostada de ceviche","Ceviche de pescado sobre tostada",{"u":45}],
+      ["Tostada de atún","Atún fresco, aguacate y salsa macha",{"u":65}],
+      ["Tostada de pulpo","Pulpo a la plancha con mayonesa de chipotle",{"u":70}]
+    ]],
+    ["Tacos",[
+      ["Taco de pescado","Capeado, col y salsa de chipotle",{"u":40}],
+      ["Taco de camarón","Capeado, col y aderezo de la casa",{"u":45}],
+      ["Taco gobernador","Camarón con queso gratinado",{"u":50}]
+    ]],
+    ["Del mar a la mesa",[
+      ["Filete empanizado","Con arroz y ensalada",{"u":160}],
+      ["Mojarra frita","Entera, con arroz y tortillas",{"u":180}],
+      ["Camarones al mojo","Ajo, mantequilla y arroz",{"u":195}],
+      ["Charola Poseidón","Para dos: coctel, aguachile, tostadas y tacos",{"u":420}]
+    ]],
+    ["Bebidas",[
+      ["Michelada","Clásica o con salsas",{"u":60}],
+      ["Clamato preparado","Con camarón",{"u":75}],
+      ["Agua del día","Horchata o jamaica, litro",{"u":30}]
+    ]]
+  ];
+  const rayito=`<svg viewBox="0 0 100 200" aria-hidden="true"><path fill="#7fd8ff" d="M60 0 L18 110 H48 L30 200 L86 80 H54 L76 0Z"/></svg>`;
+  const slug=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\W+/g,"-");
+  $("cats").innerHTML=MENU.map(([c],i)=>`<button class="cat" role="tab" type="button" data-ir="${slug(c)}" aria-selected="${i===0}">${c}</button>`).join("");
+  $("carta").innerHTML=MENU.map(([c,items])=>`<div class="grupo" id="${slug(c)}"><h3>${rayito}${c}</h3>${items.map(([n,d,p])=>{
+    const ks=Object.keys(p);
+    const botones=ks.map(k=>`<button class="mas" type="button" data-n="${n}${k==="u"?"":" "+k}" data-p="${p[k]}" aria-label="Agregar ${n}${k==="u"?"":" "+k}">+${k==="u"?"":` <small>${k}</small>`}</button>`).join("");
+    const precios=ks.map(k=>`<span class="precio">$${p[k]}</span>`).join('<span class="precio" style="opacity:.4">/</span>');
+    return `<div class="platillo"><span class="n">${n}</span><span class="d">${d}</span><div class="der"><div class="precios">${precios}</div><div class="tam">${botones}</div></div></div>`;
+  }).join("")}</div>`).join("");
+
+  document.getElementById("cats").addEventListener("click",e=>{
+    const b=e.target.closest(".cat"); if(!b) return;
+    document.querySelectorAll(".cat").forEach(x=>x.setAttribute("aria-selected",x===b));
+    $(b.dataset.ir).scrollIntoView({behavior:"smooth"});
+  });
+  const obs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){document.querySelectorAll(".cat").forEach(x=>x.setAttribute("aria-selected",x.dataset.ir===en.target.id))}}),{rootMargin:"-40% 0px -55% 0px"});
+  document.querySelectorAll(".grupo").forEach(g=>obs.observe(g));
+
+  // pedido
+  const pedido=new Map();
+  function pintaPedido(){
+    let n=0,t=0; pedido.forEach((v,k)=>{n+=v.c;t+=v.c*v.p});
+    const caja=$("pedido");
+    if(!n){$("txtPedido").textContent="Pedir por WhatsApp";$("cuenta").textContent="⚡";$("btnPedido").href=wa(base+" Quiero hacer un pedido.");caja.classList.remove("lleno");return}
+    caja.classList.add("lleno");
+    $("txtPedido").textContent=`Mandar pedido · $${t}`;
+    $("cuenta").textContent=n;
+    const lista=[...pedido].map(([k,v])=>`• ${v.c} × ${k} ($${v.c*v.p})`).join("\n");
+    $("btnPedido").href=wa(`${base} Quiero pedir:\n${lista}\nTotal aproximado: $${t}`);
+  }
+  $("carta").addEventListener("click",e=>{
+    const b=e.target.closest(".mas"); if(!b) return;
+    const k=b.dataset.n, p=+b.dataset.p, v=pedido.get(k)||{c:0,p};
+    v.c++; pedido.set(k,v); pintaPedido();
+    b.classList.remove("bum"); void b.offsetWidth; b.classList.add("bum");
+  });
+  $("vaciar").onclick=()=>{pedido.clear();pintaPedido()};
+  pintaPedido();
+
+  // horario
+  const H=[["Domingo","10:00","20:00"],["Lunes",null],["Martes","11:00","19:00"],["Miércoles","11:00","19:00"],["Jueves","11:00","19:00"],["Viernes","11:00","19:00"],["Sábado","10:00","20:00"]];
+  const hoy=new Date().getDay();
+  $("horario").outerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="${i===hoy?"hoy":""}"><span>${H[i][0]}</span><span>${H[i][1]?H[i][1]+" a "+H[i][2]:"Cerrado"}</span></div>`).join("");
+</script>
+</body>
+</html>
