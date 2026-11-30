@@ -69,7 +69,19 @@
   .btn.cel{background:transparent;color:var(--celeste);border:3px solid var(--celeste)}
   .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--celeste)}
 
-  .foto-hero{position:relative;margin:34px auto 0;width:280px;height:280px;border-radius:50%;overflow:hidden;border:8px solid var(--rayo);z-index:2;transform:rotate(8deg);background:var(--gris)}
+  /* plato animado */
+  .plato{position:relative;margin:44px auto 0;width:270px;height:270px;z-index:2;animation:flota 4.5s ease-in-out infinite}
+  .foto-hero{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:8px solid var(--rayo);background:var(--gris);animation:giraPlato 30s linear infinite;box-shadow:0 0 0 0 rgba(255,230,0,.0)}
+  .anillo{position:absolute;inset:-26px;width:calc(100% + 52px);height:calc(100% + 52px);animation:giraAnillo 9s linear infinite;pointer-events:none}
+  .anillo .a1{fill:none;stroke:var(--celeste);stroke-width:3;stroke-dasharray:6 14;stroke-linecap:round}
+  .anillo .chispa{fill:var(--rayo)}
+  @keyframes flota{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+  @keyframes giraPlato{to{transform:rotate(360deg)}}
+  @keyframes giraAnillo{to{transform:rotate(-360deg)}}
+  .trueno .foto-hero{animation:giraPlato 30s linear infinite,carga .9s ease-out}
+  .trueno .anillo .a1{animation:destello .9s ease-out}
+  @keyframes carga{0%{box-shadow:0 0 0 0 rgba(255,230,0,.9)}30%{box-shadow:0 0 0 26px rgba(255,230,0,.35),0 0 60px 20px rgba(127,216,255,.6)}100%{box-shadow:0 0 0 40px rgba(255,230,0,0)}}
+  @keyframes destello{0%,100%{stroke:var(--celeste)}20%,50%{stroke:var(--rayo);stroke-width:6}}
   .sticker{position:absolute;z-index:4;background:var(--celeste);color:var(--asfalto);padding:8px 12px;font-size:18px;transform:rotate(-8deg);box-shadow:3px 3px 0 var(--asfalto)}
   .sticker.s1{position:relative;display:table;margin:-30px auto 0}
   .rayo{position:absolute;z-index:1;pointer-events:none}
@@ -154,7 +166,7 @@
     .hero{min-height:640px;padding-top:26px}
     .titulo{max-width:58%}
     .titulo h1{font-size:min(12.5vw,160px)}
-    .foto-hero{position:absolute;margin:0;width:440px;height:440px;right:3%;top:110px}
+    .plato{position:absolute;margin:0;width:420px;height:420px;right:4%;top:120px}
     .sticker.s1{position:absolute;margin:0;right:7%;top:520px}
     .r1{width:200px;left:50%;top:70px}
     .muro{grid-template-columns:repeat(4,1fr)}
@@ -166,7 +178,7 @@
     .visita{grid-template-columns:1fr 1fr}
     .pedido{left:auto;right:24px;width:420px}
   }
-  @media (prefers-reduced-motion:reduce){.cinta div{animation:none}.trueno .flash,.trueno .r1,.trueno .titulo h1{animation:none}}
+  @media (prefers-reduced-motion:reduce){.plato,.foto-hero,.anillo{animation:none!important}.cinta div{animation:none}.trueno .flash,.trueno .r1,.trueno .titulo h1{animation:none}}
 </style>
 </head>
 <body>
@@ -192,7 +204,15 @@
       </div>
     </div>
 
-    <div class="foto-hero"><img id="fotoHero" alt="Camarones con limón" loading="eager"></div>
+    <div class="plato">
+      <svg class="anillo" viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="a1" cx="100" cy="100" r="96"/>
+        <path class="chispa" d="M104 0 L92 14 H100 L95 26 L110 10 H101 L108 0Z"/>
+        <path class="chispa" transform="rotate(120 100 100)" d="M104 0 L92 14 H100 L95 26 L110 10 H101 L108 0Z"/>
+        <path class="chispa" transform="rotate(240 100 100)" d="M104 0 L92 14 H100 L95 26 L110 10 H101 L108 0Z"/>
+      </svg>
+      <div class="foto-hero"><img id="fotoHero" alt="Camarones con limón" loading="eager"></div>
+    </div>
     <span class="sticker s1 tag">recién llegado del mar</span>
   </div>
 </header>
