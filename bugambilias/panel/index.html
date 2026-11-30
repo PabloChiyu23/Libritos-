@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Buga escucha · Panel privado</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Instrument+Sans:wght@400..700&display=swap">
+<style>
+:root{--bug:#b5185e;--rosa:#f6c6d8;--hoja:#1e4a38;--maiz:#e9b23b;--cal:#f7f0e4;--tinta:#241c1e;--suave:#6b5d5f;--tal:#1f3e8f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cal);color:var(--tinta);font:16px/1.5 'Instrument Sans',system-ui,sans-serif}
+header{background:var(--bug);color:#fff;padding:18px;border-bottom:3px solid var(--tinta)}
+h1,h2{font-family:'Bricolage Grotesque',sans-serif;margin:0}
+h1{font-size:26px}
+main{max-width:860px;margin:0 auto;padding:18px}
+.card{background:#fff;border:3px solid var(--tinta);border-radius:20px;padding:16px;margin-bottom:14px}
+input,button,select{font:inherit}
+input{border:3px solid var(--tinta);border-radius:999px;padding:12px 16px;width:100%;margin:10px 0}
+.btn{border:3px solid var(--tinta);border-radius:999px;padding:10px 18px;background:var(--maiz);font-weight:700;cursor:pointer;color:var(--tinta)}
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cifras div{background:#fff;border:3px solid var(--tinta);border-radius:16px;padding:12px;text-align:center}
+.cifras b{display:block;font:800 32px 'Bricolage Grotesque',sans-serif;color:var(--bug)}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.filtros button{border:2px solid var(--tinta);border-radius:999px;padding:6px 12px;background:#fff;cursor:pointer}
+.filtros button.on{background:var(--tinta);color:#fff}
+.ap{display:grid;gap:6px}
+.ap .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--rosa);padding:3px 9px;border-radius:999px;width:max-content}
+.ap small{color:var(--suave)}
+.ap .x{justify-self:end;background:none;border:0;color:#a11;cursor:pointer;font-size:14px;text-decoration:underline}
+.oculto{display:none}
+</style>
+</head>
+<body>
+<header><h1>Buga escucha 🌺</h1><div>Panel privado · lo que la colonia le cuenta a Buga</div></header>
+<main>
+  <div class="card" id="login">
+    <h2>Escribe tu clave</h2>
+    <form id="f"><input id="pin" type="password" autocomplete="current-password" placeholder="Clave del panel"><button class="btn">Entrar</button></form>
+    <p id="err" style="color:#a11"></p>
+  </div>
+  <div id="app" class="oculto">
+    <div class="cifras">
+      <div><b id="cm">0</b>🎨 Mural</div>
+      <div><b id="ch">0</b>🐝 Huerto</div>
+      <div><b id="ca">0</b>Aportes</div>
+    </div>
+    <div class="filtros" id="filtros"></div>
+    <div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn" id="copiar" type="button">Copiar para Claude</button><button class="btn" id="recargar" type="button" style="background:#fff">Actualizar</button></div>
+    <div id="lista"></div>
+  </div>
+</main>
+<script>
+let PIN='';try{PIN=sessionStorage.getItem('buga-pin')||''}catch(e){}
+let datos=null,filtro='todos';
+const nombres={todos:'Todos',idea:'Ideas',problema:'Problemas',recomendacion:'Recomendaciones',historia:'Historias',evento:'Eventos',opinion_proyecto:'Sobre el proyecto'};
+async function carga(body){
+  const r=await fetch('/api/buga-panel',{method:body?'POST':'GET',headers:{'x-pin':PIN,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  if(r.status===401){document.getElementById('err').textContent='Clave incorrecta.';document.getElementById('login').classList.remove('oculto');document.getElementById('app').classList.add('oculto');return}
+  datos=await r.json();try{sessionStorage.setItem('buga-pin',PIN)}catch(e){}
+  document.getElementById('login').classList.add('oculto');document.getElementById('app').classList.remove('oculto');pinta()}
+function pinta(){
+  document.getElementById('cm').textContent=datos.conteo.mural;document.getElementById('ch').textContent=datos.conteo.huerto;document.getElementById('ca').textContent=datos.aportes.length;
+  const fl=document.getElementById('filtros');fl.innerHTML='';
+  Object.keys(nombres).forEach(k=>{const n=k==='todos'?datos.aportes.length:datos.aportes.filter(a=>a.tipo===k).length;if(k!=='todos'&&!n)return;
+    const b=document.createElement('button');b.textContent=nombres[k]+' ('+n+')';b.className=filtro===k?'on':'';b.onclick=()=>{filtro=k;pinta()};fl.appendChild(b)});
+  const l=document.getElementById('lista');l.innerHTML='';
+  const vis=datos.aportes.filter(a=>filtro==='todos'||a.tipo===filtro);
+  if(!vis.length)l.innerHTML='<div class="card">Todavía no hay aportes. Comparte la página para que la gente platique con Buga.</div>';
+  vis.forEach(a=>{const c=document.createElement('div');c.className='card ap';
+    const f=new Date(a.fecha).toLocaleString('es-MX',{dateStyle:'medium',timeStyle:'short'});
+    c.innerHTML='<span class="tag"></span><div class="t"></div><small></small><button class="x" type="button">Borrar</button>';
+    c.querySelector('.tag').textContent=nombres[a.tipo]||a.tipo;c.querySelector('.t').textContent=a.resumen;
+    c.querySelector('small').textContent=[f,a.calle&&('Calle: '+a.calle),a.negocio&&('Negocio: '+a.negocio)].filter(Boolean).join(' · ');
+    c.querySelector('.x').onclick=()=>{if(confirm('¿Borrar este aporte?'))carga({borrar:a.url})};l.appendChild(c)})}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();PIN=document.getElementById('pin').value.trim();carga()};
+document.getElementById('recargar').onclick=()=>carga();
+document.getElementById('copiar').onclick=()=>{const t='Buga escucha · '+new Date().toLocaleDateString('es-MX')+'\nVotos: mural '+datos.conteo.mural+', huerto '+datos.conteo.huerto+'\n\n'+datos.aportes.map(a=>'- ['+(nombres[a.tipo]||a.tipo)+'] '+a.resumen+(a.calle?' (calle: '+a.calle+')':'')+(a.negocio?' (negocio: '+a.negocio+')':'')).join('\n');
+  navigator.clipboard.writeText(t).then(()=>{document.getElementById('copiar').textContent='¡Copiado!';setTimeout(()=>document.getElementById('copiar').textContent='Copiar para Claude',1500)})};
+if(PIN)carga();
+</script>
+</body>
+</html>
