@@ -66,8 +66,10 @@ async function llamarModelo(req, mensajes) {
 }
 
 export default async function handler(req, res) {
-  if (req.method !== 'POST') return json(res, 405, { error: 'Solo POST' });
-  const body = await leerCuerpo(req);
+  let body;
+  if (req.method === 'GET' && req.query?.q) body = { mensajes: [{ role: 'user', content: String(req.query.q) }], yaVoto: true }; // prueba rápida
+  else if (req.method !== 'POST') return json(res, 405, { error: 'Solo POST' });
+  else body = await leerCuerpo(req);
   const historial = Array.isArray(body.mensajes) ? body.mensajes : [];
   const limpios = historial
     .filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
