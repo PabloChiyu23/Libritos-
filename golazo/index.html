@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El Golazo · Playeras deportivas</title>
+<meta name="description" content="Playeras deportivas, personalización con nombre y número, guía de tallas y cupón de El Golazo.">
+<meta name="theme-color" content="#0b1b3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500;75..125,800;75..125,900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ====== COLORES DEL NEGOCIO ====== */
+  :root{
+    --principal:#0b1b3a;
+    --acento:#c6f432;
+    --fondo:#f3f5f9;
+    --texto:#0e1626;
+    --suave:#5b6678;
+    --linea:#e1e6ee;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.5;-webkit-font-smoothing:antialiased}
+  main{max-width:480px;margin:0 auto;padding-bottom:96px}
+  h1,h2,.display{font-family:Archivo,system-ui,sans-serif;font-stretch:115%;line-height:1;text-transform:uppercase}
+  a{color:inherit}
+
+  .hero{background:var(--principal);color:#fff;padding:40px 22px 30px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-60px;top:-40px;width:220px;height:220px;border:28px solid var(--acento);border-radius:50%;opacity:.18}
+  .marca{display:flex;align-items:center;gap:10px;font:800 14px Archivo,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--acento)}
+  .marca span{width:10px;height:10px;background:var(--acento);border-radius:50%}
+  .hero h1{font-size:46px;font-weight:900;margin:18px 0 10px;position:relative;z-index:1}
+  .hero h1 em{font-style:normal;color:var(--acento)}
+  .hero p{color:#c8d0e0;max-width:30ch;position:relative;z-index:1}
+
+  .botones{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px 18px 0}
+  .btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;font-weight:600;text-decoration:none;font-size:16px}
+  .btn.wa{background:#1f9d55;color:#fff}
+  .btn.mapa{background:#fff;border:1.5px solid var(--linea)}
+
+  section{padding:30px 18px 0}
+  h2{font-size:24px;font-weight:900;margin-bottom:14px}
+  .sub{color:var(--suave);font-size:15px;margin:-6px 0 14px}
+
+  .cupon{background:var(--acento);border-radius:16px;padding:20px;display:flex;align-items:center;gap:16px;border:2px dashed rgba(11,27,58,.35)}
+  .cupon .num{font:900 44px Archivo,sans-serif;font-stretch:120%;color:var(--principal);line-height:.9}
+  .cupon .num small{display:block;font-size:14px;letter-spacing:1px}
+  .cupon b{display:block;font-size:17px;color:var(--principal)}
+  .cupon .codigo{display:inline-block;margin-top:6px;background:var(--principal);color:var(--acento);border-radius:8px;padding:4px 10px;font:600 15px ui-monospace,monospace;letter-spacing:2px}
+
+  .catalogo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .prod{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+  .prod svg{width:100%;height:auto;border-radius:10px;background:var(--fondo)}
+  .prod b{font-size:15px;line-height:1.25}
+  .prod .precio{font:800 18px Archivo,sans-serif}
+  .prod a{margin-top:auto;font-size:14px;font-weight:600;color:#1f7a45;text-decoration:none}
+
+  .perso{background:var(--principal);color:#fff;border-radius:18px;padding:22px}
+  .perso h2{color:var(--acento);margin-bottom:8px}
+  .perso p{color:#c8d0e0;font-size:15px}
+  .campos{display:grid;grid-template-columns:1fr 90px;gap:8px;margin:16px 0 12px}
+  .campos input,.campos select{width:100%;min-height:48px;border-radius:10px;border:0;padding:0 12px;font:16px Inter,sans-serif;color:var(--texto)}
+  .campos select{grid-column:1/-1}
+  .perso button{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--acento);color:var(--principal);font:800 16px Archivo,sans-serif;text-transform:uppercase;letter-spacing:1px}
+
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--linea);font-size:15px}
+  th,td{padding:11px 10px;text-align:center;border-bottom:1px solid var(--linea)}
+  th{background:var(--principal);color:#fff;font-weight:600}
+  tr:last-child td{border:0}
+  td:first-child{font-weight:700}
+
+  .consejo{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:14px 16px;margin-bottom:8px;display:flex;gap:12px}
+  .consejo .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acento);display:grid;place-items:center;font:900 15px Archivo,sans-serif}
+  .consejo p{font-size:15px;color:var(--suave)}
+  .consejo b{color:var(--texto);display:block}
+
+  .info{background:#fff;border-radius:14px;padding:4px 16px;border:1px solid var(--linea)}
+  .info div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--linea);font-size:15px}
+  .info div:last-child{border:0}
+  .info span:first-child{color:var(--suave)}
+  .info span:last-child{text-align:right}
+
+  .flotante{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:calc(100% - 32px);max-width:448px;min-height:56px;border-radius:14px;background:#1f9d55;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+  footer{text-align:center;color:var(--suave);font-size:13px;padding:30px 18px 0}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="marca"><span></span>El Golazo</div>
+    <h1>Juega con <em>tu</em> playera</h1>
+    <p>Playeras deportivas para fútbol, running y entrenamiento. Las personalizamos con tu nombre y número.</p>
+  </header>
+
+  <div class="botones">
+    <a class="btn wa" href="https://wa.me/5212220000000?text=Hola%2C%20vengo%20del%20librito%20de%20El%20Golazo">WhatsApp</a>
+    <a class="btn mapa" href="https://maps.google.com/?q=Bugambilias+Puebla">Cómo llegar</a>
+  </div>
+
+  <!-- CUPÓN -->
+  <section>
+    <div class="cupon">
+      <div class="num">15%<small>MENOS</small></div>
+      <div>
+        <b>En tu primera playera personalizada</b>
+        <span class="codigo">LIBRITO</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO -->
+  <section>
+    <h2>Lo más pedido</h2>
+    <p class="sub">Precios de ejemplo. Pregunta por colores y existencias.</p>
+    <div class="catalogo" id="catalogo"></div>
+  </section>
+
+  <!-- PERSONALIZA -->
+  <section>
+    <div class="perso">
+      <h2>Ponle tu nombre</h2>
+      <p>Escribe cómo la quieres y te mandamos la cotización por WhatsApp.</p>
+      <div class="campos">
+        <input id="nombre" placeholder="Nombre" maxlength="12" autocomplete="off">
+        <input id="numero" placeholder="Núm." inputmode="numeric" maxlength="2">
+        <select id="talla" aria-label="Talla">
+          <option value="">Talla</option>
+          <option>CH</option><option>M</option><option>G</option><option>EG</option><option>Infantil</option>
+        </select>
+      </div>
+      <button id="pedir">Cotizar por WhatsApp</button>
+    </div>
+  </section>
+
+  <!-- GUÍA DE TALLAS -->
+  <section>
+    <h2>Guía de tallas</h2>
+    <p class="sub">Mide tu pecho de axila a axila con la playera extendida.</p>
+    <table>
+      <tr><th>Talla</th><th>Pecho</th><th>Largo</th></tr>
+      <tr><td>CH</td><td>48 cm</td><td>68 cm</td></tr>
+      <tr><td>M</td><td>51 cm</td><td>71 cm</td></tr>
+      <tr><td>G</td><td>54 cm</td><td>74 cm</td></tr>
+      <tr><td>EG</td><td>57 cm</td><td>77 cm</td></tr>
+    </table>
+  </section>
+
+  <!-- CONSEJOS -->
+  <section>
+    <h2>Que te dure toda la temporada</h2>
+    <div class="consejo"><div class="n">1</div><p><b>Lávala al revés</b>Así proteges el nombre, el número y los escudos.</p></div>
+    <div class="consejo"><div class="n">2</div><p><b>Agua fría, sin suavizante</b>El suavizante tapa la tela y deja de sacar el sudor.</p></div>
+    <div class="consejo"><div class="n">3</div><p><b>Nada de secadora</b>Sécala a la sombra para que no se encoja ni se despegue el vinil.</p></div>
+    <div class="consejo"><div class="n">4</div><p><b>No la planches encima</b>Si hace falta, plancha por dentro y lejos del estampado.</p></div>
+  </section>
+
+  <!-- DATOS -->
+  <section>
+    <h2>Visítanos</h2>
+    <div class="info">
+      <div><span>Horario</span><span>Lun a sáb · 10:00 a 20:00</span></div>
+      <div><span>Dirección</span><span>Calle Ejemplo 45, Bugambilias</span></div>
+      <div><span>Pedidos para equipos</span><span>Desde 10 playeras</span></div>
+    </div>
+  </section>
+
+  <footer>Página incluida en tu librito</footer>
+</main>
+
+<a class="flotante" href="https://wa.me/5212220000000?text=Hola%2C%20quiero%20pedir%20una%20playera">Pedir por WhatsApp</a>
+
+<script>
+  // ====== DATOS DEL NEGOCIO ======
+  const WHATSAPP = "5212220000000";
+  const PRODUCTOS = [
+    {nombre:"Playera de fútbol", precio:"$280", c1:"#0b1b3a", c2:"#c6f432"},
+    {nombre:"Playera de running", precio:"$320", c1:"#e8473f", c2:"#ffffff"},
+    {nombre:"Playera de portero", precio:"$300", c1:"#f2a33a", c2:"#0b1b3a"},
+    {nombre:"Kit para equipo", precio:"desde $250 c/u", c1:"#1d6fd8", c2:"#ffffff"},
+  ];
+
+  const playera = (c1,c2) => `<svg viewBox="0 0 120 100" aria-hidden="true">
+    <path d="M38 14 L22 20 L8 40 L22 48 L28 40 L28 90 L92 90 L92 40 L98 48 L112 40 L98 20 L82 14 Q60 28 38 14Z" fill="${c1}"/>
+    <path d="M38 14 Q60 28 82 14 L76 12 Q60 22 44 12Z" fill="${c2}"/>
+    <rect x="28" y="52" width="64" height="6" fill="${c2}" opacity=".9"/>
+  </svg>`;
+
+  const wa = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+
+  document.getElementById("catalogo").innerHTML = PRODUCTOS.map(p => `
+    <div class="prod">${playera(p.c1,p.c2)}
+      <b>${p.nombre}</b><span class="precio">${p.precio}</span>
+      <a href="${wa("Hola, me interesa: " + p.nombre)}">Preguntar →</a>
+    </div>`).join("");
+
+  document.getElementById("pedir").onclick = () => {
+    const n = document.getElementById("nombre").value.trim();
+    const num = document.getElementById("numero").value.trim();
+    const t = document.getElementById("talla").value;
+    let msg = "Hola, vengo del librito. Quiero una playera personalizada";
+    if (n) msg += ` con el nombre ${n}`;
+    if (num) msg += `, número ${num}`;
+    if (t) msg += `, talla ${t}`;
+    msg += ". Código: LIBRITO";
+    location.href = wa(msg);
+  };
+</script>
+</body>
+</html>
