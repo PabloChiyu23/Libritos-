@@ -4,7 +4,7 @@
 import { put, list } from '@vercel/blob';
 import { json, leerCuerpo } from './_buga.js';
 
-const ESTADOS = ['enviado', 'seguimiento', 'respondio', 'cliente', 'no', 'sin-whatsapp'];
+const ESTADOS = ['enviado', 'seguimiento', 'respondio', 'cliente', 'no', 'sin-whatsapp', 'pendiente'];
 
 export default async function handler(req, res) {
   const pin = process.env.MARCIANO_PIN;
@@ -38,7 +38,9 @@ export default async function handler(req, res) {
       e.historial.sort((a, b) => a.fecha.localeCompare(b.fecha));
       const ult = e.historial.at(-1);
       e.estado = ult.estado; e.fecha = ult.fecha;
-      e.enviado = e.historial.find(h => h.estado === 'enviado')?.fecha || null;
+      // "pendiente" deshace un envío marcado por error: solo cuentan los envíos posteriores.
+      const desde = e.historial.map(h => h.estado).lastIndexOf('pendiente') + 1;
+      e.enviado = e.historial.slice(desde).find(h => h.estado === 'enviado')?.fecha || null;
     }
     return json(res, 200, { estados });
   } catch (e) {

@@ -38,6 +38,7 @@ h2 small{font:600 13px "Funnel Sans",sans-serif;background:var(--tinta);color:#f
 .btn.wa{background:#25d366;border-color:#25d366;color:#0b3d1f;flex:1}
 .btn.chico{min-height:36px;font-size:13px;padding:0 11px;border-color:var(--borde)}
 .btn.ok{background:var(--menta);border-color:var(--menta)}
+.btn.chico.ok{border-color:var(--menta)}
 .vacio{background:#fff;border:1.5px dashed var(--borde);border-radius:20px;padding:18px;color:var(--tinta2);text-align:center}
 .login{background:#fff;border-radius:20px;padding:18px;margin-top:10px}
 .login input{width:100%;border:1.5px solid var(--tinta);border-radius:14px;padding:12px 14px;font:inherit;margin:10px 0}
@@ -111,10 +112,11 @@ function card(d, tipo) {
     <div class="top"><div><b>${esc(d.nombre)}</b><small>${esc(d.zona)} · ${esc(d.telefono)}${e?.enviado ? ' · enviado hace ' + dias(e.enviado) + ' d' : ''}</small></div><span style="display:grid;gap:4px;justify-items:end"><span class="pill ${rest <= 3 ? 'urg' : ''}">${rest > 0 ? 'vence en ' + rest + ' d' : 'vencido'}</span>${sinConfirmar(d) && tipo === 'nue' ? '<span class="pill dud">WhatsApp sin confirmar</span>' : ''}</span></div>
     ${tipo === 'nue' || tipo === 'seg' ? `<div class="msg">${esc(t)}</div>` : ''}
     ${tipo === 'tel' ? `<div class="msg">${esc(guion(d))}</div>` : llamar ? `<details class="guion"><summary>Si no tiene WhatsApp: qué decir al llamar</summary><p>${esc(guion(d))}</p></details>` : ''}
-    <div class="acc">${tipo === 'nue' || tipo === 'seg' ? btnWa : tipo === 'tel' ? tel + `<a class="btn chico" href="sms:${esc(d.telefono.replace(/\s/g, ''))}?&body=${encodeURIComponent(mensaje(d, 'inicial'))}">SMS</a><button class="btn chico" data-e="enviado" data-s="${d.slug}">Ya se lo mandé</button>` : ''}${tipo === 'nue' || tipo === 'seg' ? `<button class="btn chico" data-e="${tipo === 'seg' ? 'seguimiento' : 'enviado'}" data-s="${d.slug}">Ya lo mandé ✓</button>` : ''}<a class="btn chico" href="${link(d)}" target="_blank" rel="noopener">Ver demo</a><button class="btn chico" data-copia="${d.slug}" data-tipo="${tipo}">Copiar mensaje</button></div>
+    <div class="acc">${tipo === 'nue' || tipo === 'seg' ? btnWa : tipo === 'tel' ? tel + `<a class="btn chico" href="sms:${esc(d.telefono.replace(/\s/g, ''))}?&body=${encodeURIComponent(mensaje(d, 'inicial'))}">SMS</a><button class="btn chico" data-e="enviado" data-s="${d.slug}">Ya se lo mandé</button>` : ''}${tipo === 'nue' || tipo === 'seg' ? `<button class="btn chico" data-ya="${d.slug}" data-e="${tipo === 'seg' ? 'seguimiento' : 'enviado'}" data-s="${d.slug}">Ya lo mandé ✓</button>` : ''}<a class="btn chico" href="${link(d)}" target="_blank" rel="noopener">Ver demo</a><button class="btn chico" data-copia="${d.slug}" data-tipo="${tipo}">Copiar mensaje</button></div>
     <div class="acc">
       ${tipo !== 'res' && tipo !== 'cli' ? `<button class="btn chico" data-e="respondio" data-s="${d.slug}">Respondió</button>` : ''}
       ${tipo !== 'cli' ? `<button class="btn chico" data-e="cliente" data-s="${d.slug}">Es cliente 🎉</button>` : ''}
+      ${tipo === 'esp' || tipo === 'seg' ? `<button class="btn chico" data-e="pendiente" data-s="${d.slug}">No lo mandé ↩</button>` : ''}
       ${tipo !== 'des' ? `<button class="btn chico" data-e="no" data-s="${d.slug}">No le interesa</button>${tipo !== 'tel' ? `<button class="btn chico" data-e="sin-whatsapp" data-s="${d.slug}">Sin WhatsApp → llamar</button>` : ''}` : `<button class="btn chico" data-e="enviado" data-s="${d.slug}">Reactivar</button>`}
     </div></div>`;
 }
@@ -123,7 +125,7 @@ function pinta() {
   for (const d of demos) {
     const e = estados[d.slug];
     const vivo = vence(d) > Date.now();
-    if (!e) { if (vivo) g.nue.push(d); continue; }
+    if (!e || e.estado === 'pendiente') { if (vivo) g.nue.push(d); else if (e) g.des.push(d); continue; }
     if (e.estado === 'cliente') g.cli.push(d);
     else if (e.estado === 'respondio') g.res.push(d);
     else if (e.estado === 'no') g.des.push(d);
@@ -141,7 +143,7 @@ function pinta() {
 }
 document.addEventListener('click', e => {
   const env = e.target.closest('[data-envio]');
-  if (env) { marcar(env.dataset.envio, env.dataset.tipo === 'seg' ? 'seguimiento' : 'enviado'); return; }
+  if (env) { const ya = document.querySelector(`[data-ya="${env.dataset.envio}"]`); if (ya) ya.classList.add('ok'); setTimeout(() => toast('Cuando lo envíes, toca "Ya lo mandé ✓"'), 300); return; }
   const b = e.target.closest('[data-e]');
   if (b) { marcar(b.dataset.s, b.dataset.e); return; }
   const c = e.target.closest('[data-copia]');
