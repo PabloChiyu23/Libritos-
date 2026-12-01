@@ -28,6 +28,10 @@ h2 small{font:600 13px "Funnel Sans",sans-serif;background:var(--tinta);color:#f
 .top small{color:var(--tinta2);font-size:13px}
 .pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;background:#efeafd;color:#5b3fb5}
 .pill.urg{background:#ffe7f3;color:#a3236a}
+.pill.dud{background:#fff4d6;color:#8a5a00}
+.guion{font-size:14px;color:var(--tinta2)}
+.guion summary{margin:0;font-size:14px}
+.guion p{background:var(--perla);border-radius:14px;padding:10px 12px;margin-top:6px}
 .msg{background:var(--perla);border-radius:14px;padding:10px 12px;font-size:14px;white-space:pre-wrap;color:var(--tinta2)}
 .acc{display:flex;gap:8px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;font:700 14px "Funnel Sans",sans-serif;text-decoration:none;border:1.5px solid var(--tinta);background:#fff;color:var(--tinta);cursor:pointer}
@@ -55,6 +59,7 @@ details summary{cursor:pointer;font-weight:700;margin:20px 0 10px}
     <div class="cifras"><div><b id="kEnv">0</b>Enviados</div><div><b id="kRes">0</b>Respondieron</div><div><b id="kCli">0</b>Clientes</div><div><b id="kPend">0</b>Por mandar</div></div>
     <h2>Seguimiento hoy <small id="nSeg">0</small></h2><div id="seg"></div>
     <h2>Para mandar <small id="nNue">0</small></h2><div id="nue"></div>
+    <h2>Para llamar ☎️ <small id="nTel">0</small></h2><div id="tel"></div>
     <h2>Respondieron <small id="nRes">0</small></h2><div id="res"></div>
     <h2>Clientes 🎉 <small id="nCli">0</small></h2><div id="cli"></div>
     <details><summary>Enviados esperando respuesta (<span id="nEsp">0</span>)</summary><div id="esp"></div></details>
@@ -81,6 +86,10 @@ function mensaje(d, tipo) {
   }
   return `Hola, buen día. Encontré ${d.nombre} en Google Maps (${d.zona}) y vi que todavía no tienen página web, así que les preparé una propuesta sin costo para que la vean:\n${link(d)}\n\nSi les gusta, la dejamos lista esta semana con sus fotos, servicios y precios reales. Saludos de ${MARCA} 👽`;
 }
+function guion(d) {
+  return `Hola, buen día, ¿hablo a ${d.nombre}? Le llamo de ${MARCA}. Encontramos su negocio en Google Maps y vimos que todavía no tienen página web, así que les preparamos una propuesta sin costo. ¿A qué WhatsApp o correo se la puedo mandar para que la vean? Es este enlace: ${link(d)}`;
+}
+const sinConfirmar = d => d.wa_confirmado === false;
 const wa = (d, t) => `https://wa.me/${d.wa}?text=${encodeURIComponent(t)}`;
 function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 1600); }
 async function api(body) {
@@ -95,31 +104,36 @@ function card(d, tipo) {
   const e = estados[d.slug];
   const rest = Math.ceil((vence(d) - Date.now()) / 864e5);
   const t = mensaje(d, tipo === 'seg' ? 'seguimiento' : 'inicial');
-  const btnWa = d.wa ? `<a class="btn wa" href="${wa(d, t)}" target="_blank" rel="noopener" data-envio="${d.slug}" data-tipo="${tipo}">Mandar por WhatsApp</a>` : `<a class="btn" href="tel:${esc(d.telefono)}">Llamar</a>`;
+  const tel = `<a class="btn" href="tel:${esc(d.telefono.replace(/\s/g, ''))}">Llamar</a>`;
+  const btnWa = (d.wa ? `<a class="btn wa" href="${wa(d, t)}" target="_blank" rel="noopener" data-envio="${d.slug}" data-tipo="${tipo}">${sinConfirmar(d) ? 'Intentar WhatsApp' : 'Mandar por WhatsApp'}</a>` : '') + (!d.wa || sinConfirmar(d) ? tel : '');
+  const llamar = tipo === 'tel' || (tipo === 'nue' && sinConfirmar(d));
   return `<div class="card">
-    <div class="top"><div><b>${esc(d.nombre)}</b><small>${esc(d.zona)} · ${esc(d.telefono)}${e?.enviado ? ' · enviado hace ' + dias(e.enviado) + ' d' : ''}</small></div><span class="pill ${rest <= 3 ? 'urg' : ''}">${rest > 0 ? 'vence en ' + rest + ' d' : 'vencido'}</span></div>
+    <div class="top"><div><b>${esc(d.nombre)}</b><small>${esc(d.zona)} · ${esc(d.telefono)}${e?.enviado ? ' · enviado hace ' + dias(e.enviado) + ' d' : ''}</small></div><span style="display:grid;gap:4px;justify-items:end"><span class="pill ${rest <= 3 ? 'urg' : ''}">${rest > 0 ? 'vence en ' + rest + ' d' : 'vencido'}</span>${sinConfirmar(d) && tipo === 'nue' ? '<span class="pill dud">WhatsApp sin confirmar</span>' : ''}</span></div>
     ${tipo === 'nue' || tipo === 'seg' ? `<div class="msg">${esc(t)}</div>` : ''}
-    <div class="acc">${tipo === 'nue' || tipo === 'seg' ? btnWa : ''}<a class="btn chico" href="${link(d)}" target="_blank" rel="noopener">Ver demo</a><button class="btn chico" data-copia="${d.slug}" data-tipo="${tipo}">Copiar mensaje</button></div>
+    ${tipo === 'tel' ? `<div class="msg">${esc(guion(d))}</div>` : llamar ? `<details class="guion"><summary>Si no tiene WhatsApp: qué decir al llamar</summary><p>${esc(guion(d))}</p></details>` : ''}
+    <div class="acc">${tipo === 'nue' || tipo === 'seg' ? btnWa : tipo === 'tel' ? tel + `<a class="btn chico" href="sms:${esc(d.telefono.replace(/\s/g, ''))}?&body=${encodeURIComponent(mensaje(d, 'inicial'))}">SMS</a><button class="btn chico" data-e="enviado" data-s="${d.slug}">Ya se lo mandé</button>` : ''}<a class="btn chico" href="${link(d)}" target="_blank" rel="noopener">Ver demo</a><button class="btn chico" data-copia="${d.slug}" data-tipo="${tipo}">Copiar mensaje</button></div>
     <div class="acc">
       ${tipo !== 'res' && tipo !== 'cli' ? `<button class="btn chico" data-e="respondio" data-s="${d.slug}">Respondió</button>` : ''}
       ${tipo !== 'cli' ? `<button class="btn chico" data-e="cliente" data-s="${d.slug}">Es cliente 🎉</button>` : ''}
-      ${tipo !== 'des' ? `<button class="btn chico" data-e="no" data-s="${d.slug}">No le interesa</button><button class="btn chico" data-e="sin-whatsapp" data-s="${d.slug}">Sin WhatsApp</button>` : `<button class="btn chico" data-e="enviado" data-s="${d.slug}">Reactivar</button>`}
+      ${tipo !== 'des' ? `<button class="btn chico" data-e="no" data-s="${d.slug}">No le interesa</button>${tipo !== 'tel' ? `<button class="btn chico" data-e="sin-whatsapp" data-s="${d.slug}">Sin WhatsApp → llamar</button>` : ''}` : `<button class="btn chico" data-e="enviado" data-s="${d.slug}">Reactivar</button>`}
     </div></div>`;
 }
 function pinta() {
-  const g = { seg: [], nue: [], res: [], cli: [], esp: [], des: [] };
+  const g = { seg: [], nue: [], tel: [], res: [], cli: [], esp: [], des: [] };
   for (const d of demos) {
     const e = estados[d.slug];
     const vivo = vence(d) > Date.now();
     if (!e) { if (vivo) g.nue.push(d); continue; }
     if (e.estado === 'cliente') g.cli.push(d);
     else if (e.estado === 'respondio') g.res.push(d);
-    else if (e.estado === 'no' || e.estado === 'sin-whatsapp') g.des.push(d);
+    else if (e.estado === 'no') g.des.push(d);
+    else if (e.estado === 'sin-whatsapp') (vivo ? g.tel : g.des).push(d);
     else if (vivo && dias(e.fecha) >= 3 && e.historial.filter(h => h.estado === 'seguimiento').length < 2) g.seg.push(d);
     else g.esp.push(d);
   }
-  for (const k in g) { $(k).innerHTML = g[k].length ? g[k].map(d => card(d, k)).join('') : (k === 'nue' ? '<div class="vacio">Ya mandaste todos los de hoy. Mañana temprano llegan más 🛸</div>' : k === 'seg' ? '<div class="vacio">Nadie para seguimiento hoy.</div>' : ''); }
-  $('nSeg').textContent = g.seg.length; $('nNue').textContent = g.nue.length; $('nRes').textContent = g.res.length; $('nCli').textContent = g.cli.length; $('nEsp').textContent = g.esp.length; $('nDes').textContent = g.des.length;
+  g.nue.sort((a, b) => sinConfirmar(a) - sinConfirmar(b));
+  for (const k in g) { $(k).innerHTML = g[k].length ? g[k].map(d => card(d, k)).join('') : (k === 'nue' ? '<div class="vacio">Ya mandaste todos los de hoy. Mañana temprano llegan más 🛸</div>' : k === 'seg' ? '<div class="vacio">Nadie para seguimiento hoy.</div>' : k === 'tel' ? '<div class="vacio">Nadie pendiente de llamada.</div>' : ''); }
+  $('nSeg').textContent = g.seg.length; $('nNue').textContent = g.nue.length; $('nTel').textContent = g.tel.length; $('nRes').textContent = g.res.length; $('nCli').textContent = g.cli.length; $('nEsp').textContent = g.esp.length; $('nDes').textContent = g.des.length;
   const env = Object.values(estados).filter(e => e.enviado).length;
   $('kEnv').textContent = env; $('kRes').textContent = g.res.length + g.cli.length; $('kCli').textContent = g.cli.length; $('kPend').textContent = g.nue.length;
   const ult = demos.map(d => d.creado).sort().at(-1);

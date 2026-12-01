@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>Propuesta de página · Marciano mx</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Serif+Display&display=swap">
 <style>
 :root{--c1:#0e7c66;--c2:#e8f6f1;--c3:#ffb347;--tinta:#16222a;--suave:#5b6b73;--papel:#fffdf8;--borde:#e6e1d6}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -20,7 +20,7 @@ a{color:inherit}
 .aviso .dias{display:inline-block;background:rgba(255,255,255,.14);border-radius:999px;padding:1px 9px;margin-left:6px;white-space:nowrap}
 header.barra{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
 .logo{display:flex;align-items:center;gap:10px;font:800 19px Fraunces,serif;text-decoration:none}
-.logo .huella{width:38px;height:38px;border-radius:12px;background:var(--c1);display:grid;place-items:center}
+.logo .huella{width:38px;height:38px;border-radius:12px;background:var(--c1);color:#fff;display:grid;place-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:transform .15s}
 .btn:active{transform:scale(.97)}
 .btn.prim{background:var(--c1);color:#fff}
@@ -78,6 +78,30 @@ footer{padding:30px 0 190px;color:var(--suave);font-size:14px;text-align:center}
 .venta.min .det{display:none}
 .vencida{min-height:100vh;display:grid;place-items:center;text-align:center;padding:30px}
 .vencida h1{font-size:36px;margin-bottom:12px}
+/* Variante 1: portada a color */
+.v1 h1,.v1 h2,.v1 h3,.v1 .logo{font-family:"Bricolage Grotesque",Figtree,sans-serif}
+.v1 .portada{background:var(--c1);color:#fff;border-radius:0 0 36px 36px}
+.v1 .portada .logo .huella{background:#fff;color:var(--c1)}
+.v1 .portada .hero h1 span{color:var(--c2)}
+.v1 .portada .hero p.lead{color:rgba(255,255,255,.86)}
+.v1 .portada .btn.prim{background:#fff;color:var(--c1)}
+.v1 .portada .btn.sec{background:transparent;border-color:#fff;color:#fff}
+.v1 .portada .chip{background:rgba(255,255,255,.16);color:#fff}
+.v1 .portada .ilus{background:rgba(255,255,255,.14)}
+.v1 .serv,.v1 .tarjeta,.v1 .faq details{border-radius:10px}
+.v1 .franja{border-radius:12px;background:var(--tinta)}
+.v1 .franja .btn{color:var(--tinta)}
+/* Variante 2: centrada y clásica */
+.v2 h1,.v2 h2,.v2 h3,.v2 .logo{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:0}
+.v2 .hero{text-align:center;justify-items:center}
+.v2 .hero .ctas,.v2 .chips{justify-content:center}
+.v2 .hero p.lead{margin-left:auto;margin-right:auto}
+.v2 .ilus{max-width:260px;order:-1;border-radius:50%}
+.v2 .estado{left:50%;transform:translateX(-50%);bottom:10px;white-space:nowrap}
+@media(min-width:860px){.v2 .hero{grid-template-columns:1fr}}
+.v2 .serv{border-width:0 0 0 4px;border-color:var(--c1);border-radius:6px}
+.v2 .franja{background:var(--c2);color:var(--tinta)}
+.v2 .franja .btn{background:var(--c1);color:#fff}
 </style>
 </head>
 <body>
@@ -86,7 +110,8 @@ footer{padding:30px 0 190px;color:var(--suave);font-size:14px;text-align:center}
 const MARCA = { nombre: 'Marciano mx', whatsapp: '522220000000', alta: 1000, mes: 100, vigencia: 14 }; // WhatsApp de EJEMPLO
 const PALETAS = [
   ['#0e7c66', '#e6f5ef', '#ffb347'], ['#2b59c3', '#e8eefc', '#ffcf5c'], ['#b23a6f', '#fbe9f1', '#5ec4b6'],
-  ['#c2552b', '#fcefe7', '#3a8f7b'], ['#5b3fb5', '#efeafd', '#ff9f6b'], ['#1f7a8c', '#e4f3f6', '#f2b134']
+  ['#c2552b', '#fcefe7', '#3a8f7b'], ['#5b3fb5', '#efeafd', '#ff9f6b'], ['#1f7a8c', '#e4f3f6', '#f2b134'],
+  ['#2f6b2f', '#ecf5e6', '#f28c38'], ['#a12d2d', '#fbeaea', '#f2c14e'], ['#16425b', '#e6eef4', '#81c3d7'], ['#7a4b1f', '#f7efe4', '#3d9970']
 ];
 const IC = {
   pata: '<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="7" cy="8" rx="2.2" ry="2.8"/><ellipse cx="12" cy="5.6" rx="2.2" ry="2.8"/><ellipse cx="17" cy="8" rx="2.2" ry="2.8"/><ellipse cx="4.6" cy="13" rx="2" ry="2.5"/><ellipse cx="19.4" cy="13" rx="2" ry="2.5"/><path d="M12 11c3.4 0 6 3.6 6 6.3 0 2-1.6 2.9-3.2 2.4-1-.3-1.8-.7-2.8-.7s-1.8.4-2.8.7C7.6 20.2 6 19.3 6 17.3 6 14.6 8.6 11 12 11z"/></svg>',
@@ -97,16 +122,40 @@ const IC = {
   tijera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>',
   corazon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg>',
   pastilla: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/></svg>',
-  sirena: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 21h14M12 3v1M4.2 6.2l.7.7M19.8 6.2l-.7.7"/></svg>'
+  sirena: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 21h14M12 3v1M4.2 6.2l.7.7M19.8 6.2l-.7.7"/></svg>',
+  diente: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 3C4.5 3 3 5 3 7.5c0 3 1.5 4.5 2 7 .5 2.6 1 6.5 2.8 6.5 1.6 0 1.7-4.5 4.2-4.5s2.6 4.5 4.2 4.5c1.8 0 2.3-3.9 2.8-6.5.5-2.5 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg>',
+  sonrisa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>',
+  llave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg>',
+  coche: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 13l2.2-5.5A2 2 0 0 1 7 6h10a2 2 0 0 1 1.8 1.5L21 13v4H3z"/><circle cx="7.5" cy="13.5" r="1.2"/><circle cx="16.5" cy="13.5" r="1.2"/><path d="M5 17v2M19 17v2"/></svg>',
+  cubiertos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zm0 0v7"/></svg>',
+  bolsa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 7h14l-1 14H6z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',
+  estrella: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 17v4M17 19h4"/></svg>',
+  reloj: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  gota: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>',
+  escudo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+  calendario: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
 };
-const SERVICIOS = [
-  ['esteto', 'Consulta general', 'Revisión completa para perros y gatos', 'Quiero agendar una consulta'],
-  ['jeringa', 'Vacunas', 'Cuadro de vacunación y refuerzos', 'Quiero información de vacunas'],
-  ['pastilla', 'Desparasitación', 'Interna y externa, según su peso', 'Quiero desparasitar a mi mascota'],
-  ['corazon', 'Esterilización', 'Cirugía con seguimiento', 'Quiero información de esterilización'],
-  ['tijera', 'Estética', 'Baño, corte y uñas', 'Quiero agendar estética'],
-  ['sirena', 'Urgencias', 'Escríbenos y te orientamos', 'Tengo una urgencia con mi mascota']
-];
+// Textos por giro. El campo "giro" de cada demo elige uno; si no existe, se usa veterinaria.
+const GIROS = {
+  veterinaria: { tipo: 'Clínica veterinaria', lead: 'Cuidamos a tu perro o gato como parte de la familia.', icono: 'pata', cta: 'Agendar', ctaLargo: 'Agenda por WhatsApp', svcTitulo: '¿Qué necesita tu mascota?', franja: 'Tu mascota en buenas manos, cerca de casa.', franjaTxt: 'Escríbenos y te decimos el horario disponible más próximo.',
+    servicios: [['esteto', 'Consulta general', 'Revisión completa para perros y gatos', 'Quiero agendar una consulta'], ['jeringa', 'Vacunas', 'Cuadro de vacunación y refuerzos', 'Quiero información de vacunas'], ['pastilla', 'Desparasitación', 'Interna y externa, según su peso', 'Quiero desparasitar a mi mascota'], ['corazon', 'Esterilización', 'Cirugía con seguimiento', 'Quiero información de esterilización'], ['tijera', 'Estética', 'Baño, corte y uñas', 'Quiero agendar estética'], ['sirena', 'Urgencias', 'Escríbenos y te orientamos', 'Tengo una urgencia con mi mascota']],
+    faq: [['¿Atienden perros y gatos?', 'Sí. Escríbenos por WhatsApp para agendar o resolver tus dudas.'], ['¿Necesito cita?', 'Te recomendamos agendar por WhatsApp para atenderte sin esperas.']] },
+  dentista: { tipo: 'Consultorio dental', lead: 'Atención dental para toda la familia, con cita a tu hora.', icono: 'diente', cta: 'Agendar', ctaLargo: 'Agenda por WhatsApp', svcTitulo: '¿En qué te podemos ayudar?', franja: 'Tu sonrisa en buenas manos, cerca de casa.', franjaTxt: 'Escríbenos y te damos la cita más próxima.',
+    servicios: [['sonrisa', 'Consulta y revisión', 'Diagnóstico y plan de tratamiento', 'Quiero agendar una revisión'], ['estrella', 'Limpieza dental', 'Profilaxis y revisión de encías', 'Quiero agendar una limpieza'], ['diente', 'Resinas y curaciones', 'Tratamiento de caries', 'Quiero información de resinas'], ['gota', 'Blanqueamiento', 'Sonrisa más blanca y segura', 'Quiero información de blanqueamiento'], ['calendario', 'Ortodoncia', 'Brackets y seguimiento mensual', 'Quiero información de ortodoncia'], ['sirena', 'Urgencias dentales', 'Dolor o golpe: escríbenos', 'Tengo una urgencia dental']],
+    faq: [['¿Atienden niños?', 'Escríbenos por WhatsApp y te decimos qué tratamiento le conviene.'], ['¿Necesito cita?', 'Sí, agenda por WhatsApp para atenderte a tu hora.']] },
+  estetica: { tipo: 'Estética', lead: 'Corte, color y peinado con atención personalizada.', icono: 'tijera', cta: 'Agendar', ctaLargo: 'Agenda por WhatsApp', svcTitulo: '¿Qué te quieres hacer?', franja: 'Sal luciendo increíble, cerca de casa.', franjaTxt: 'Escríbenos y te apartamos tu lugar.',
+    servicios: [['tijera', 'Corte', 'Dama, caballero y niños', 'Quiero agendar un corte'], ['gota', 'Color y mechas', 'Tinte, mechas y matiz', 'Quiero información de color'], ['estrella', 'Peinado', 'Para eventos y ocasiones especiales', 'Quiero agendar un peinado'], ['corazon', 'Uñas', 'Manicure y pedicure', 'Quiero agendar uñas'], ['sonrisa', 'Tratamientos', 'Hidratación y alaciado', 'Quiero información de tratamientos'], ['calendario', 'Paquetes para eventos', 'Novias, XV años y grupos', 'Quiero un paquete para evento']],
+    faq: [['¿Atienden sin cita?', 'Escríbenos por WhatsApp y te decimos si hay lugar hoy.'], ['¿Cuánto cuesta?', 'Depende del servicio; mándanos un mensaje y te damos el precio.']] },
+  barberia: { tipo: 'Barbería', lead: 'Cortes clásicos y modernos, barba y afeitado.', icono: 'tijera', cta: 'Agendar', ctaLargo: 'Agenda por WhatsApp', svcTitulo: '¿Qué te hacemos hoy?', franja: 'Tu corte de siempre, cerca de casa.', franjaTxt: 'Escríbenos y te apartamos tu turno.',
+    servicios: [['tijera', 'Corte', 'Clásico, fade o a tu gusto', 'Quiero agendar un corte'], ['escudo', 'Barba', 'Perfilado y arreglo', 'Quiero agendar barba'], ['estrella', 'Afeitado clásico', 'Toalla caliente y navaja', 'Quiero un afeitado'], ['sonrisa', 'Corte de niño', 'Paciencia incluida', 'Quiero agendar corte de niño'], ['reloj', 'Corte + barba', 'El paquete completo', 'Quiero corte y barba'], ['calendario', 'Grupos y eventos', 'Novios, graduaciones', 'Quiero información para grupo']],
+    faq: [['¿Atienden sin cita?', 'Escríbenos por WhatsApp y te decimos el próximo turno libre.'], ['¿Cuánto cuesta?', 'Mándanos un mensaje y te damos el precio.']] },
+  taller: { tipo: 'Taller mecánico', lead: 'Servicio y reparación con diagnóstico claro y precio antes de empezar.', icono: 'llave', cta: 'Cotizar', ctaLargo: 'Cotiza por WhatsApp', svcTitulo: '¿Qué necesita tu auto?', franja: 'Tu auto en buenas manos, cerca de casa.', franjaTxt: 'Escríbenos con marca y modelo y te damos precio.',
+    servicios: [['llave', 'Afinación', 'Bujías, filtros y revisión', 'Quiero cotizar una afinación'], ['escudo', 'Frenos', 'Balatas, discos y líquido', 'Quiero cotizar frenos'], ['gota', 'Cambio de aceite', 'Aceite y filtro', 'Quiero cotizar cambio de aceite'], ['coche', 'Suspensión', 'Amortiguadores y dirección', 'Quiero cotizar suspensión'], ['estrella', 'Diagnóstico', 'Revisión por computadora', 'Quiero un diagnóstico'], ['calendario', 'Revisión para viaje', 'Llantas, niveles y luces', 'Quiero una revisión para viaje']],
+    faq: [['¿Dan presupuesto antes?', 'Sí. Escríbenos con la marca, modelo y año de tu auto.'], ['¿Necesito cita?', 'Te recomendamos agendar por WhatsApp para recibirte sin esperas.']] },
+  restaurante: { tipo: 'Restaurante', lead: 'Comida hecha al momento, para comer aquí o para llevar.', icono: 'cubiertos', cta: 'Pedir', ctaLargo: 'Pide por WhatsApp', svcTitulo: '¿Qué se te antoja?', franja: 'Comida casera, cerca de casa.', franjaTxt: 'Escríbenos y te mandamos el menú de hoy.',
+    servicios: [['cubiertos', 'Menú del día', 'Pregunta qué hay hoy', 'Quiero ver el menú de hoy'], ['bolsa', 'Para llevar', 'Pide y pasa por él', 'Quiero pedir para llevar'], ['coche', 'A domicilio', 'Pregunta si llegamos a tu zona', 'Quiero pedir a domicilio'], ['calendario', 'Reservaciones', 'Aparta tu mesa', 'Quiero reservar una mesa'], ['estrella', 'Eventos y grupos', 'Cumpleaños, oficina y más', 'Quiero información para un evento'], ['reloj', 'Horario', 'Confirma si estamos abiertos', 'Quiero confirmar el horario']],
+    faq: [['¿Tienen servicio a domicilio?', 'Escríbenos por WhatsApp y te decimos si llegamos a tu zona.'], ['¿Necesito reservar?', 'Para grupos sí; escríbenos y te apartamos la mesa.']] }
+};
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const slug = (location.pathname.match(/\/m\/([a-z0-9-]+)/) || [])[1] || new URLSearchParams(location.search).get('n');
@@ -129,7 +178,10 @@ function abiertoAhora(horario) {
 }
 
 function pinta(d) {
-  const p = PALETAS[[...d.slug].reduce((s, c) => s + c.charCodeAt(0), 0) % PALETAS.length];
+  const h = [...d.slug].reduce((s, c) => (s * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const p = PALETAS[h % PALETAS.length];
+  const G = GIROS[d.giro] || GIROS.veterinaria;
+  $('#app').className = 'v' + (Math.floor(h / PALETAS.length) % 3);
   document.documentElement.style.setProperty('--c1', p[0]);
   document.documentElement.style.setProperty('--c2', p[1]);
   document.documentElement.style.setProperty('--c3', p[2]);
@@ -145,33 +197,36 @@ function pinta(d) {
   const hoyNom = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'][new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Mexico_City' })).getDay()];
   const partes = d.nombre.split(' ');
   const titulo = partes.length > 1 ? esc(partes.slice(0, -1).join(' ')) + ' <span>' + esc(partes.at(-1)) + '</span>' : '<span>' + esc(d.nombre) + '</span>';
+  const arte = G.icono === 'pata'
+    ? '<g fill="var(--c1)"><ellipse cx="68" cy="70" rx="13" ry="17"/><ellipse cx="100" cy="56" rx="13" ry="17"/><ellipse cx="132" cy="70" rx="13" ry="17"/><ellipse cx="52" cy="102" rx="11" ry="14"/><ellipse cx="148" cy="102" rx="11" ry="14"/><path d="M100 88c22 0 38 23 38 40 0 13-10 18-20 15-7-2-11-4-18-4s-11 2-18 4c-10 3-20-2-20-15 0-17 16-40 38-40z"/></g>'
+    : IC[G.icono].replace('<svg ', '<svg x="48" y="50" width="104" height="104" style="color:var(--c1)" ');
   $('#app').innerHTML = `
   <div class="aviso">Propuesta de página para <b>${esc(d.nombre)}</b>, hecha por ${MARCA.nombre}. No es su página oficial. <span class="dias">Vence en ${dias} día${dias === 1 ? '' : 's'}</span></div>
-  <div class="caja">
-    <header class="barra"><a class="logo" href="#"><span class="huella" style="color:#fff">${IC.pata.replace('<svg', '<svg width="22" height="22"')}</span>${esc(d.nombre)}</a>
-    <a class="btn sec" style="min-height:42px;padding:0 16px;font-size:14px" href="${waNeg('Quiero agendar una cita.')}">Agendar</a></header>
+  <div class="portada"><div class="caja">
+    <header class="barra"><a class="logo" href="#"><span class="huella">${IC[G.icono].replace('<svg', '<svg width="22" height="22"')}</span>${esc(d.nombre)}</a>
+    <a class="btn sec" style="min-height:42px;padding:0 16px;font-size:14px" href="${waNeg('Quiero ' + G.cta.toLowerCase() + '.')}">${G.cta}</a></header>
     <div class="hero">
       <div>
         <h1>${titulo}</h1>
-        <p class="lead">Clínica veterinaria en ${esc(d.zona)}, ${esc(d.ciudad)}. Cuidamos a tu perro o gato como parte de la familia.</p>
-        <div class="ctas"><a class="btn prim" href="${waNeg('Quiero agendar una cita.')}">${IC.wa} Agenda por WhatsApp</a><a class="btn sec" href="${mapa}" target="_blank" rel="noopener">${IC.mapa} Cómo llegar</a></div>
+        <p class="lead">${G.tipo} en ${esc(d.zona)}, ${esc(d.ciudad)}. ${G.lead}</p>
+        <div class="ctas"><a class="btn prim" href="${waNeg('Quiero ' + G.cta.toLowerCase() + '.')}">${IC.wa} ${G.ctaLargo}</a><a class="btn sec" href="${mapa}" target="_blank" rel="noopener">${IC.mapa} Cómo llegar</a></div>
         <div class="chips">${(d.extras || []).map(e => `<span class="chip">${esc(e)}</span>`).join('')}<span class="chip">${esc(d.zona)}</span></div>
       </div>
       <div class="ilus">
-        <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="104" r="78" fill="#fff" opacity=".7"/><g fill="var(--c1)"><ellipse cx="68" cy="70" rx="13" ry="17"/><ellipse cx="100" cy="56" rx="13" ry="17"/><ellipse cx="132" cy="70" rx="13" ry="17"/><ellipse cx="52" cy="102" rx="11" ry="14"/><ellipse cx="148" cy="102" rx="11" ry="14"/><path d="M100 88c22 0 38 23 38 40 0 13-10 18-20 15-7-2-11-4-18-4s-11 2-18 4c-10 3-20-2-20-15 0-17 16-40 38-40z"/></g><circle cx="150" cy="150" r="20" fill="var(--c3)"/><path d="M142 150h16M150 142v16" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="104" r="78" fill="#fff" opacity=".7"/>${arte}<circle cx="150" cy="150" r="20" fill="var(--c3)"/><path d="M142 150h16M150 142v16" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
         ${ab === null ? '' : `<div class="estado ${ab ? 'abierto' : ''}"><i></i>${ab ? 'Abierto ahora' : 'Cerrado ahora'}</div>`}
       </div>
     </div>
-  </div>
+  </div></div>
   <section><div class="caja">
-    <h2 class="titulo">¿Qué necesita tu mascota?</h2>
+    <h2 class="titulo">${G.svcTitulo}</h2>
     <p class="sub">Toca una opción y nos escribes directo por WhatsApp.</p>
-    <div class="servicios">${SERVICIOS.map(s => `<a class="serv" href="${waNeg(s[3] + '.')}"><span class="ico">${IC[s[0]]}</span><b>${s[1]}</b><small>${s[2]}</small><span class="ir">Preguntar →</span></a>`).join('')}</div>
+    <div class="servicios">${G.servicios.map(s => `<a class="serv" href="${waNeg(s[3] + '.')}"><span class="ico">${IC[s[0]]}</span><b>${s[1]}</b><small>${s[2]}</small><span class="ir">Preguntar →</span></a>`).join('')}</div>
     <p class="nota">Servicios de ejemplo: en la versión final ponemos los servicios y precios reales de ${esc(d.nombre)}.</p>
   </div></section>
   <section style="padding-top:0"><div class="caja"><div class="franja">
-    <h2>Tu mascota en buenas manos, cerca de casa.</h2>
-    <p>Estamos en ${esc(d.zona)}. Escríbenos y te decimos el horario disponible más próximo.</p>
+    <h2>${G.franja}</h2>
+    <p>Estamos en ${esc(d.zona)}. ${G.franjaTxt}</p>
     <a class="btn" href="${waNeg('Quiero saber el próximo horario disponible.')}">${IC.wa} Escríbenos</a>
   </div></div></section>
   <section style="padding-top:0"><div class="caja info">
@@ -180,8 +235,7 @@ function pinta(d) {
   </div></section>
   <section style="padding-top:0"><div class="caja faq">
     <h2 class="titulo">Preguntas frecuentes</h2>
-    <details><summary>¿Atienden perros y gatos?</summary><p>Sí. Escríbenos por WhatsApp para agendar o resolver tus dudas.</p></details>
-    <details><summary>¿Necesito cita?</summary><p>Te recomendamos agendar por WhatsApp para atenderte sin esperas.</p></details>
+    ${G.faq.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}
     <details><summary>¿Cómo llego?</summary><p>Estamos en ${esc(d.direccion)}. Toca "Cómo llegar" y Google Maps te guía.</p></details>
   </div></section>
   <footer>${esc(d.nombre)} · ${esc(d.zona)}, ${esc(d.ciudad)}<br>Propuesta de diseño hecha por ${MARCA.nombre}</footer>
