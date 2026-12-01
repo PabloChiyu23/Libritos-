@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Propuesta de página · Marciano mx</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{--c1:#0e7c66;--c2:#e8f6f1;--c3:#ffb347;--tinta:#16222a;--suave:#5b6b73;--papel:#fffdf8;--borde:#e6e1d6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.55 Figtree,system-ui,sans-serif;color:var(--tinta);background:var(--papel);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.02em;line-height:1.05}
+a{color:inherit}
+.caja{max-width:1040px;margin:0 auto;padding:0 18px}
+.aviso{position:sticky;top:0;z-index:30;background:#17123d;color:#fff;font-size:13px;line-height:1.4;padding:8px 14px;text-align:center}
+.aviso b{color:#19e3b1}
+.aviso .dias{display:inline-block;background:rgba(255,255,255,.14);border-radius:999px;padding:1px 9px;margin-left:6px;white-space:nowrap}
+header.barra{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px Fraunces,serif;text-decoration:none}
+.logo .huella{width:38px;height:38px;border-radius:12px;background:var(--c1);display:grid;place-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.prim{background:var(--c1);color:#fff}
+.btn.sec{background:#fff;border:2px solid var(--tinta);color:var(--tinta)}
+.btn svg{width:20px;height:20px}
+.hero{padding:20px 0 36px;display:grid;gap:24px}
+.hero h1{font-size:clamp(40px,10vw,74px)}
+.hero h1 span{color:var(--c1)}
+.hero p.lead{font-size:19px;color:var(--suave);max-width:34ch;margin:14px 0 22px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{background:var(--c2);color:var(--c1);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+.ilus{background:var(--c2);border-radius:32px;aspect-ratio:1/1;max-width:420px;width:100%;justify-self:center;display:grid;place-items:center;position:relative;overflow:hidden}
+.ilus svg{width:78%}
+.estado{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.estado i{width:10px;height:10px;border-radius:50%;background:#bbb;display:inline-block}
+.estado.abierto i{background:#1fbf6a;box-shadow:0 0 0 4px rgba(31,191,106,.2)}
+@media(min-width:860px){.hero{grid-template-columns:1.1fr 1fr;align-items:center;padding:40px 0 56px}}
+section{padding:44px 0}
+.titulo{font-size:clamp(30px,7vw,44px);margin-bottom:8px}
+.sub{color:var(--suave);margin-bottom:24px}
+.servicios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.serv{text-decoration:none;background:#fff;border:1.5px solid var(--borde);border-radius:20px;padding:16px;display:grid;gap:8px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,transform .15s}
+.serv:active{transform:scale(.98)}
+.serv:hover{border-color:var(--c1)}
+.serv .ico{width:42px;height:42px;border-radius:12px;background:var(--c2);display:grid;place-items:center;color:var(--c1)}
+.serv .ico svg{width:24px;height:24px}
+.serv b{font-size:17px}
+.serv small{color:var(--suave);font-size:14px}
+.serv .ir{color:var(--c1);font-weight:700;font-size:14px}
+@media(min-width:860px){.servicios{grid-template-columns:repeat(3,1fr)}}
+.nota{font-size:13px;color:var(--suave);margin-top:12px;font-style:italic}
+.franja{background:var(--c1);color:#fff;border-radius:28px;padding:26px;display:grid;gap:14px}
+.franja h2{font-size:clamp(26px,6vw,36px)}
+.franja .btn{background:#fff;color:var(--c1);justify-self:start}
+.info{display:grid;gap:14px}
+.tarjeta{background:#fff;border:1.5px solid var(--borde);border-radius:22px;padding:20px}
+.tarjeta h3{font-size:22px;margin-bottom:10px}
+.horas{list-style:none;display:grid;gap:4px}
+.horas li{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;border-radius:10px}
+.horas li.hoy{background:var(--c2);font-weight:700;color:var(--c1)}
+@media(min-width:860px){.info{grid-template-columns:1fr 1fr}}
+.faq details{background:#fff;border:1.5px solid var(--borde);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{color:var(--suave);margin-top:8px}
+footer{padding:30px 0 190px;color:var(--suave);font-size:14px;text-align:center}
+.venta{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;background:#17123d;color:#fff;border-radius:22px;padding:14px 16px;display:grid;gap:10px;box-shadow:0 14px 40px rgba(23,18,61,.35)}
+.venta p{font-size:15px;line-height:1.35}
+.venta b{color:#19e3b1}
+.venta .fila{display:flex;gap:8px}
+.venta .btn{flex:1;min-height:46px;font-size:15px;padding:0 12px}
+.venta .btn.v{background:linear-gradient(100deg,#19e3b1,#7ce7ff);color:#17123d}
+.venta .btn.o{background:rgba(255,255,255,.12);color:#fff}
+@media(min-width:860px){.venta{left:auto;right:24px;bottom:24px;width:380px}}
+.venta.min .det{display:none}
+.vencida{min-height:100vh;display:grid;place-items:center;text-align:center;padding:30px}
+.vencida h1{font-size:36px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const MARCA = { nombre: 'Marciano mx', whatsapp: '522220000000', alta: 1000, mes: 100, vigencia: 14 }; // WhatsApp de EJEMPLO
+const PALETAS = [
+  ['#0e7c66', '#e6f5ef', '#ffb347'], ['#2b59c3', '#e8eefc', '#ffcf5c'], ['#b23a6f', '#fbe9f1', '#5ec4b6'],
+  ['#c2552b', '#fcefe7', '#3a8f7b'], ['#5b3fb5', '#efeafd', '#ff9f6b'], ['#1f7a8c', '#e4f3f6', '#f2b134']
+];
+const IC = {
+  pata: '<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="7" cy="8" rx="2.2" ry="2.8"/><ellipse cx="12" cy="5.6" rx="2.2" ry="2.8"/><ellipse cx="17" cy="8" rx="2.2" ry="2.8"/><ellipse cx="4.6" cy="13" rx="2" ry="2.5"/><ellipse cx="19.4" cy="13" rx="2" ry="2.5"/><path d="M12 11c3.4 0 6 3.6 6 6.3 0 2-1.6 2.9-3.2 2.4-1-.3-1.8-.7-2.8-.7s-1.8.4-2.8.7C7.6 20.2 6 19.3 6 17.3 6 14.6 8.6 11 12 11z"/></svg>',
+  wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.2.3 0 .6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>',
+  mapa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  esteto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a5 5 0 0 0 10 0v-2"/><circle cx="21" cy="12" r="2"/></svg>',
+  jeringa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 2 4 4M17 7l3-3M19 9 8.7 19.3a2 2 0 0 1-2.8 0L4.7 18.1a2 2 0 0 1 0-2.8L15 5"/><path d="m9 11 4 4M5 19l-3 3M14 4l6 6"/></svg>',
+  tijera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>',
+  corazon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg>',
+  pastilla: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/></svg>',
+  sirena: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 21h14M12 3v1M4.2 6.2l.7.7M19.8 6.2l-.7.7"/></svg>'
+};
+const SERVICIOS = [
+  ['esteto', 'Consulta general', 'Revisión completa para perros y gatos', 'Quiero agendar una consulta'],
+  ['jeringa', 'Vacunas', 'Cuadro de vacunación y refuerzos', 'Quiero información de vacunas'],
+  ['pastilla', 'Desparasitación', 'Interna y externa, según su peso', 'Quiero desparasitar a mi mascota'],
+  ['corazon', 'Esterilización', 'Cirugía con seguimiento', 'Quiero información de esterilización'],
+  ['tijera', 'Estética', 'Baño, corte y uñas', 'Quiero agendar estética'],
+  ['sirena', 'Urgencias', 'Escríbenos y te orientamos', 'Tengo una urgencia con mi mascota']
+];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const slug = (location.pathname.match(/\/m\/([a-z0-9-]+)/) || [])[1] || new URLSearchParams(location.search).get('n');
+
+function abiertoAhora(horario) {
+  if (!horario?.length) return null;
+  const ahora = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Mexico_City' }));
+  const nom = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'][ahora.getDay()];
+  const linea = horario.find(h => h.startsWith(nom + ':'));
+  if (!linea) return null;
+  const r = linea.split(': ')[1];
+  if (/24 horas/.test(r)) return true;
+  if (/Cerrado/.test(r)) return false;
+  const min = ahora.getHours() * 60 + ahora.getMinutes();
+  return r.split(',').some(t => {
+    const m = t.trim().match(/(\d+):(\d+)–(\d+):(\d+)/); if (!m) return false;
+    const a = +m[1] * 60 + +m[2], b = +m[3] * 60 + +m[4];
+    return min >= a && min < (b <= a ? b + 1440 : b);
+  });
+}
+
+function pinta(d) {
+  const p = PALETAS[[...d.slug].reduce((s, c) => s + c.charCodeAt(0), 0) % PALETAS.length];
+  document.documentElement.style.setProperty('--c1', p[0]);
+  document.documentElement.style.setProperty('--c2', p[1]);
+  document.documentElement.style.setProperty('--c3', p[2]);
+  document.title = `${d.nombre} · Propuesta de página · ${MARCA.nombre}`;
+  const dias = Math.max(0, MARCA.vigencia - Math.floor((Date.now() - new Date(d.creado + 'T12:00:00-06:00')) / 864e5));
+  if (dias <= 0) {
+    $('#app').innerHTML = `<div class="vencida"><div><h1>Esta propuesta ya venció</h1><p>La página de prueba para ${esc(d.nombre)} estuvo disponible ${MARCA.vigencia} días.</p><p style="margin-top:18px"><a class="btn prim" href="${waMarca(`Hola, vi que venció la propuesta de página para ${d.nombre}. ¿Me la pueden volver a activar?`)}">Pedir que la reactiven</a></p></div></div>`;
+    return;
+  }
+  const waNeg = t => d.wa ? `https://wa.me/${d.wa}?text=${encodeURIComponent('Hola, vengo de su página web. ' + t)}` : `tel:${d.telefono}`;
+  const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.nombre + ' ' + d.direccion)}`;
+  const ab = abiertoAhora(d.horario);
+  const hoyNom = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'][new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Mexico_City' })).getDay()];
+  const partes = d.nombre.split(' ');
+  const titulo = partes.length > 1 ? esc(partes.slice(0, -1).join(' ')) + ' <span>' + esc(partes.at(-1)) + '</span>' : '<span>' + esc(d.nombre) + '</span>';
+  $('#app').innerHTML = `
+  <div class="aviso">Propuesta de página para <b>${esc(d.nombre)}</b>, hecha por ${MARCA.nombre}. No es su página oficial. <span class="dias">Vence en ${dias} día${dias === 1 ? '' : 's'}</span></div>
+  <div class="caja">
+    <header class="barra"><a class="logo" href="#"><span class="huella" style="color:#fff">${IC.pata.replace('<svg', '<svg width="22" height="22"')}</span>${esc(d.nombre)}</a>
+    <a class="btn sec" style="min-height:42px;padding:0 16px;font-size:14px" href="${waNeg('Quiero agendar una cita.')}">Agendar</a></header>
+    <div class="hero">
+      <div>
+        <h1>${titulo}</h1>
+        <p class="lead">Clínica veterinaria en ${esc(d.zona)}, ${esc(d.ciudad)}. Cuidamos a tu perro o gato como parte de la familia.</p>
+        <div class="ctas"><a class="btn prim" href="${waNeg('Quiero agendar una cita.')}">${IC.wa} Agenda por WhatsApp</a><a class="btn sec" href="${mapa}" target="_blank" rel="noopener">${IC.mapa} Cómo llegar</a></div>
+        <div class="chips">${(d.extras || []).map(e => `<span class="chip">${esc(e)}</span>`).join('')}<span class="chip">${esc(d.zona)}</span></div>
+      </div>
+      <div class="ilus">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="104" r="78" fill="#fff" opacity=".7"/><g fill="var(--c1)"><ellipse cx="68" cy="70" rx="13" ry="17"/><ellipse cx="100" cy="56" rx="13" ry="17"/><ellipse cx="132" cy="70" rx="13" ry="17"/><ellipse cx="52" cy="102" rx="11" ry="14"/><ellipse cx="148" cy="102" rx="11" ry="14"/><path d="M100 88c22 0 38 23 38 40 0 13-10 18-20 15-7-2-11-4-18-4s-11 2-18 4c-10 3-20-2-20-15 0-17 16-40 38-40z"/></g><circle cx="150" cy="150" r="20" fill="var(--c3)"/><path d="M142 150h16M150 142v16" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+        ${ab === null ? '' : `<div class="estado ${ab ? 'abierto' : ''}"><i></i>${ab ? 'Abierto ahora' : 'Cerrado ahora'}</div>`}
+      </div>
+    </div>
+  </div>
+  <section><div class="caja">
+    <h2 class="titulo">¿Qué necesita tu mascota?</h2>
+    <p class="sub">Toca una opción y nos escribes directo por WhatsApp.</p>
+    <div class="servicios">${SERVICIOS.map(s => `<a class="serv" href="${waNeg(s[3] + '.')}"><span class="ico">${IC[s[0]]}</span><b>${s[1]}</b><small>${s[2]}</small><span class="ir">Preguntar →</span></a>`).join('')}</div>
+    <p class="nota">Servicios de ejemplo: en la versión final ponemos los servicios y precios reales de ${esc(d.nombre)}.</p>
+  </div></section>
+  <section style="padding-top:0"><div class="caja"><div class="franja">
+    <h2>Tu mascota en buenas manos, cerca de casa.</h2>
+    <p>Estamos en ${esc(d.zona)}. Escríbenos y te decimos el horario disponible más próximo.</p>
+    <a class="btn" href="${waNeg('Quiero saber el próximo horario disponible.')}">${IC.wa} Escríbenos</a>
+  </div></div></section>
+  <section style="padding-top:0"><div class="caja info">
+    <div class="tarjeta"><h3>Horario</h3>${d.horario?.length ? `<ul class="horas">${d.horario.map(h => { const [dia, r] = h.split(': '); return `<li class="${dia === hoyNom ? 'hoy' : ''}"><span>${esc(dia)}</span><span>${esc(r)}</span></li>`; }).join('')}</ul>` : '<p class="sub" style="margin:0">Escríbenos para confirmar el horario.</p>'}</div>
+    <div class="tarjeta"><h3>Dónde estamos</h3><p>${esc(d.direccion)}</p><p style="margin:10px 0 16px;color:var(--suave)">Tel. ${esc(d.telefono)}</p><a class="btn prim" href="${mapa}" target="_blank" rel="noopener">${IC.mapa} Abrir en Google Maps</a></div>
+  </div></section>
+  <section style="padding-top:0"><div class="caja faq">
+    <h2 class="titulo">Preguntas frecuentes</h2>
+    <details><summary>¿Atienden perros y gatos?</summary><p>Sí. Escríbenos por WhatsApp para agendar o resolver tus dudas.</p></details>
+    <details><summary>¿Necesito cita?</summary><p>Te recomendamos agendar por WhatsApp para atenderte sin esperas.</p></details>
+    <details><summary>¿Cómo llego?</summary><p>Estamos en ${esc(d.direccion)}. Toca "Cómo llegar" y Google Maps te guía.</p></details>
+  </div></section>
+  <footer>${esc(d.nombre)} · ${esc(d.zona)}, ${esc(d.ciudad)}<br>Propuesta de diseño hecha por ${MARCA.nombre}</footer>
+  <div class="venta" id="venta">
+    <p class="det">¿Te gusta? <b>Esta página puede ser de ${esc(d.nombre)}</b> esta misma semana, con tus fotos, servicios y precios reales. Lista para que te encuentren en Google.</p>
+    <p><b>$${MARCA.alta.toLocaleString('es-MX')}</b> de alta + <b>$${MARCA.mes}/mes</b> con cambios incluidos.</p>
+    <div class="fila"><a class="btn v" href="${waMarca(`Hola, vi la propuesta de página para ${d.nombre} y me interesa.`)}">La quiero</a><button class="btn o" id="min" type="button">Seguir viendo</button></div>
+  </div>`;
+  $('#min').onclick = () => { const v = $('#venta'); v.classList.toggle('min'); $('#min').textContent = v.classList.contains('min') ? 'Ver oferta' : 'Seguir viendo'; };
+}
+function waMarca(t) { return `https://wa.me/${MARCA.whatsapp}?text=${encodeURIComponent(t)}`; }
+
+fetch('/marciano/datos/demos.json', { cache: 'no-store' }).then(r => r.json()).then(j => {
+  const d = (j.demos || []).find(x => x.slug === slug);
+  if (!d) { $('#app').innerHTML = '<div class="vencida"><div><h1>Propuesta no encontrada</h1><p>Revisa el enlace o escríbenos.</p></div></div>'; return; }
+  pinta(d);
+}).catch(() => { $('#app').innerHTML = '<div class="vencida"><div><h1>No se pudo cargar</h1><p>Intenta de nuevo en un momento.</p></div></div>'; });
+</script>
+</body>
+</html>

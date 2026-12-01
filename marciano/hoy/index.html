@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#17123d">
+<title>Marciano mx · Lista del día</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@700;800&family=Funnel+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--perla:#f4f2ff;--tinta:#17123d;--tinta2:#4b4577;--menta:#19e3b1;--verde:#077a62;--lila:#a58bff;--rosa:#ff9fd8;--borde:#ddd6ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--perla);color:var(--tinta);font:16px/1.5 "Funnel Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:"Funnel Display",sans-serif;letter-spacing:-.02em;line-height:1.05}
+header{background:var(--tinta);color:#fff;padding:18px 18px 22px}
+header h1{font-size:28px}
+header p{color:#cfc8ff;font-size:14px;margin-top:4px}
+main{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:-34px 0 18px}
+.cifras div{background:#fff;border-radius:16px;padding:10px 6px;text-align:center;font-size:12px;color:var(--tinta2);box-shadow:0 6px 20px rgba(23,18,61,.08)}
+.cifras b{display:block;font:800 24px "Funnel Display",sans-serif;color:var(--tinta)}
+h2{font-size:21px;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+h2 small{font:600 13px "Funnel Sans",sans-serif;background:var(--tinta);color:#fff;border-radius:999px;padding:2px 9px}
+.card{background:#fff;border:1.5px solid var(--borde);border-radius:20px;padding:14px;margin-bottom:12px;display:grid;gap:10px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.top b{font-size:17px;display:block}
+.top small{color:var(--tinta2);font-size:13px}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;background:#efeafd;color:#5b3fb5}
+.pill.urg{background:#ffe7f3;color:#a3236a}
+.msg{background:var(--perla);border-radius:14px;padding:10px 12px;font-size:14px;white-space:pre-wrap;color:var(--tinta2)}
+.acc{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;font:700 14px "Funnel Sans",sans-serif;text-decoration:none;border:1.5px solid var(--tinta);background:#fff;color:var(--tinta);cursor:pointer}
+.btn.wa{background:#25d366;border-color:#25d366;color:#0b3d1f;flex:1}
+.btn.chico{min-height:36px;font-size:13px;padding:0 11px;border-color:var(--borde)}
+.btn.ok{background:var(--menta);border-color:var(--menta)}
+.vacio{background:#fff;border:1.5px dashed var(--borde);border-radius:20px;padding:18px;color:var(--tinta2);text-align:center}
+.login{background:#fff;border-radius:20px;padding:18px;margin-top:10px}
+.login input{width:100%;border:1.5px solid var(--tinta);border-radius:14px;padding:12px 14px;font:inherit;margin:10px 0}
+details summary{cursor:pointer;font-weight:700;margin:20px 0 10px}
+.oculto{display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header><h1>Lista del día 👽</h1><p id="sub">Marciano mx · prospectos</p></header>
+<main>
+  <div class="login" id="login">
+    <b>Escribe tu clave</b>
+    <form id="f"><input id="pin" type="password" autocomplete="current-password" placeholder="Clave de Marciano"><button class="btn ok" style="width:100%">Entrar</button></form>
+    <p id="err" style="color:#a11;font-size:14px"></p>
+  </div>
+  <div id="app" class="oculto">
+    <div class="cifras"><div><b id="kEnv">0</b>Enviados</div><div><b id="kRes">0</b>Respondieron</div><div><b id="kCli">0</b>Clientes</div><div><b id="kPend">0</b>Por mandar</div></div>
+    <h2>Seguimiento hoy <small id="nSeg">0</small></h2><div id="seg"></div>
+    <h2>Para mandar <small id="nNue">0</small></h2><div id="nue"></div>
+    <h2>Respondieron <small id="nRes">0</small></h2><div id="res"></div>
+    <h2>Clientes 🎉 <small id="nCli">0</small></h2><div id="cli"></div>
+    <details><summary>Enviados esperando respuesta (<span id="nEsp">0</span>)</summary><div id="esp"></div></details>
+    <details><summary>Descartados (<span id="nDes">0</span>)</summary><div id="des"></div></details>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const MARCA = 'Marciano mx', VIGENCIA = 14;
+let PIN = ''; try { PIN = sessionStorage.getItem('marciano-pin') || '' } catch (e) {}
+let demos = [], estados = {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const dias = f => Math.floor((Date.now() - new Date(f)) / 864e5);
+const link = d => `${location.origin}/m/${d.slug}`;
+const vence = d => { const v = new Date(d.creado + 'T12:00:00-06:00'); v.setDate(v.getDate() + VIGENCIA); return v; };
+const fechaCorta = f => f.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+function mensaje(d, tipo) {
+  if (tipo === 'seguimiento') {
+    const rest = Math.ceil((vence(d) - Date.now()) / 864e5);
+    return rest <= 4
+      ? `Hola, buen día 👋 Solo para avisarles que la propuesta de página para ${d.nombre} se borra el ${fechaCorta(vence(d))}:\n${link(d)}\n\nSi les interesa, la dejamos lista con sus fotos y servicios reales. ¡Gracias!`
+      : `Hola de nuevo 👋 ¿Alcanzaron a ver la propuesta de página para ${d.nombre}?\n${link(d)}\n\nCualquier cambio que quieran (fotos, servicios, precios) se lo hacemos. Aquí estoy para dudas.`;
+  }
+  return `Hola, buen día. Encontré ${d.nombre} en Google Maps (${d.zona}) y vi que todavía no tienen página web, así que les preparé una propuesta sin costo para que la vean:\n${link(d)}\n\nSi les gusta, la dejamos lista esta semana con sus fotos, servicios y precios reales. Saludos de ${MARCA} 👽`;
+}
+const wa = (d, t) => `https://wa.me/${d.wa}?text=${encodeURIComponent(t)}`;
+function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 1600); }
+async function api(body) {
+  const r = await fetch('/api/marciano', { method: body ? 'POST' : 'GET', headers: { 'x-pin': PIN, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  if (r.status === 401) { $('err').textContent = 'Clave incorrecta.'; $('login').classList.remove('oculto'); $('app').classList.add('oculto'); throw new Error('pin'); }
+  return r.json();
+}
+async function marcar(slug, estado) {
+  try { estados = (await api({ slug, estado })).estados; pinta(); toast('Guardado'); } catch (e) { if (e.message !== 'pin') toast('No se pudo guardar'); }
+}
+function card(d, tipo) {
+  const e = estados[d.slug];
+  const rest = Math.ceil((vence(d) - Date.now()) / 864e5);
+  const t = mensaje(d, tipo === 'seg' ? 'seguimiento' : 'inicial');
+  const btnWa = d.wa ? `<a class="btn wa" href="${wa(d, t)}" target="_blank" rel="noopener" data-envio="${d.slug}" data-tipo="${tipo}">Mandar por WhatsApp</a>` : `<a class="btn" href="tel:${esc(d.telefono)}">Llamar</a>`;
+  return `<div class="card">
+    <div class="top"><div><b>${esc(d.nombre)}</b><small>${esc(d.zona)} · ${esc(d.telefono)}${e?.enviado ? ' · enviado hace ' + dias(e.enviado) + ' d' : ''}</small></div><span class="pill ${rest <= 3 ? 'urg' : ''}">${rest > 0 ? 'vence en ' + rest + ' d' : 'vencido'}</span></div>
+    ${tipo === 'nue' || tipo === 'seg' ? `<div class="msg">${esc(t)}</div>` : ''}
+    <div class="acc">${tipo === 'nue' || tipo === 'seg' ? btnWa : ''}<a class="btn chico" href="${link(d)}" target="_blank" rel="noopener">Ver demo</a><button class="btn chico" data-copia="${d.slug}" data-tipo="${tipo}">Copiar mensaje</button></div>
+    <div class="acc">
+      ${tipo !== 'res' && tipo !== 'cli' ? `<button class="btn chico" data-e="respondio" data-s="${d.slug}">Respondió</button>` : ''}
+      ${tipo !== 'cli' ? `<button class="btn chico" data-e="cliente" data-s="${d.slug}">Es cliente 🎉</button>` : ''}
+      ${tipo !== 'des' ? `<button class="btn chico" data-e="no" data-s="${d.slug}">No le interesa</button><button class="btn chico" data-e="sin-whatsapp" data-s="${d.slug}">Sin WhatsApp</button>` : `<button class="btn chico" data-e="enviado" data-s="${d.slug}">Reactivar</button>`}
+    </div></div>`;
+}
+function pinta() {
+  const g = { seg: [], nue: [], res: [], cli: [], esp: [], des: [] };
+  for (const d of demos) {
+    const e = estados[d.slug];
+    const vivo = vence(d) > Date.now();
+    if (!e) { if (vivo) g.nue.push(d); continue; }
+    if (e.estado === 'cliente') g.cli.push(d);
+    else if (e.estado === 'respondio') g.res.push(d);
+    else if (e.estado === 'no' || e.estado === 'sin-whatsapp') g.des.push(d);
+    else if (vivo && dias(e.fecha) >= 3 && e.historial.filter(h => h.estado === 'seguimiento').length < 2) g.seg.push(d);
+    else g.esp.push(d);
+  }
+  for (const k in g) { $(k).innerHTML = g[k].length ? g[k].map(d => card(d, k)).join('') : (k === 'nue' ? '<div class="vacio">Ya mandaste todos los de hoy. Mañana temprano llegan más 🛸</div>' : k === 'seg' ? '<div class="vacio">Nadie para seguimiento hoy.</div>' : ''); }
+  $('nSeg').textContent = g.seg.length; $('nNue').textContent = g.nue.length; $('nRes').textContent = g.res.length; $('nCli').textContent = g.cli.length; $('nEsp').textContent = g.esp.length; $('nDes').textContent = g.des.length;
+  const env = Object.values(estados).filter(e => e.enviado).length;
+  $('kEnv').textContent = env; $('kRes').textContent = g.res.length + g.cli.length; $('kCli').textContent = g.cli.length; $('kPend').textContent = g.nue.length;
+  const ult = demos.map(d => d.creado).sort().at(-1);
+  $('sub').textContent = `${MARCA} · ${demos.length} demos · último lote: ${ult || '—'}`;
+}
+document.addEventListener('click', e => {
+  const env = e.target.closest('[data-envio]');
+  if (env) { setTimeout(() => marcar(env.dataset.envio, env.dataset.tipo === 'seg' ? 'seguimiento' : 'enviado'), 400); return; }
+  const b = e.target.closest('[data-e]');
+  if (b) { marcar(b.dataset.s, b.dataset.e); return; }
+  const c = e.target.closest('[data-copia]');
+  if (c) { const d = demos.find(x => x.slug === c.dataset.copia); navigator.clipboard.writeText(mensaje(d, c.dataset.tipo === 'seg' ? 'seguimiento' : 'inicial')).then(() => toast('Mensaje copiado')); }
+});
+async function carga() {
+  try {
+    const [j, s] = await Promise.all([fetch('/marciano/datos/demos.json', { cache: 'no-store' }).then(r => r.json()), api()]);
+    demos = (j.demos || []).sort((a, b) => b.creado.localeCompare(a.creado)); estados = s.estados || {};
+    try { sessionStorage.setItem('marciano-pin', PIN) } catch (e) {}
+    $('login').classList.add('oculto'); $('app').classList.remove('oculto'); pinta();
+  } catch (e) { if (e.message !== 'pin') $('err').textContent = 'No se pudo cargar. Intenta de nuevo.'; }
+}
+$('f').onsubmit = e => { e.preventDefault(); PIN = $('pin').value.trim(); carga(); };
+if (PIN) carga();
+</script>
+</body>
+</html>
