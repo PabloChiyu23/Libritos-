@@ -8,7 +8,7 @@ Instrucciones para la tarea automática diaria (y para cualquier sesión que la 
 - Meta: **mínimo 10 y hasta 15 demos nuevos por día** (máximo 20).
 - Si el giro actual no llega a 10 tras revisar hasta 4 zonas de la rotación, rellenar con los giros de respaldo, en este orden: **dentista**, **estetica** / **barberia**, **taller**, **restaurante** (misma ciudad y mismas zonas). Valores de `giro` válidos: `veterinaria`, `dentista`, `estetica`, `barberia`, `taller`, `restaurante` (la plantilla cambia textos, servicios e íconos según el giro).
 - Precio que se ofrece: $1,000 de alta + $100 al mes (está en la plantilla).
-- Marca: Marciano mx. WhatsApp de Marciano: todavía de EJEMPLO en `marciano/demo/index.html` (`MARCA.whatsapp`).
+- Marca: Marciano mx. WhatsApp de Marciano: +52 222 262 4376 (`MARCA.whatsapp` en `marciano/demo/index.html`).
 
 ## Cómo elegir negocios
 1. Buscar con `places_search` (si está disponible) consultas como "veterinaria <zona> Querétaro" y "clínica veterinaria <zona> Querétaro". Si no hay `places_search`, usar WebSearch y leer directorios con WebFetch (buscoveterinaria.com.mx, veterinariasmexico.info, directoriodigital.net, vecinozakia.com, zibatahoy.com, trust.sistemia.mx). Sección Amarilla, Facebook e Instagram normalmente no se pueden leer desde la nube.
