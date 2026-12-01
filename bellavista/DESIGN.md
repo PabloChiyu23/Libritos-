@@ -55,10 +55,14 @@ Sin modo oscuro propio: las secciones ya alternan claro y oscuro.
 - **Franjas de horario**: fila con hora en serif, nombre y la marca "Ahora" en `--pino`.
 - **Herrería**: el barandal de forja dibujado en SVG, como separador de las secciones del salón y del hotel.
 - **Piso de barro**: patrón de baldosas con rombo, solo de fondo en el cotizador.
+- **Reloj floral**: control de la portada; pétalos rosa y coral alrededor de la carátula.
+- **Cenefa de frutas**: manzanas y peras como la pintada en el restaurante; arriba del restaurante y como viñeta en "Qué hacer en Zacatlán".
+- **Neblina**: velo blanco que se mueve lento en la mañana y la noche.
 
 ## Movimiento
 
-Una idea, contada con calma: el día pasa mientras bajas por la portada (mañana → atardecer → noche).
+Una idea: la vista a tres horas (mañana, atardecer, noche), controlada con un reloj floral como el de Zacatlán.
+Cambia sola cada 7 s mientras la portada está a la vista, hasta que la persona toque el reloj o deslice; el atardecer tiene las nubes en movimiento (video corto, solo con buena conexión).
 Lo demás responde a lo que hace la persona o aparece una sola vez:
 - la herrería se dibuja al entrar al salón,
 - el 350 cuenta una vez,
