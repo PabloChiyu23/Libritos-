@@ -93,7 +93,7 @@ const sinConfirmar = d => d.wa_confirmado === false;
 const wa = (d, t) => `https://wa.me/${d.wa}?text=${encodeURIComponent(t)}`;
 function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 1600); }
 async function api(body) {
-  const r = await fetch('/api/marciano', { method: body ? 'POST' : 'GET', headers: { 'x-pin': PIN, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  const r = await fetch('/api/marciano', { method: body ? 'POST' : 'GET', headers: { 'x-pin': PIN, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined, keepalive: !!body });
   if (r.status === 401) { $('err').textContent = 'Clave incorrecta.'; $('login').classList.remove('oculto'); $('app').classList.add('oculto'); throw new Error('pin'); }
   return r.json();
 }
@@ -111,7 +111,7 @@ function card(d, tipo) {
     <div class="top"><div><b>${esc(d.nombre)}</b><small>${esc(d.zona)} · ${esc(d.telefono)}${e?.enviado ? ' · enviado hace ' + dias(e.enviado) + ' d' : ''}</small></div><span style="display:grid;gap:4px;justify-items:end"><span class="pill ${rest <= 3 ? 'urg' : ''}">${rest > 0 ? 'vence en ' + rest + ' d' : 'vencido'}</span>${sinConfirmar(d) && tipo === 'nue' ? '<span class="pill dud">WhatsApp sin confirmar</span>' : ''}</span></div>
     ${tipo === 'nue' || tipo === 'seg' ? `<div class="msg">${esc(t)}</div>` : ''}
     ${tipo === 'tel' ? `<div class="msg">${esc(guion(d))}</div>` : llamar ? `<details class="guion"><summary>Si no tiene WhatsApp: qué decir al llamar</summary><p>${esc(guion(d))}</p></details>` : ''}
-    <div class="acc">${tipo === 'nue' || tipo === 'seg' ? btnWa : tipo === 'tel' ? tel + `<a class="btn chico" href="sms:${esc(d.telefono.replace(/\s/g, ''))}?&body=${encodeURIComponent(mensaje(d, 'inicial'))}">SMS</a><button class="btn chico" data-e="enviado" data-s="${d.slug}">Ya se lo mandé</button>` : ''}<a class="btn chico" href="${link(d)}" target="_blank" rel="noopener">Ver demo</a><button class="btn chico" data-copia="${d.slug}" data-tipo="${tipo}">Copiar mensaje</button></div>
+    <div class="acc">${tipo === 'nue' || tipo === 'seg' ? btnWa : tipo === 'tel' ? tel + `<a class="btn chico" href="sms:${esc(d.telefono.replace(/\s/g, ''))}?&body=${encodeURIComponent(mensaje(d, 'inicial'))}">SMS</a><button class="btn chico" data-e="enviado" data-s="${d.slug}">Ya se lo mandé</button>` : ''}${tipo === 'nue' || tipo === 'seg' ? `<button class="btn chico" data-e="${tipo === 'seg' ? 'seguimiento' : 'enviado'}" data-s="${d.slug}">Ya lo mandé ✓</button>` : ''}<a class="btn chico" href="${link(d)}" target="_blank" rel="noopener">Ver demo</a><button class="btn chico" data-copia="${d.slug}" data-tipo="${tipo}">Copiar mensaje</button></div>
     <div class="acc">
       ${tipo !== 'res' && tipo !== 'cli' ? `<button class="btn chico" data-e="respondio" data-s="${d.slug}">Respondió</button>` : ''}
       ${tipo !== 'cli' ? `<button class="btn chico" data-e="cliente" data-s="${d.slug}">Es cliente 🎉</button>` : ''}
@@ -141,7 +141,7 @@ function pinta() {
 }
 document.addEventListener('click', e => {
   const env = e.target.closest('[data-envio]');
-  if (env) { setTimeout(() => marcar(env.dataset.envio, env.dataset.tipo === 'seg' ? 'seguimiento' : 'enviado'), 400); return; }
+  if (env) { marcar(env.dataset.envio, env.dataset.tipo === 'seg' ? 'seguimiento' : 'enviado'); return; }
   const b = e.target.closest('[data-e]');
   if (b) { marcar(b.dataset.s, b.dataset.e); return; }
   const c = e.target.closest('[data-copia]');
