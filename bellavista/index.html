@@ -62,7 +62,7 @@
       "name": "Restaurante La Escondida",
       "description": "Restaurante dentro del Hotel Casa Amelia con desayuno buffet de 9:00 a 12:00 y buffet de guisados de 12:00 a 18:00, con vista al valle de Zacatlán.",
       "servesCuisine": ["Mexicana", "Comida casera", "Buffet"],
-      "image": ["https://libritos-two.vercel.app/bellavista/img/buffet-desayuno.webp", "https://libritos-two.vercel.app/bellavista/img/rest-comedor.webp"],
+      "image": ["https://libritos-two.vercel.app/bellavista/img/buffet-desayuno.webp", "https://libritos-two.vercel.app/bellavista/img/rest-comedor-ancho.webp"],
       "telephone": "+52 797 111 7342",
       "address": {"@id": "https://libritos-two.vercel.app/bellavista#direccion"},
       "parentOrganization": {"@id": "https://libritos-two.vercel.app/bellavista#grupo"},
@@ -108,7 +108,7 @@ html{scroll-behavior:smooth;scroll-padding-top:68px}
 body{font:17px/1.6 var(--texto);color:var(--tinta);background:var(--cal);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
-.wrap{width:min(1180px,100% - 36px);margin-inline:auto}
+.wrap{width:min(1240px,100% - 36px);margin-inline:auto}
 h1,h2,h3{font-family:var(--titulo);font-weight:400;line-height:1.08;text-wrap:balance}
 h2{font-size:clamp(2rem,5.2vw,3.2rem)}
 h3{font-size:1.5rem}
@@ -137,12 +137,14 @@ p{text-wrap:pretty}
 .hero{position:relative;min-height:min(92svh,820px);color:#fff;background:var(--sierra);display:grid;align-items:end;overflow:hidden}
 .capa{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
 .capa.on{opacity:1}
+.capa picture{display:block;width:100%;height:100%}
 .capa img{width:100%;height:100%;object-fit:cover}
 .capa[data-h="manana"] img{object-position:center 62%}
-@media (min-aspect-ratio:1/1){.capa[data-h="manana"] img{object-position:center 38%}}
+@media (min-aspect-ratio:1/1){.capa[data-h="manana"] img{object-position:center 55%}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,39,64,.3) 0%,rgba(28,39,64,0) 28%,rgba(28,39,64,.55) 55%,rgba(28,39,64,.9) 100%);pointer-events:none}
 .hero .wrap{position:relative;z-index:2;padding:0 0 34px}
-.hero h1{font-size:clamp(2.6rem,9vw,5.4rem);max-width:12ch;line-height:1}
+.hero h1{font-size:clamp(2.5rem,8.5vw,5.6rem);max-width:12ch;line-height:1}
+@media (max-width:380px){.hero h1{font-size:2.3rem}.acciones .btn{width:100%}}
 .hero .sub{font-size:clamp(1.05rem,2.6vw,1.25rem);max-width:40ch;margin:14px 0 22px}
 .acciones{display:flex;flex-wrap:wrap;gap:10px}
 .horas{margin-top:28px;display:inline-flex;background:rgba(15,21,36,.55);backdrop-filter:blur(8px);border-radius:999px;padding:4px}
@@ -162,6 +164,11 @@ p{text-wrap:pretty}
 .lugar div{position:absolute;left:20px;right:20px;bottom:18px;z-index:2}
 .lugar p{opacity:.92;font-size:.98rem}
 .lugar:first-child{min-height:420px}
+
+/* Herrería: el barandal de forja que está en todo el lugar */
+.reja{height:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='40' viewBox='0 0 48 40'%3E%3Cg fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M0 3H48M0 37H48M0 3V37'/%3E%3Cpath d='M24 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5'/%3E%3Cpath d='M24 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5'/%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat-x;background-position:center;opacity:.28}
+.salon .reja{margin:-40px 0 44px}
+.hotel .reja{margin:-40px 0 44px;opacity:.18}
 
 /* Salón */
 .salon{background:var(--rosa);color:#fff;padding:72px 0}
@@ -222,7 +229,7 @@ p{text-wrap:pretty}
 .hotel .wa{margin-top:18px}
 
 /* Cotizador */
-.cotiza{background:var(--piedra);padding:72px 0}
+.cotiza{background:var(--piedra) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e2cdc3' stroke-width='1.5'%3E%3Cpath d='M0 0H72V72H0Z'/%3E%3Cpath d='M36 30l6 6-6 6-6-6z' fill='%23e8d6cd'/%3E%3C/g%3E%3C/svg%3E");padding:72px 0}
 .panel{margin-top:26px;background:#fff;border-radius:22px;padding:22px;display:grid;gap:26px;box-shadow:0 20px 50px -30px rgba(28,39,64,.5)}
 @media (min-width:900px){.panel{grid-template-columns:1.25fr 1fr;padding:32px;gap:40px}.final{position:sticky;top:86px;align-self:start}}
 .paso{margin-bottom:22px}
@@ -269,7 +276,8 @@ footer .marca{color:#fff;margin-bottom:14px;display:inline-flex}
 footer p+p{margin-top:12px}
 .muestra{font-size:.85rem;opacity:.7}
 
-.flota{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;box-shadow:0 12px 28px -10px rgba(0,0,0,.5)}
+.flota{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;box-shadow:0 12px 28px -10px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .25s}
+.flota.ver{transform:none}
 @media (min-width:900px){.flota{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -288,7 +296,7 @@ footer p+p{margin-top:12px}
 
 <main id="inicio">
   <section class="hero" aria-label="La vista desde Grupo Bella Vista">
-    <div class="capa" data-h="manana"><img src="img/vista-manana.webp" alt="El valle de Zacatlán y la sierra en la mañana, visto desde el hotel" fetchpriority="high"></div>
+    <div class="capa" data-h="manana"><picture><source media="(min-aspect-ratio: 1/1)" srcset="img/vista-manana-ancha.webp"><img src="img/vista-manana.webp" alt="El valle de Zacatlán y la sierra en la mañana, visto desde el hotel" fetchpriority="high"></picture></div>
     <div class="capa" data-h="atardecer"><img src="img/vista-atardecer.webp" alt="Atardecer naranja sobre la sierra y el pueblo de Zacatlán"></div>
     <div class="capa" data-h="noche"><img src="img/vista-noche.webp" alt="Zacatlán de noche con las luces del pueblo y la luna sobre las montañas" loading="lazy"></div>
     <div class="wrap">
@@ -322,6 +330,7 @@ footer p+p{margin-top:12px}
   </section>
 
   <section class="salon" id="salon">
+    <div class="reja" aria-hidden="true"></div>
     <div class="wrap salon-grid">
       <div>
         <h2>Salón Bella Vista</h2>
@@ -364,17 +373,18 @@ footer p+p{margin-top:12px}
           <figure><img src="img/buffet-desayuno.webp" alt="Barra del desayuno buffet con huevo a la mexicana, tamales, chilaquiles y gorditas" loading="lazy"></figure>
           <figure><img src="img/buffet-guisados.webp" alt="Guisados del buffet: carne en salsa roja, verduras y arroz" loading="lazy"></figure>
           <figure><img src="img/buffet-fruta.webp" alt="Papaya y melón del buffet de desayuno" loading="lazy"></figure>
-          <figure><img src="img/rest-comedor.webp" alt="Comedor del restaurante con ventanal a la sierra" loading="lazy"></figure>
+          <figure><img src="img/rest-mesa.webp" alt="Mesa con sillas de herrería junto al horno de leña del restaurante" loading="lazy"></figure>
         </div>
       </div>
       <div class="letrero">
         <figure><img src="img/buffet-ensaladas.webp" alt="Mesa de ensaladas, fruta, gelatina y espagueti frente a un muro de ladrillo" loading="lazy"></figure>
-        <figure><img src="img/rest-letrero.webp" alt="Letrero de bienvenida del Restaurante La Escondida con el pueblo de Zacatlán al fondo" loading="lazy"></figure>
+        <figure><img src="img/rest-comedor-ancho.webp" alt="Comedor del restaurante con mesas, gabinetes y ventanal a la sierra" loading="lazy"></figure>
       </div>
     </div>
   </section>
 
   <section class="hotel" id="hotel">
+    <div class="reja" aria-hidden="true"></div>
     <div class="wrap">
       <h2>Hotel Casa Amelia</h2>
       <p class="lead">Habitaciones amplias con piso de barro, cabeceras de madera y, en varias, una mesa para el café frente al valle. Ideal para invitados de boda y para fines de semana en el Pueblo Mágico.</p>
@@ -480,6 +490,10 @@ footer p+p{margin-top:12px}
   const TEL='527971117342', PRE='Hola, vengo de la página de Grupo Bella Vista. ';
   const wa=t=>'https://wa.me/'+TEL+'?text='+encodeURIComponent(PRE+t);
   document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+
+  // Botón flotante: aparece al pasar la portada
+  const fl=document.querySelector('.flota'),hero=document.querySelector('.hero');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(([e])=>fl.classList.toggle('ver',!e.isIntersecting),{threshold:.15});io.observe(hero)}else fl.classList.add('ver');
 
   // Hora en Zacatlán
   let x=12;
