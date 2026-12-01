@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grupo Bella Vista · Salón de eventos, restaurante y hotel en Zacatlán, Puebla</title>
+<meta name="description" content="Grupo Bella Vista en Zacatlán de las Manzanas, Puebla: Salón Bella Vista para bodas, XV años y eventos de hasta 350 personas, Restaurante La Escondida con buffet todo el día y Hotel Casa Amelia. Reservaciones por WhatsApp 797 111 7342.">
+<meta name="theme-color" content="#16261f">
+<link rel="canonical" href="https://libritos-two.vercel.app/bellavista">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Grupo Bella Vista · Zacatlán de las Manzanas">
+<meta property="og:description" content="Celebra, come y quédate con la mejor vista de Zacatlán. Salón para 350 personas, buffet todo el día y Hotel Casa Amelia.">
+<meta property="og:image" content="https://libritos-two.vercel.app/bellavista/img/vista-valle.webp">
+<meta property="og:url" content="https://libritos-two.vercel.app/bellavista">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/vista-valle-sm.webp" media="(max-width: 700px)">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://libritos-two.vercel.app/bellavista#grupo",
+      "name": "Grupo Bella Vista",
+      "slogan": "La mejor vista",
+      "description": "Grupo de hospitalidad en Zacatlán de las Manzanas, Puebla, que reúne un salón de eventos, un restaurante y un hotel en el mismo lugar, con vista al valle y a la sierra.",
+      "url": "https://libritos-two.vercel.app/bellavista",
+      "logo": "https://libritos-two.vercel.app/bellavista/img/logo.webp",
+      "telephone": "+52 797 111 7342",
+      "address": {"@id": "https://libritos-two.vercel.app/bellavista#direccion"},
+      "subOrganization": [
+        {"@id": "https://libritos-two.vercel.app/bellavista#salon"},
+        {"@id": "https://libritos-two.vercel.app/bellavista#restaurante"},
+        {"@id": "https://libritos-two.vercel.app/bellavista#hotel"}
+      ]
+    },
+    {
+      "@type": "PostalAddress",
+      "@id": "https://libritos-two.vercel.app/bellavista#direccion",
+      "streetAddress": "Carretera Federal km 72.3 (Libramiento), 200 m adelante de la Casa de Justicia",
+      "addressLocality": "Zacatlán",
+      "addressRegion": "Puebla",
+      "addressCountry": "MX"
+    },
+    {
+      "@type": "EventVenue",
+      "@id": "https://libritos-two.vercel.app/bellavista#salon",
+      "name": "Salón Bella Vista",
+      "description": "Salón de eventos para bodas, XV años, cumpleaños, posadas y eventos empresariales. Capacidad para 350 personas, mobiliario elegante y paquetes con banquete incluido.",
+      "maximumAttendeeCapacity": 350,
+      "telephone": "+52 797 111 7342",
+      "address": {"@id": "https://libritos-two.vercel.app/bellavista#direccion"},
+      "parentOrganization": {"@id": "https://libritos-two.vercel.app/bellavista#grupo"},
+      "url": "https://libritos-two.vercel.app/bellavista#salon"
+    },
+    {
+      "@type": "Restaurant",
+      "@id": "https://libritos-two.vercel.app/bellavista#restaurante",
+      "name": "Restaurante La Escondida",
+      "description": "Restaurante dentro del Hotel Casa Amelia con buffet todo el día: desayuno buffet de 9:00 a 12:00 y buffet de guisados de 12:00 a 18:00, con vista al valle de Zacatlán.",
+      "servesCuisine": ["Mexicana", "Comida casera", "Buffet"],
+      "image": "https://libritos-two.vercel.app/bellavista/img/restaurante-vista.webp",
+      "telephone": "+52 797 111 7342",
+      "address": {"@id": "https://libritos-two.vercel.app/bellavista#direccion"},
+      "parentOrganization": {"@id": "https://libritos-two.vercel.app/bellavista#grupo"},
+      "url": "https://libritos-two.vercel.app/bellavista#restaurante"
+    },
+    {
+      "@type": "Hotel",
+      "@id": "https://libritos-two.vercel.app/bellavista#hotel",
+      "name": "Hotel Casa Amelia",
+      "description": "Hotel en Zacatlán de las Manzanas con patio interior, jardines y vista al valle y a la sierra. En el mismo lugar están el Restaurante La Escondida y el Salón Bella Vista.",
+      "image": ["https://libritos-two.vercel.app/bellavista/img/hotel-patio.webp", "https://libritos-two.vercel.app/bellavista/img/vista-palmera.webp"],
+      "telephone": "+52 797 111 7342",
+      "address": {"@id": "https://libritos-two.vercel.app/bellavista#direccion"},
+      "parentOrganization": {"@id": "https://libritos-two.vercel.app/bellavista#grupo"},
+      "url": "https://libritos-two.vercel.app/bellavista#hotel"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "¿Cuántas personas caben en el Salón Bella Vista?", "acceptedAnswer": {"@type": "Answer", "text": "Hasta 350 personas. Hay paquetes con banquete incluido para bodas, XV años, cumpleaños, posadas y eventos empresariales."}},
+        {"@type": "Question", "name": "¿A qué hora es el buffet del Restaurante La Escondida?", "acceptedAnswer": {"@type": "Answer", "text": "Desayuno buffet de 9:00 a 12:00 y buffet de guisados de 12:00 a 18:00."}},
+        {"@type": "Question", "name": "¿Los invitados de un evento se pueden hospedar ahí mismo?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El Hotel Casa Amelia está en el mismo lugar que el salón y el restaurante, así que los invitados pueden celebrar, comer y dormir sin moverse."}},
+        {"@type": "Question", "name": "¿Dónde está Grupo Bella Vista?", "acceptedAnswer": {"@type": "Answer", "text": "En Zacatlán de las Manzanas, Puebla: Carretera Federal km 72.3 (Libramiento), 200 m adelante de la Casa de Justicia."}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --pino:#16261f; --pino-2:#21372d; --musgo:#3f5b45;
+  --barro:#c0583a; --barro-2:#a54728; --durazno:#f3c9a8;
+  --crema:#f6efe4; --papel:#fbf8f2; --oro:#c9a45c; --tinta:#1b211d; --gris:#5d655f;
+  --r:22px; --sombra:0 10px 30px -12px rgba(22,38,31,.35);
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--sans);color:var(--tinta);background:var(--papel);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.08;letter-spacing:-.01em}
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--barro)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;padding:.9em 1.3em;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:1rem;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:active{transform:scale(.96)}
+.btn-wa{background:#1fae5b;color:#fff;box-shadow:0 8px 20px -8px rgba(31,174,91,.7)}
+.btn-wa:hover{background:#18984f}
+.btn-claro{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+.btn-oscuro{background:var(--pino);color:var(--crema)}
+.ico{width:1.15em;height:1.15em;flex:none}
+
+/* Barra superior */
+.top{position:sticky;top:0;z-index:40;background:rgba(22,38,31,.92);backdrop-filter:blur(10px);color:var(--crema)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-weight:700;font-size:1.05rem}
+.marca img{width:38px;height:38px;border-radius:50%}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font-size:.85rem;font-weight:600;text-decoration:none;padding:.45em .8em;border-radius:999px;white-space:nowrap;opacity:.85}
+.nav a:hover{background:rgba(255,255,255,.1);opacity:1}
+@media (max-width:760px){.nav{display:none}}
+
+/* Portada */
+.hero{position:relative;min-height:min(88svh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--pino)}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,38,31,.15) 0%,rgba(22,38,31,.05) 35%,rgba(22,38,31,.88) 100%)}
+.hero .wrap{position:relative;z-index:2;padding:0 0 40px}
+.hero .lugar{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;background:rgba(0,0,0,.35);padding:.4em .8em;border-radius:999px;margin-bottom:14px;backdrop-filter:blur(6px)}
+.hero h1{font-size:clamp(2.3rem,8.5vw,4.6rem);max-width:13ch;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+.hero h1 em{font-style:italic;color:var(--durazno)}
+.hero p.sub{font-size:clamp(1rem,2.6vw,1.2rem);max-width:36ch;margin:14px 0 22px;opacity:.95}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.chips{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.chips span{font-size:.78rem;font-weight:600;padding:.45em .8em;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+
+/* Tres negocios */
+.tres{padding:56px 0 24px}
+.tres h2{font-size:clamp(1.8rem,5vw,2.6rem);margin:6px 0 8px}
+.tres .intro{color:var(--gris);max-width:52ch}
+.bento{display:grid;gap:14px;margin-top:26px;grid-template-columns:1fr}
+@media (min-width:760px){.bento{grid-template-columns:1.1fr 1fr 1fr}}
+.card{position:relative;border-radius:var(--r);overflow:hidden;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;color:#fff;box-shadow:var(--sombra);transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card:active{transform:scale(.98)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover img{transform:scale(1.05)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(10,18,14,.85))}
+.card .txt{position:relative;z-index:2;padding:20px}
+.card .tag{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.card h3{font-size:1.6rem;margin:4px 0 6px}
+.card p{font-size:.92rem;opacity:.92}
+.card .ir{display:inline-flex;margin-top:12px;font-weight:600;font-size:.9rem;gap:6px;align-items:center}
+.card.salon{background:radial-gradient(120% 90% at 80% 0%,#2f4a3b 0%,var(--pino) 60%);}
+.card.salon::after{display:none}
+.big350{font-family:var(--serif);font-size:6.5rem;line-height:.9;color:var(--oro);position:absolute;top:22px;left:20px;z-index:2}
+.big350 small{display:block;font-family:var(--sans);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--crema);opacity:.8;margin-top:8px}
+
+/* Secciones */
+section.bloque{padding:56px 0}
+.bloque h2{font-size:clamp(1.9rem,5.5vw,3rem);margin:8px 0 12px}
+.bloque .lead{font-size:1.06rem;color:var(--gris);max-width:58ch}
+.split{display:grid;gap:28px;align-items:center}
+@media (min-width:860px){.split{grid-template-columns:1fr 1fr;gap:48px}.split.inv>:first-child{order:2}}
+.foto{border-radius:var(--r);overflow:hidden;box-shadow:var(--sombra);aspect-ratio:4/5}
+.foto img{width:100%;height:100%;object-fit:cover}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo .foto{aspect-ratio:3/4}
+
+/* Restaurante */
+.rest{background:var(--crema)}
+.horario{display:grid;gap:10px;margin:22px 0}
+.franja{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:14px 16px;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.franja.ahora{border-color:var(--barro);transform:scale(1.01)}
+.franja .emo{font-size:1.6rem;width:46px;height:46px;display:grid;place-items:center;background:var(--crema);border-radius:12px;flex:none}
+.franja b{display:block;font-size:1rem}
+.franja span{font-size:.88rem;color:var(--gris)}
+.franja .pill{margin-left:auto;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:var(--barro);color:#fff;padding:.35em .7em;border-radius:999px;display:none}
+.franja.ahora .pill{display:inline-block}
+.estado{font-size:.9rem;font-weight:600;color:var(--musgo);display:flex;align-items:center;gap:8px}
+.estado i{width:9px;height:9px;border-radius:50%;background:#1fae5b;box-shadow:0 0 0 0 rgba(31,174,91,.6);animation:pulso 1.8s infinite}
+.estado.cerrado i{background:#b9b2a6;animation:none}
+@keyframes pulso{70%{box-shadow:0 0 0 10px rgba(31,174,91,0)}100%{box-shadow:0 0 0 0 rgba(31,174,91,0)}}
+
+/* Salón */
+.salon-sec{background:var(--pino);color:var(--crema)}
+.salon-sec .lead{color:rgba(246,239,228,.8)}
+.salon-sec .eyebrow{color:var(--oro)}
+.eventos{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.eventos span{padding:.55em 1em;border-radius:999px;background:var(--pino-2);border:1px solid rgba(201,164,92,.35);font-weight:600;font-size:.9rem}
+.datos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.dato{background:var(--pino-2);border-radius:16px;padding:16px 12px;text-align:center}
+.dato b{display:block;font-family:var(--serif);font-size:1.9rem;color:var(--oro);line-height:1}
+.dato span{font-size:.78rem;opacity:.8}
+.pendiente{border:1.5px dashed rgba(201,164,92,.55);border-radius:var(--r);padding:26px;display:grid;place-items:center;text-align:center;min-height:320px;background:rgba(255,255,255,.03)}
+.pendiente p{max-width:30ch;opacity:.8;font-size:.95rem}
+.pendiente .camara{font-size:2.4rem;margin-bottom:8px}
+.posada{margin-top:18px;background:linear-gradient(120deg,#7a1f1f,#a8322a);border-radius:18px;padding:18px 20px;display:flex;gap:14px;align-items:center}
+.posada .e{font-size:2rem}
+.posada b{font-family:var(--serif);font-size:1.2rem;display:block}
+.posada span{font-size:.9rem;opacity:.9}
+
+/* Hotel */
+.amenidades{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
+.amenidades div{background:var(--crema);border-radius:14px;padding:12px 14px;font-size:.92rem;font-weight:500;display:flex;gap:10px;align-items:center}
+
+/* Planeador */
+.plan{background:linear-gradient(160deg,var(--barro) 0%,var(--barro-2) 100%);color:#fff}
+.plan .eyebrow{color:var(--durazno)}
+.plan .lead{color:rgba(255,255,255,.88)}
+.panel{background:var(--papel);color:var(--tinta);border-radius:26px;padding:22px;box-shadow:0 30px 60px -25px rgba(0,0,0,.45);margin-top:26px}
+.paso{margin-bottom:22px}
+.paso>label,.paso>.lbl{display:block;font-weight:700;margin-bottom:10px;font-size:.95rem}
+.paso>.lbl small{font-weight:500;color:var(--gris)}
+.opciones{display:flex;flex-wrap:wrap;gap:8px}
+.opciones button{font:inherit;font-size:.9rem;font-weight:600;padding:.6em 1em;border-radius:999px;border:1.5px solid #e2d9cb;background:#fff;color:var(--tinta);cursor:pointer;transition:all .15s}
+.opciones button[aria-pressed="true"]{background:var(--pino);border-color:var(--pino);color:#fff;transform:scale(1.04)}
+.opciones button:active{transform:scale(.95)}
+.rango{display:flex;align-items:center;gap:14px}
+.rango input{flex:1;accent-color:var(--barro);height:28px}
+.rango output{font-family:var(--serif);font-size:1.8rem;font-weight:700;min-width:3.2ch;text-align:right;color:var(--barro)}
+.contador{display:flex;align-items:center;gap:12px}
+.contador button{width:44px;height:44px;border-radius:50%;border:1.5px solid #e2d9cb;background:#fff;font-size:1.4rem;cursor:pointer;color:var(--pino)}
+.contador button:active{transform:scale(.9)}
+.contador output{font-family:var(--serif);font-size:1.8rem;font-weight:700;min-width:2ch;text-align:center}
+.contador .nota{font-size:.85rem;color:var(--gris)}
+input[type=date]{font:inherit;padding:.7em .9em;border-radius:12px;border:1.5px solid #e2d9cb;background:#fff;width:100%;max-width:260px}
+.resumen{background:var(--crema);border-radius:18px;padding:16px;font-size:.95rem;margin-bottom:16px;white-space:pre-line;border-left:4px solid var(--barro)}
+.panel .btn-wa{width:100%;font-size:1.05rem;padding:1.05em}
+@media (min-width:860px){.panel{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;padding:30px}.panel .final{position:sticky;top:90px;align-self:start}}
+
+/* Vista */
+.galeria{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:24px}
+.galeria .foto{aspect-ratio:3/4}
+.galeria .foto.ancha{grid-column:span 2;aspect-ratio:16/10}
+@media (min-width:860px){.galeria{grid-template-columns:repeat(4,1fr)}.galeria .foto.ancha{grid-column:span 2;aspect-ratio:auto}}
+
+/* Llegar y Zacatlán */
+.llegar{background:var(--crema)}
+.dir{background:#fff;border-radius:var(--r);padding:22px;box-shadow:var(--sombra)}
+.dir p{margin:6px 0 16px}
+.cerca{display:grid;gap:10px;margin-top:18px}
+.cerca div{display:flex;gap:12px;align-items:flex-start;background:#fff;padding:14px;border-radius:14px}
+.cerca div span{font-size:1.4rem}
+.cerca b{display:block;font-size:.95rem}
+.cerca small{color:var(--gris);font-size:.85rem}
+
+/* Preguntas */
+details{border-bottom:1px solid #e6dccd;padding:16px 0}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-size:1.3rem;color:var(--barro);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:8px;color:var(--gris)}
+
+footer{background:var(--pino);color:rgba(246,239,228,.8);padding:40px 0 110px;font-size:.88rem}
+footer .marca{color:var(--crema);margin-bottom:14px}
+footer a{color:var(--crema)}
+.demo{margin-top:18px;font-size:.78rem;opacity:.65}
+
+/* Botón flotante */
+.flota{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:8px;background:#1fae5b;color:#fff;text-decoration:none;font-weight:700;padding:14px 18px;border-radius:999px;box-shadow:0 12px 28px -8px rgba(0,0,0,.45);transition:transform .2s}
+.flota:active{transform:scale(.94)}
+.flota svg{width:24px;height:24px}
+
+.aparece{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.aparece.si{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.aparece{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#inicio"><img src="img/logo.webp" alt="Logo de Grupo Bella Vista" width="38" height="38">Grupo Bella Vista</a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#salon">Salón</a><a href="#restaurante">Restaurante</a><a href="#hotel">Hotel</a><a href="#planea">Cotiza</a><a href="#llegar">Cómo llegar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <picture>
+      <source media="(max-width:700px)" srcset="img/vista-valle-sm.webp">
+      <img src="img/vista-valle.webp" alt="Vista desde Grupo Bella Vista hacia el valle de Zacatlán y la sierra" fetchpriority="high">
+    </picture>
+    <div class="wrap">
+      <span class="lugar">📍 Zacatlán de las Manzanas, Puebla</span>
+      <h1>Celebra, come y quédate con <em>la mejor vista</em></h1>
+      <p class="sub">Salón de eventos, restaurante y hotel en un mismo lugar, en lo alto de Zacatlán.</p>
+      <div class="ctas">
+        <a class="btn btn-wa" data-wa="Quiero información de Grupo Bella Vista" href="https://wa.me/527971117342">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          Escríbenos por WhatsApp
+        </a>
+        <a class="btn btn-claro" href="#planea">Cotiza tu evento</a>
+      </div>
+      <div class="chips"><span>🎉 Salón para 350</span><span>🍳 Buffet todo el día</span><span>🛏️ Hotel Casa Amelia</span></div>
+    </div>
+  </section>
+
+  <section class="tres wrap aparece">
+    <span class="eyebrow">Un lugar, tres experiencias</span>
+    <h2>Todo en lo alto de Zacatlán</h2>
+    <p class="intro">Tus invitados bailan en el salón, desayunan en el restaurante y duermen en el hotel, sin salir del lugar.</p>
+    <div class="bento">
+      <a class="card salon" href="#salon">
+        <div class="big350">350<small>invitados</small></div>
+        <div class="txt"><span class="tag">Eventos</span><h3>Salón Bella Vista</h3><p>Bodas, XV años, cumpleaños, posadas y eventos de empresa, con paquetes que incluyen banquete.</p><span class="ir">Ver el salón →</span></div>
+      </a>
+      <a class="card" href="#restaurante">
+        <img src="img/restaurante-vista-sm.webp" alt="Comedor del Restaurante La Escondida con ventanal hacia la sierra" loading="lazy">
+        <div class="txt"><span class="tag">Restaurante</span><h3>La Escondida</h3><p>Desayuno buffet y guisados caseros con el valle de fondo.</p><span class="ir">Ver horarios →</span></div>
+      </a>
+      <a class="card" href="#hotel">
+        <img src="img/hotel-patio-sm.webp" alt="Patio interior del Hotel Casa Amelia con escalera y barandal de herrería" loading="lazy">
+        <div class="txt"><span class="tag">Hospedaje</span><h3>Hotel Casa Amelia</h3><p>Descanso tranquilo a unos pasos del salón y del restaurante.</p><span class="ir">Ver el hotel →</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="bloque salon-sec" id="salon">
+    <div class="wrap split">
+      <div class="aparece">
+        <span class="eyebrow">Salón Bella Vista</span>
+        <h2>Tu fiesta, con la sierra de testigo</h2>
+        <p class="lead">Un salón amplio con mobiliario elegante y paquetes con banquete incluido. Nosotros nos encargamos de la comida; tú, de disfrutar.</p>
+        <div class="datos">
+          <div class="dato"><b>350</b><span>personas</span></div>
+          <div class="dato"><b>✓</b><span>banquete incluido</span></div>
+          <div class="dato"><b>✓</b><span>hotel para invitados</span></div>
+        </div>
+        <div class="eventos"><span>Bodas</span><span>XV años</span><span>Cumpleaños</span><span>Posadas</span><span>Empresariales</span></div>
+        <a class="btn btn-wa" data-wa="Quiero cotizar un evento en el Salón Bella Vista" href="https://wa.me/527971117342">Pide los paquetes</a>
+        <div class="posada">
+          <span class="e">🎄</span>
+          <div><b>Posadas navideñas 2026</b><span>Menú navideño o buffet para tu equipo de trabajo. Las fechas se están agotando.</span></div>
+        </div>
+      </div>
+      <div class="pendiente aparece" aria-label="Espacio para fotos reales del salón">
+        <div>
+          <div class="camara">📷</div>
+          <p><b>Aquí van las fotos reales del salón.</b><br>Montado para un evento y vacío, para que los novios vean cómo es de verdad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque rest" id="restaurante">
+    <div class="wrap split inv">
+      <div class="aparece">
+        <span class="eyebrow">Restaurante La Escondida</span>
+        <h2>Buffet todo el día, con ventana al valle</h2>
+        <p class="lead">Dentro del Hotel Casa Amelia. Domingos de casa llena, familias reunidas y mesas servidas.</p>
+        <div class="horario" id="horario">
+          <div class="franja" data-de="9" data-a="12"><span class="emo">🍳</span><div><b>Desayuno buffet</b><span>9:00 a 12:00</span></div><span class="pill">Ahora</span></div>
+          <div class="franja" data-de="12" data-a="18"><span class="emo">🍲</span><div><b>Buffet de guisados</b><span>12:00 a 18:00</span></div><span class="pill">Ahora</span></div>
+        </div>
+        <p class="estado" id="estado"><i></i><span>Revisando horario…</span></p>
+        <p style="margin-top:18px"><a class="btn btn-oscuro" data-wa="Quiero reservar mesa en el Restaurante La Escondida" href="https://wa.me/527971117342">Reserva tu mesa</a></p>
+      </div>
+      <div class="duo aparece">
+        <div class="foto"><img src="img/restaurante-vista-sm.webp" alt="Mesas del restaurante con luz de la mañana y vista a las montañas" loading="lazy"></div>
+        <div class="foto" style="margin-top:40px"><img src="img/restaurante-mesa-sm.webp" alt="Mesa con sillas de herrería y horno de leña al fondo" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="hotel">
+    <div class="wrap split">
+      <div class="aparece">
+        <span class="eyebrow">Hotel Casa Amelia</span>
+        <h2>Duerme donde celebras</h2>
+        <p class="lead">Un hotel de patio interior, herrería y pisos de barro, rodeado de jardín y con la ciudad a tus pies. Ideal para invitados de boda y para escapadas de fin de semana a Zacatlán.</p>
+        <div class="amenidades">
+          <div>🌄 Vista al valle</div>
+          <div>🍳 Restaurante dentro</div>
+          <div>🎉 Salón a unos pasos</div>
+          <div>🌿 Jardín y terrazas</div>
+        </div>
+        <a class="btn btn-wa" data-wa="Quiero saber disponibilidad y precios del Hotel Casa Amelia" href="https://wa.me/527971117342">Pregunta disponibilidad</a>
+      </div>
+      <div class="duo aparece">
+        <div class="foto"><img src="img/hotel-patio-sm.webp" alt="Patio del Hotel Casa Amelia con escalera, barandal y lámparas" loading="lazy"></div>
+        <div class="foto" style="margin-top:40px"><img src="img/hotel-sala-sm.webp" alt="Sala de estar del hotel con sillón y piso de talavera" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque plan" id="planea">
+    <div class="wrap">
+      <span class="eyebrow">Cotiza en un minuto</span>
+      <h2>Arma tu evento y mándalo por WhatsApp</h2>
+      <p class="lead">Elige lo que necesitas y te llega listo el mensaje. Te respondemos con paquetes y precios.</p>
+      <div class="panel">
+        <div>
+          <div class="paso"><span class="lbl">¿Qué vas a celebrar?</span>
+            <div class="opciones" id="op-evento">
+              <button type="button" aria-pressed="true">Boda</button><button type="button" aria-pressed="false">XV años</button><button type="button" aria-pressed="false">Cumpleaños</button><button type="button" aria-pressed="false">Posada</button><button type="button" aria-pressed="false">Evento de empresa</button><button type="button" aria-pressed="false">Otro</button>
+            </div>
+          </div>
+          <div class="paso"><label for="invitados">¿Cuántos invitados?</label>
+            <div class="rango"><input type="range" id="invitados" min="20" max="350" step="10" value="150"><output id="inv-out">150</output></div>
+          </div>
+          <div class="paso"><label for="fecha">Fecha tentativa</label><input type="date" id="fecha"></div>
+          <div class="paso"><span class="lbl">¿Qué te interesa? <small>(puedes elegir varios)</small></span>
+            <div class="opciones" id="op-extra">
+              <button type="button" aria-pressed="true">Banquete</button><button type="button" aria-pressed="false">Barra de bebidas</button><button type="button" aria-pressed="false">DJ y luces</button><button type="button" aria-pressed="false">Decoración</button><button type="button" aria-pressed="false">Desayuno al día siguiente</button>
+            </div>
+          </div>
+          <div class="paso"><span class="lbl">Habitaciones para invitados <small>(Hotel Casa Amelia)</small></span>
+            <div class="contador"><button type="button" id="menos" aria-label="Quitar habitación">−</button><output id="hab">0</output><button type="button" id="mas" aria-label="Agregar habitación">+</button><span class="nota" id="hab-nota">Sin hospedaje</span></div>
+          </div>
+        </div>
+        <div class="final">
+          <div class="resumen" id="resumen"></div>
+          <a class="btn btn-wa" id="enviar" href="https://wa.me/527971117342" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+            Enviar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="vista">
+    <div class="wrap">
+      <span class="eyebrow">La mejor vista</span>
+      <h2>Zacatlán a tus pies</h2>
+      <p class="lead">Desde lo alto se ve todo el valle, la ciudad y las montañas de la Sierra Norte. Así es una mañana cualquiera aquí.</p>
+      <div class="galeria">
+        <div class="foto ancha aparece"><img src="img/vista-palmera.webp" alt="Muro rosa del hotel, palmera y el valle de Zacatlán al fondo" loading="lazy"></div>
+        <div class="foto aparece"><img src="img/vista-sol-sm.webp" alt="Sol de la mañana sobre la sierra vista desde el jardín" loading="lazy"></div>
+        <div class="foto aparece"><img src="img/restaurante-mesa-sm.webp" alt="Interior del restaurante con horno de leña" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque llegar" id="llegar">
+    <div class="wrap split">
+      <div class="dir aparece">
+        <span class="eyebrow">Cómo llegar</span>
+        <h2 style="font-size:2rem">Aquí estamos</h2>
+        <p><b>Grupo Bella Vista · Hotel Casa Amelia</b><br>Carretera Federal km 72.3 (Libramiento), 200 m adelante de la Casa de Justicia, Zacatlán, Puebla.</p>
+        <p style="display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn btn-oscuro" href="https://www.google.com/maps/search/?api=1&query=Hotel+Casa+Amelia+Zacatl%C3%A1n+Puebla" target="_blank" rel="noopener">Abrir en Google Maps</a>
+          <a class="btn btn-wa" data-wa="¿Me pueden mandar la ubicación para llegar?" href="https://wa.me/527971117342">Pide la ubicación</a>
+        </p>
+        <p style="margin:0;font-size:.9rem;color:var(--gris)">WhatsApp y teléfono: <a href="tel:+527971117342"><b>797 111 7342</b></a></p>
+      </div>
+      <div class="aparece">
+        <span class="eyebrow">Aprovecha tu visita</span>
+        <h3 style="font-size:1.6rem;margin:6px 0 4px">Qué hacer en Zacatlán</h3>
+        <p style="color:var(--gris)">Pueblo Mágico famoso por sus manzanas, su sidra, su pan y sus relojes.</p>
+        <div class="cerca">
+          <div><span>🕰️</span><p><b>Reloj floral y centro</b><small>La plaza, la parroquia y el reloj de flores, el símbolo del pueblo.</small></p></div>
+          <div><span>🌲</span><p><b>Barranca de los Jilgueros</b><small>Mirador de cristal sobre la barranca, a un costado del centro.</small></p></div>
+          <div><span>🪨</span><p><b>Valle de Piedras Encimadas</b><small>Formaciones de roca gigantes entre bosque, ideal para un paseo de medio día.</small></p></div>
+          <div><span>🍎</span><p><b>Feria de la Manzana</b><small>Cada agosto: sidra, dulces, pan y desfiles en todo el pueblo.</small></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="preguntas">
+    <div class="wrap" style="max-width:780px">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Lo que más nos preguntan</h2>
+      <details><summary>¿Cuántas personas caben en el salón?</summary><p>Hasta 350 personas. Hay paquetes con banquete incluido para bodas, XV años, cumpleaños, posadas y eventos de empresa.</p></details>
+      <details><summary>¿Los invitados se pueden quedar a dormir?</summary><p>Sí. El Hotel Casa Amelia está en el mismo lugar que el salón y el restaurante. Pide precio especial para invitados al cotizar tu evento.</p></details>
+      <details><summary>¿A qué hora es el buffet?</summary><p>Desayuno buffet de 9:00 a 12:00 y buffet de guisados de 12:00 a 18:00 en el Restaurante La Escondida.</p></details>
+      <details><summary>¿Cómo aparto una fecha?</summary><p>Escríbenos por WhatsApp al 797 111 7342 con el tipo de evento, la fecha y el número de invitados. Te mandamos paquetes y condiciones para apartar.</p></details>
+      <details><summary>¿Dónde están?</summary><p>En Zacatlán de las Manzanas, Puebla: Carretera Federal km 72.3 (Libramiento), 200 m adelante de la Casa de Justicia.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="marca" href="#inicio"><img src="img/logo.webp" alt="" width="38" height="38">Grupo Bella Vista</a>
+    <p>Salón Bella Vista · Restaurante La Escondida · Hotel Casa Amelia<br>Carretera Federal km 72.3, Zacatlán de las Manzanas, Puebla<br>WhatsApp <a href="https://wa.me/527971117342">797 111 7342</a></p>
+    <p class="demo">Versión de muestra. Precios, paquetes y horarios por confirmar con el negocio. Todas las fotos son reales del lugar.</p>
+  </div>
+</footer>
+
+<a class="flota" id="flota" data-wa="Quiero información de Grupo Bella Vista" href="https://wa.me/527971117342" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script>
+(function(){
+  var TEL='527971117342', PRE='Hola, vengo de la página de Grupo Bella Vista. ';
+  function wa(t){return 'https://wa.me/'+TEL+'?text='+encodeURIComponent(PRE+t)}
+  document.querySelectorAll('[data-wa]').forEach(function(a){a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+
+  // Horario del buffet (hora de Zacatlán)
+  try{
+    var h=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Mexico_City'})), x=h.getHours()+h.getMinutes()/60, abierto=false;
+    document.querySelectorAll('.franja').forEach(function(f){if(x>=+f.dataset.de&&x<+f.dataset.a){f.classList.add('ahora');abierto=true}});
+    var e=document.getElementById('estado');
+    if(abierto){e.querySelector('span').textContent='Ahora es horario de buffet'}
+    else{e.classList.add('cerrado');e.querySelector('span').textContent=x<9?'El desayuno buffet empieza a las 9:00':'El buffet de hoy ya terminó; vuelve a partir de las 9:00'}
+  }catch(err){}
+
+  // Cotizador
+  function grupo(id,multi,cb){
+    var bs=document.querySelectorAll('#'+id+' button');
+    bs.forEach(function(b){b.addEventListener('click',function(){
+      if(multi){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')}
+      else{bs.forEach(function(o){o.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true')}
+      cb();
+    })});
+  }
+  function sel(id){return Array.prototype.filter.call(document.querySelectorAll('#'+id+' button'),function(b){return b.getAttribute('aria-pressed')==='true'}).map(function(b){return b.textContent})}
+  var inv=document.getElementById('invitados'), invOut=document.getElementById('inv-out'), fecha=document.getElementById('fecha'), hab=0;
+  var hoy=new Date(); fecha.min=hoy.toISOString().slice(0,10);
+  function fmt(d){if(!d)return 'por definir';var p=d.split('-');var m=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];return (+p[2])+' de '+m[+p[1]-1]+' de '+p[0]}
+  function pinta(){
+    invOut.textContent=inv.value+(inv.value==='350'?'':'');
+    var ev=sel('op-evento')[0]||'Evento', ex=sel('op-extra');
+    document.getElementById('hab').textContent=hab;
+    document.getElementById('hab-nota').textContent=hab?'Para tus invitados':'Sin hospedaje';
+    var r='🎉 '+ev+'\n👥 '+inv.value+' invitados\n📅 '+fmt(fecha.value)+'\n✨ '+(ex.length?ex.join(', '):'Solo el salón')+'\n🛏️ '+(hab?hab+' habitación'+(hab>1?'es':'')+' en Hotel Casa Amelia':'Sin hospedaje');
+    document.getElementById('resumen').textContent=r;
+    document.getElementById('enviar').href=wa('Quiero cotizar un evento:\n'+r);
+  }
+  grupo('op-evento',false,pinta); grupo('op-extra',true,pinta);
+  inv.addEventListener('input',pinta); fecha.addEventListener('change',pinta);
+  document.getElementById('mas').onclick=function(){if(hab<30){hab++;pinta()}};
+  document.getElementById('menos').onclick=function(){if(hab>0){hab--;pinta()}};
+  pinta();
+
+  // Aparecer al hacer scroll
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('si');io.unobserve(e.target)}})},{threshold:.12});
+    document.querySelectorAll('.aparece').forEach(function(el){io.observe(el)});
+  }else{document.querySelectorAll('.aparece').forEach(function(el){el.classList.add('si')})}
+})();
+</script>
+</body>
+</html>
