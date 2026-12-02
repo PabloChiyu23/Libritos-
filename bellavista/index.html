@@ -507,7 +507,7 @@ html.mov .mosaico.ver figure img{transform:none}
     <div class="wrap">
       <h2>Hotel Casa Amelia</h2>
       <p class="lead">Con una hermosa vista a Zacatlán. Habitaciones sencillas, dobles y triples, con piso de barro, cabeceras de madera y, en varias, una mesa para el café frente al valle.</p>
-      <ul class="servicios"><li>Desayuno incluido</li><li>Estacionamiento</li><li>TV</li><li>WiFi</li><li>Agua caliente</li></ul>
+      <ul class="servicios"><li>Estacionamiento</li><li>TV</li><li>WiFi</li><li>Agua caliente</li></ul>
       <div class="cuartos">
         <div class="cuarto"><figure><img src="img/hab-vista.webp" alt="Habitación con ventanal al pueblo y la sierra al anochecer" loading="lazy"></figure><h3>Con vista al valle</h3><p>Mesa para dos frente a la ventana.</p></div>
         <div class="cuarto"><figure><img src="img/hab-king.webp" alt="Habitación sencilla con cabecera de madera y buró" loading="lazy" style="object-position:40% center"></figure><h3>Sencilla</h3><p>Para descansar en pareja después del evento.</p></div>
@@ -576,6 +576,7 @@ html.mov .mosaico.ver figure img{transform:none}
             <div class="paso"><span class="lbl">Adultos</span><div class="contador" data-min="1" data-max="40" data-val="2" id="h-adultos"><button type="button" aria-label="Un adulto menos">−</button><output aria-live="polite">2</output><button type="button" aria-label="Un adulto más">+</button></div></div>
             <div class="paso"><span class="lbl">Niños</span><div class="contador" data-min="0" data-max="20" data-val="0" id="h-ninos"><button type="button" aria-label="Un niño menos">−</button><output aria-live="polite">0</output><button type="button" aria-label="Un niño más">+</button></div></div>
           </div>
+          <div class="paso" id="h-bebes-paso" hidden><span class="lbl">¿Cuántos de los niños son menores de 2 años? <small>Para que el hotel lo sepa</small></span><div class="contador" data-min="0" data-max="20" data-val="0" id="h-bebes"><button type="button" aria-label="Un menor de 2 años menos">−</button><output aria-live="polite">0</output><button type="button" aria-label="Un menor de 2 años más">+</button></div></div>
           <div class="paso"><span class="lbl" id="l-hx">Agrega a tu estancia <small>Puedes elegir varios</small></span>
             <div class="opciones" id="h-extras" role="group" aria-labelledby="l-hx"></div>
           </div>
@@ -759,7 +760,7 @@ html.mov .mosaico.ver figure img{transform:none}
 
   // Reservas y cotizaciones por WhatsApp
   // Para cambiar lo que el hotel ofrece, edita esta lista:
-  const EXTRAS_HOTEL=['Comida','Cena','Tour por Zacatlán','Decoración para una ocasión especial'];
+  const EXTRAS_HOTEL=['Desayuno','Comida','Cena','Tour por Zacatlán','Decoración para una ocasión especial'];
   const meses=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   const dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
   const fmt=d=>{if(!d)return 'por definir';const [y,m,dd]=d.split('-').map(Number);const f=new Date(y,m-1,dd);return dias[f.getDay()]+' '+dd+' de '+meses[m-1]};
@@ -807,9 +808,12 @@ html.mov .mosaico.ver figure img{transform:none}
     let noches='';
     if(hl.value&&hs.value){const n=Math.round((new Date(hs.value)-new Date(hl.value))/864e5);noches=' ('+n+(n===1?' noche':' noches')+')'}
     const ex=sel('h-extras'),k=cont['h-ninos'];
-    salida('p-hotel','Quiero reservar en el Hotel Casa Amelia.','Llegada: '+fmt(hl.value)+'\nSalida: '+fmt(hs.value)+noches+'\nHabitación: '+(sel('h-tipo')[0]||'por definir')+' x '+cont['h-cuartos']+'\nPersonas: '+cont['h-adultos']+(cont['h-adultos']===1?' adulto':' adultos')+(k?', '+k+(k===1?' niño':' niños'):'')+'\nMe interesa agregar: '+(ex.length?ex.join(', '):'solo hospedaje')+'\n¿Qué disponibilidad y precio tienen?');
+    document.getElementById('h-bebes-paso').hidden=!k;
+    if(cont['h-bebes']>k){const b=document.getElementById('h-bebes');cont['h-bebes']=k;b.querySelector('output').textContent=k}
+    const bb=k?cont['h-bebes']:0;
+    salida('p-hotel','Quiero reservar en el Hotel Casa Amelia.','Llegada: '+fmt(hl.value)+'\nSalida: '+fmt(hs.value)+noches+'\nHabitación: '+(sel('h-tipo')[0]||'por definir')+' x '+cont['h-cuartos']+'\nPersonas: '+cont['h-adultos']+(cont['h-adultos']===1?' adulto':' adultos')+(k?', '+k+(k===1?' niño':' niños')+(bb?' ('+bb+(bb===1?' menor':' menores')+' de 2 años)':''):'')+'\nMe interesa agregar: '+(ex.length?ex.join(', '):'solo hospedaje')+'\n¿Qué disponibilidad y precio tienen?');
   };
-  ['h-cuartos','h-adultos','h-ninos'].forEach(id=>contador(id,pintaHotel));
+  ['h-cuartos','h-adultos','h-ninos','h-bebes'].forEach(id=>contador(id,pintaHotel));
   grupo('h-tipo',false,pintaHotel); grupo('h-extras',true,pintaHotel);
   [hl,hs].forEach(el=>el.addEventListener('input',pintaHotel));
 
