@@ -10,9 +10,14 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Grupo Bella Vista · Zacatlán de las Manzanas">
 <meta property="og:description" content="Celebra, come y quédate frente a la mejor vista de Zacatlán: salón para 350 personas, buffet y Hotel Casa Amelia.">
-<meta property="og:image" content="https://libritos-two.vercel.app/bellavista/img/vista-atardecer.webp">
+<meta property="og:image" content="https://libritos-two.vercel.app/bellavista/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Atardecer sobre Zacatlán desde Grupo Bella Vista">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://libritos-two.vercel.app/bellavista">
 <link rel="icon" href="img/logo.webp">
+<link rel="apple-touch-icon" href="img/icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -63,6 +68,7 @@
       "description": "Restaurante dentro del Hotel Casa Amelia con desayuno buffet los sábados y domingos de 9:00 a 12:00 y buffet de guisados de 12:00 a 18:00, con vista al valle de Zacatlán.",
       "servesCuisine": ["Mexicana", "Comida casera", "Buffet"],
       "priceRange": "Desayunos desde $85 MXN",
+      "hasMenu": "https://libritos-two.vercel.app/bellavista#carta",
       "image": ["https://libritos-two.vercel.app/bellavista/img/buffet-desayuno.webp", "https://libritos-two.vercel.app/bellavista/img/rest-comedor-ancho.webp"],
       "telephone": "+52 797 111 7342",
       "address": {"@id": "https://libritos-two.vercel.app/bellavista#direccion"},
@@ -134,7 +140,59 @@ p{text-wrap:pretty}
 .nav a{font-size:.93rem;font-weight:500;text-decoration:none;padding:.5em .8em;border-radius:8px;opacity:.85}
 .nav a:hover{opacity:1;background:var(--sierra-2)}
 .top .wa{min-height:40px;padding:.5em 1em;font-size:.92rem}
-@media (max-width:820px){.nav{display:none}}
+@media (max-width:820px){.top .wrap{flex-wrap:wrap;height:auto;padding-top:8px;row-gap:0}.marca,.top .wa{margin-bottom:6px}
+.nav{order:3;width:calc(100% + 36px);margin:0 -18px;padding:2px 18px 10px;overflow-x:auto;scrollbar-width:none;gap:6px}.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;white-space:nowrap;font-size:.92rem;padding:.42em .85em;background:var(--sierra-2);border-radius:999px;opacity:1}}
+html{scroll-padding-top:118px}@media (min-width:821px){html{scroll-padding-top:68px}}
+.nav a.dic{background:var(--rosa);opacity:1}
+.aviso{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:var(--rosa);color:#fff;text-align:center;padding:10px 18px;font-weight:600;text-decoration:none;font-size:.98rem}
+.aviso span{text-decoration:underline;text-underline-offset:3px}
+.acciones3 .btn{flex:1 1 auto}
+@media (max-width:560px){.acciones.acciones3{display:grid;grid-template-columns:1fr 1fr}.acciones3 .btn:first-child{grid-column:span 2}.acciones3 .btn{padding-inline:.8em}}
+.rosa{background:var(--rosa);color:#fff}.rosa:hover{background:var(--rosa-2)}
+.desliza{display:none;font-size:.9rem;opacity:.75;margin-top:10px}
+@media (max-width:759px){.desliza{display:block}
+.hotel .cuartos{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.cuarto{scroll-snap-align:start}.cuarto figure{aspect-ratio:4/4.4}}
+@media (max-width:859px){.hotel-pie{grid-template-columns:1fr 1fr}.hotel-pie>div{grid-column:span 2}.letrero{grid-template-columns:1fr 1fr}.letrero figure{aspect-ratio:3/4}}
+.cuarto .btn{margin-top:12px;min-height:42px;padding:.55em 1.1em;font-size:.95rem}
+/* Diciembre */
+.dic-sec{padding:72px 0;background:var(--sierra);color:#fff;position:relative;overflow:hidden}
+.dic-sec .lead{opacity:.9}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips li{list-style:none;padding:.4em .9em;border-radius:999px;background:var(--sierra-2);font-weight:500;font-size:.95rem}
+.menus{display:grid;gap:16px;margin-top:30px;grid-template-columns:minmax(0,1fr)}
+@media (max-width:699px){.dic-sec .menus{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;align-items:start}.menu{scroll-snap-align:start}}
+@media (min-width:700px){.menus{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.menus{grid-template-columns:1fr 1fr 1fr}}
+.menu{background:#fff;color:var(--tinta);border-radius:20px;padding:22px 22px 18px}
+.menu header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid #eee3de;padding-bottom:10px;margin-bottom:10px}
+.menu .fecha{font-size:.85rem;font-weight:700;color:var(--rosa);display:block}
+.menu h3{font-size:1.35rem}
+.menu .pp{font-family:var(--titulo);font-size:1.7rem;color:var(--rosa);white-space:nowrap}
+.menu .pp small{font-family:var(--texto);font-size:.8rem;color:var(--gris)}
+.menu ol{list-style:none;display:grid;gap:8px}
+.menu li b{display:block;font-size:1rem}
+.menu li span{color:var(--gris);font-size:.93rem;line-height:1.4;display:block}
+.menu li i{font-style:normal;font-size:.78rem;font-weight:700;color:var(--gris);text-transform:none}
+.menu.nino{background:var(--piedra)}
+.dic-sec .nota{margin-top:18px;opacity:.85;font-size:.95rem}
+/* Carta */
+.carta{padding:64px 0;background:var(--piedra)}
+.carta .wrap{max-width:900px}
+.carta details{background:#fff;border-radius:16px;padding:16px 20px;margin-top:10px;border:0}
+.carta summary{font-family:var(--titulo);font-size:1.3rem}
+.carta summary small{font-family:var(--texto);font-size:.88rem;color:var(--gris);margin-left:8px}
+.platos{list-style:none;display:grid;gap:12px;margin-top:12px}
+.platos li{display:grid;grid-template-columns:1fr auto;gap:2px 14px}
+.platos b{font-weight:600}
+.platos em{font-style:normal;font-family:var(--titulo);color:var(--rosa);white-space:nowrap}
+.platos span{grid-column:1/-1;color:var(--gris);font-size:.94rem;line-height:1.45}
+.carta .pie{margin-top:14px;color:var(--gris);font-size:.92rem}
+.tiempos{list-style:none;display:grid;gap:8px;margin-top:14px}
+.tiempos li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #dccfc8;padding-bottom:8px}
+.tiempos b{font-weight:600}.tiempos span{color:var(--rosa);font-weight:600;white-space:nowrap}
+
 
 /* Portada: la vista a tres horas */
 .hero{position:relative;min-height:min(92svh,820px);color:#fff;background:var(--sierra);display:grid;align-items:end;overflow:hidden}
@@ -372,13 +430,14 @@ html.mov .mosaico.ver figure img{transform:none}
   <div class="wrap">
     <a class="marca" href="#inicio"><img src="img/logo.webp" alt="" width="40" height="40">Grupo Bella Vista</a>
     <nav class="nav" aria-label="Secciones">
-      <a href="#salon">Salón</a><a href="#restaurante">Restaurante</a><a href="#hotel">Hotel</a><a href="#reservar">Reservar</a><a href="#llegar">Cómo llegar</a>
+      <a class="dic" href="#diciembre">Cenas 24 y 31</a><a href="#hotel">Hotel</a><a href="#restaurante">Restaurante</a><a href="#carta">Carta</a><a href="#salon">Salón</a><a href="#reservar">Reservar</a><a href="#llegar">Cómo llegar</a>
     </nav>
     <a class="btn wa" data-wa="Quiero información de Grupo Bella Vista" href="https://wa.me/527971117342">WhatsApp</a>
   </div>
 </header>
 
 <main id="inicio">
+  <a class="aviso" href="#diciembre">Cenas del 24 y 31 de diciembre con música en vivo <span>Ver menús y precios</span></a>
   <section class="hero" aria-label="La vista desde Grupo Bella Vista">
     <div class="capa" data-h="manana"><picture><source media="(min-aspect-ratio: 1/1)" srcset="img/vista-manana-ancha.webp"><img src="img/vista-manana.webp" alt="El valle de Zacatlán y la sierra en la mañana, visto desde el hotel" fetchpriority="high"></picture></div>
     <div class="capa" data-h="atardecer"><img src="img/vista-atardecer.webp" alt="Atardecer naranja sobre la sierra y el pueblo de Zacatlán"><video class="loop" muted playsinline loop preload="none" aria-hidden="true" data-src="img/atardecer.mp4"></video></div>
@@ -393,8 +452,9 @@ html.mov .mosaico.ver figure img{transform:none}
       <h1>La mejor vista de Zacatlán</h1>
       <p class="fase" id="fase">En la mañana, desayuna con el valle enfrente.</p>
       <p class="sub">Salón de eventos, restaurante y hotel en un mismo lugar, en lo alto del pueblo. Aquí celebras, comes y te quedas a dormir.</p>
-      <div class="acciones">
-        <a class="btn wa" data-wa="Quiero información de Grupo Bella Vista" href="https://wa.me/527971117342"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Escríbenos por WhatsApp</a>
+      <div class="acciones acciones3">
+        <a class="btn rosa" href="#reservar" data-tab="hotel">Reserva tu habitación</a>
+        <a class="btn linea" href="#reservar" data-tab="mesa">Aparta mesa</a>
         <a class="btn linea" href="#reservar" data-tab="evento">Cotiza tu evento</a>
       </div>
       <div class="horas" role="group" aria-label="Ver la vista a otra hora">
@@ -502,6 +562,27 @@ html.mov .mosaico.ver figure img{transform:none}
     </div>
   </section>
 
+  <section class="dic-sec" id="diciembre" aria-labelledby="t-dic">
+    <div class="wrap">
+      <h2 id="t-dic">Cenas de Navidad y Año Nuevo</h2>
+      <p class="lead" style="margin-top:10px">El 24 y el 31 de diciembre en La Escondida, con música en vivo con DJ. Elige tu menú y aparta tu mesa por WhatsApp.</p>
+      <ul class="chips"><li>Música en vivo con DJ</li><li>Copa de sidra de Zacatlán o clericot</li><li>Servicio de salón y atención incluidos</li></ul>
+      <div class="menus"><article class="menu"><header><div><span class="fecha">24 de diciembre · Navidad</span><h3>Menú 1</h3></div><p class="pp">$640 <small>por persona</small></p></header><ol><li><i>Entrada</i><b>Ensalada mediterránea</b><span>Lechuga con frutos y verduras finamente picadas</span></li><li><i>Primer plato</i><b>Fettuccine Alfredo</b><span>Con pollo y camarón</span></li><li><i>Plato fuerte</i><b>Filete mignon</b><span>Medallón de res al horno con puré de papa y verduras a la parrilla</span></li><li><i>Postre</i><b>Pay de manzana</b><span>Hojaldrado, con bola de helado</span></li></ol></article><article class="menu"><header><div><span class="fecha">24 de diciembre · Navidad</span><h3>Menú 2</h3></div><p class="pp">$630 <small>por persona</small></p></header><ol><li><i>Entrada</i><b>Tabla de charcutería</b><span>Cuatro quesos, cuatro embutidos, frutos mixtos y galletas</span></li><li><i>Plato fuerte</i><b>Lasaña napolitana</b><span>Con pesto italiano, pan de ajo y puré de papa</span></li><li><i>Postre</i><b>Tiramisú moka</b><span>Crema de café y galletas de nuez</span></li></ol></article><article class="menu"><header><div><span class="fecha">31 de diciembre · Año Nuevo</span><h3>Menú 1</h3></div><p class="pp">$620 <small>por persona</small></p></header><ol><li><i>Entrada</i><b>Tabla de quesos</b><span>Tres quesos con mermelada picante, salsa macha, arándanos y galletas</span></li><li><i>Plato fuerte</i><b>Lomo Wellington</b><span>Lomo de cerdo con espinacas, en hojaldre</span></li><li><i>Postre</i><b>Pay de queso al horno</b><span>Con mermelada de fresa y frutos rojos</span></li></ol></article><article class="menu"><header><div><span class="fecha">31 de diciembre · Año Nuevo</span><h3>Menú 2</h3></div><p class="pp">$660 <small>por persona</small></p></header><ol><li><i>Entrada</i><b>Tapas de queso y nuez</b><span>Queso de cabra, nueces, jamón ibérico y tomate cherry</span></li><li><i>Primer plato</i><b>Pasta carbonara</b><span>Fettuccine con panceta y parmesano</span></li><li><i>Plato fuerte</i><b>Rollo Cordon Bleu</b><span>Pollo de 200 g relleno de jamón ahumado y quesos</span></li><li><i>Postre</i><b>Jericalla</b><span>Postre horneado de crema y azúcar</span></li></ol></article><article class="menu nino"><header><div><span class="fecha">24 de diciembre · Navidad</span><h3>Menú infantil</h3></div><p class="pp">$618 <small>por persona</small></p></header><ol><li><i>Entrada</i><b>Puré de papa</b><span>Con gravy</span></li><li><i>Primer plato</i><b>Mac and cheese</b><span>Macarrones con salsa de tres quesos</span></li><li><i>Plato fuerte</i><b>Pollo frito</b><span>Crujiente</span></li></ol></article><article class="menu nino"><header><div><span class="fecha">31 de diciembre · Año Nuevo</span><h3>Menú infantil</h3></div><p class="pp">$550 <small>por persona</small></p></header><ol><li><i>Entrada</i><b>Puré de palomitas</b><span>Con mermelada de tocino</span></li><li><i>Plato fuerte</i><b>Costillitas BBQ</b><span>Costilla corta de cerdo en salsa BBQ</span></li><li><i>Complemento</i><b>Papas gajo</b><span>Con cajún y parmesano</span></li></ol></article></div>
+      <p class="desliza">Desliza para ver los 6 menús →</p>
+      <p class="nota">Los menús de adulto incluyen copa de sidra o clericot, servicio de salón y atención. Los infantiles incluyen postre a elección y jugo de frutos rojos.</p>
+      <div class="acciones" style="margin-top:18px"><a class="btn wa" href="#reservar" data-tab="mesa">Aparta tu mesa para la cena</a><a class="btn linea" href="tel:+527971031591">Llamar al 797 103 1591</a></div>
+    </div>
+  </section>
+
+  <section class="carta" id="carta" aria-labelledby="t-carta">
+    <div class="wrap">
+      <h2 id="t-carta">La carta de La Escondida</h2>
+      <p class="lead" style="margin-top:10px">Lo que puedes pedir todos los días. Toca cada sección para ver platillos y precios.</p>
+<details><summary>Desayunos <small>9:00 a 11:50 a.m.</small></summary><ul class="platos"><li><b>Continental</b><em>$145</em><span>Dos huevos estrellados, dos hot cakes grandes y dos porciones de tocino.</span></li><li><b>Huevos al gusto</b><em>$110</em><span>Con chorizo, con jamón, divorciados o rancheros.</span></li><li><b>Chilaquiles verdes o rojos</b><em>$140</em><span>Con bistec, chuleta, chorizo, huevo asado, huevo estrellado o tlacoyos.</span></li><li><b>Omelette</b><em>$125</em><span>Con queso, con tocino, solo claras, o con champiñones y espinacas.</span></li></ul></details><details><summary>Para los pequeños</summary><ul class="platos"><li><b>Pan francés</b><em>$85</em><span>Doradito, para desayunar rico.</span></li><li><b>Hot cakes</b><em>$85</em><span>Esponjosos, recién hechos.</span></li><li><b>Pan tradicional de Zacatlán</b><em>$10 / $12</em><span>Por pieza, sin queso o con queso.</span></li><li><b>Chocolate caliente</b><em>$55</em><span>Espumoso y calientito.</span></li></ul></details><details><summary>Para comer</summary><ul class="platos"><li><b>Hamburguesa con queso y papas</b><em>$85</em><span>Queso amarillo, jamón, lechuga, tomate y cebolla.</span></li><li><b>Hamburguesa hawaiana con papas</b><em>$100</em><span>Con piña a la plancha.</span></li><li><b>Pizza individual</b><em>$130</em><span>De pepperoni o hawaiana.</span></li></ul></details><details><summary>Ensaladas</summary><ul class="platos"><li><b>Ensalada de la casa</b><em>$110</em><span>Mix de lechuga con frutas y aderezo.</span></li><li><b>Ensalada mediterránea</b><em>$125</em><span>Lechuga con frutos rojos, vinagreta agridulce y crotones caseros.</span></li></ul></details><details><summary>Antojitos de Zacatlán</summary><ul class="platos"><li><b>Tlacoyos</b><em>$80</em><span>Bañados en salsa verde o roja, con crema, queso y cebolla.</span></li><li><b>Enchiladas suizas</b><em>$145</em><span>Cuatro tortillas rellenas de pollo en salsa verde cremosa, con queso gratinado.</span></li><li><b>Enmoladas</b><em>$145</em><span>Bañadas en mole de la casa, con crema y ajonjolí, rellenas de pollo.</span></li></ul></details><details><summary>Cremas y sopas</summary><ul class="platos"><li><b>Crema de la casa</b><em>$95</em><span>Dos quesos y elote gratinado, con crotones.</span></li><li><b>Crema de champiñones</b><em>$90</em><span>Con crotones o pan de ajo.</span></li><li><b>Sopa minestrone</b><em>$90</em><span>Verduras con pesto italiano y pan de ajo.</span></li><li><b>Sopa azteca</b><em>$95</em><span>Con tortilla crujiente, aguacate y carne enchilada.</span></li><li><b>Frijoles de la olla</b><em>$70</em><span>Frijoles negros en olla de barro, caldosos.</span></li></ul></details><details><summary>Pastas</summary><ul class="platos"><li><b>Fettuccine Alfredo</b><em>$185 / $215</em><span>De pollo o de camarones.</span></li><li><b>Spaghetti en crema de tomate</b><em>$155</em><span>Cremoso de tomate y queso.</span></li><li><b>Lasaña La Escondida</b><em>$185</em><span>Cuatro quesos y boloñesa de la casa, al horno.</span></li></ul></details><details><summary>Milanesas y rollo</summary><ul class="platos"><li><b>Milanesa a la parmesana</b><em>$165</em><span>De pollo, con parmesano y papas gajo.</span></li><li><b>Milanesa de res</b><em>$175</em><span>Con papas a la francesa.</span></li><li><b>Rollo de pollo Cordon Bleu</b><em>$185</em><span>Relleno de jamón y queso, con puré y gravy.</span></li></ul></details><details><summary>Cortes <small>con verduras y puré</small></summary><ul class="platos"><li><b>Cortes estándar</b><em>$340</em><span>Arrachera o rib eye de 250 g.</span></li><li><b>Cortes premium</b><em>$540</em><span>Arrachera, T-bone o picaña, de 300 a 500 g.</span></li><li><b>Cecina</b><em>$220</em><span>150 g con verduras a la parrilla y tres enmoladas.</span></li></ul></details><details><summary>Parrilladas</summary><ul class="platos"><li><b>Parrillada para acompañar</b><em>$385</em><span>Para dos: 350 g de carne, chorizo y chuleta, con tortillas y salsa.</span></li><li><b>Super parrillada para 5</b><em>$900</em><span>1.25 kg de carne, chistorra, chorizo argentino y mexicano, guacamole, frijoles charros y dos salsas.</span></li></ul></details><details><summary>Postres</summary><ul class="platos"><li><b>Pay de manzana</b><em>$75</em><span>Relleno de manzana y canela.</span></li><li><b>Carlota de limón o de café</b><em>$65</em><span>Postre frío con base de galleta.</span></li></ul></details>
+      <p class="pie">Precios en pesos mexicanos, por platillo. Sujetos a cambio sin previo aviso.</p>
+    </div>
+  </section>
+
   <section class="hotel" id="hotel">
     <div class="reja" aria-hidden="true"><svg viewBox="0 0 1920 40" width="1920" height="40"><path pathLength="1" d="M0 3H1920"/><path pathLength="1" d="M0 37H1920"/><g style="--i:0"><path pathLength="1" d="M0 3V37"/><path pathLength="1" d="M24 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M24 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:1"><path pathLength="1" d="M48 3V37"/><path pathLength="1" d="M72 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M72 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:2"><path pathLength="1" d="M96 3V37"/><path pathLength="1" d="M120 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M120 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:3"><path pathLength="1" d="M144 3V37"/><path pathLength="1" d="M168 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M168 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:4"><path pathLength="1" d="M192 3V37"/><path pathLength="1" d="M216 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M216 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:5"><path pathLength="1" d="M240 3V37"/><path pathLength="1" d="M264 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M264 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:6"><path pathLength="1" d="M288 3V37"/><path pathLength="1" d="M312 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M312 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:7"><path pathLength="1" d="M336 3V37"/><path pathLength="1" d="M360 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M360 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:8"><path pathLength="1" d="M384 3V37"/><path pathLength="1" d="M408 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M408 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:9"><path pathLength="1" d="M432 3V37"/><path pathLength="1" d="M456 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M456 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:10"><path pathLength="1" d="M480 3V37"/><path pathLength="1" d="M504 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M504 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:11"><path pathLength="1" d="M528 3V37"/><path pathLength="1" d="M552 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M552 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:12"><path pathLength="1" d="M576 3V37"/><path pathLength="1" d="M600 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M600 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:13"><path pathLength="1" d="M624 3V37"/><path pathLength="1" d="M648 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M648 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:14"><path pathLength="1" d="M672 3V37"/><path pathLength="1" d="M696 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M696 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:15"><path pathLength="1" d="M720 3V37"/><path pathLength="1" d="M744 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M744 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:16"><path pathLength="1" d="M768 3V37"/><path pathLength="1" d="M792 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M792 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:17"><path pathLength="1" d="M816 3V37"/><path pathLength="1" d="M840 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M840 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:18"><path pathLength="1" d="M864 3V37"/><path pathLength="1" d="M888 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M888 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:19"><path pathLength="1" d="M912 3V37"/><path pathLength="1" d="M936 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M936 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:20"><path pathLength="1" d="M960 3V37"/><path pathLength="1" d="M984 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M984 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:21"><path pathLength="1" d="M1008 3V37"/><path pathLength="1" d="M1032 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M1032 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:22"><path pathLength="1" d="M1056 3V37"/><path pathLength="1" d="M1080 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M1080 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:23"><path pathLength="1" d="M1104 3V37"/><path pathLength="1" d="M1128 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M1128 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:24"><path pathLength="1" d="M1152 3V37"/><path pathLength="1" d="M1176 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M1176 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:25"><path pathLength="1" d="M1200 3V37"/><path pathLength="1" d="M1224 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M1224 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:26"><path pathLength="1" d="M1248 3V37"/><path pathLength="1" d="M1272 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M1272 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:27"><path pathLength="1" d="M1296 3V37"/><path pathLength="1" d="M1320 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M1320 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:28"><path pathLength="1" d="M1344 3V37"/><path pathLength="1" d="M1368 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M1368 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:29"><path pathLength="1" d="M1392 3V37"/><path pathLength="1" d="M1416 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M1416 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:30"><path pathLength="1" d="M1440 3V37"/><path pathLength="1" d="M1464 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M1464 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:31"><path pathLength="1" d="M1488 3V37"/><path pathLength="1" d="M1512 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M1512 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:32"><path pathLength="1" d="M1536 3V37"/><path pathLength="1" d="M1560 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M1560 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:33"><path pathLength="1" d="M1584 3V37"/><path pathLength="1" d="M1608 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M1608 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:34"><path pathLength="1" d="M1632 3V37"/><path pathLength="1" d="M1656 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M1656 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:35"><path pathLength="1" d="M1680 3V37"/><path pathLength="1" d="M1704 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M1704 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:36"><path pathLength="1" d="M1728 3V37"/><path pathLength="1" d="M1752 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M1752 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:37"><path pathLength="1" d="M1776 3V37"/><path pathLength="1" d="M1800 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M1800 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:38"><path pathLength="1" d="M1824 3V37"/><path pathLength="1" d="M1848 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M1848 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g><g style="--i:39"><path pathLength="1" d="M1872 3V37"/><path pathLength="1" d="M1896 20c-7 0-11-4-11-9s3-7 7-7 5 2.5 5 5-2 3.5-4 3.5"/><path pathLength="1" d="M1896 20c7 0 11 4 11 9s-3 7-7 7-5-2.5-5-5 2-3.5 4-3.5"/></g></svg></div>
     <div class="wrap">
@@ -509,10 +590,11 @@ html.mov .mosaico.ver figure img{transform:none}
       <p class="lead">Con una hermosa vista a Zacatlán. Habitaciones sencillas, dobles y triples, con piso de barro, cabeceras de madera y, en varias, una mesa para el café frente al valle.</p>
       <ul class="servicios"><li>Estacionamiento</li><li>TV</li><li>WiFi</li><li>Agua caliente</li></ul>
       <div class="cuartos">
-        <div class="cuarto"><figure><img src="img/hab-vista.webp" alt="Habitación con ventanal al pueblo y la sierra al anochecer" loading="lazy"></figure><h3>Con vista al valle</h3><p>Mesa para dos frente a la ventana.</p></div>
-        <div class="cuarto"><figure><img src="img/hab-king.webp" alt="Habitación sencilla con cabecera de madera y buró" loading="lazy" style="object-position:40% center"></figure><h3>Sencilla</h3><p>Para descansar en pareja después del evento.</p></div>
-        <div class="cuarto"><figure><img src="img/hab-familiar.webp" alt="Habitación triple con tres camas" loading="lazy" style="object-position:30% center"></figure><h3>Triple</h3><p>Tres camas, para familias o grupos de invitados.</p></div>
+        <div class="cuarto"><figure><img src="img/hab-vista.webp" alt="Habitación con ventanal al pueblo y la sierra al anochecer" loading="lazy"></figure><h3>Con vista al valle</h3><p>Mesa para dos frente a la ventana.</p><a class="btn linea" href="#reservar" data-tab="hotel">Cotizar con vista</a></div>
+        <div class="cuarto"><figure><img src="img/hab-king.webp" alt="Habitación sencilla con cabecera de madera y buró" loading="lazy" style="object-position:40% center"></figure><h3>Sencilla</h3><p>Para descansar en pareja después del evento.</p><a class="btn linea" href="#reservar" data-tab="hotel" data-tipo="Sencilla">Cotizar sencilla</a></div>
+        <div class="cuarto"><figure><img src="img/hab-familiar.webp" alt="Habitación triple con tres camas" loading="lazy" style="object-position:30% center"></figure><h3>Triple</h3><p>Tres camas, para familias o grupos de invitados.</p><a class="btn linea" href="#reservar" data-tab="hotel" data-tipo="Triple">Cotizar triple</a></div>
       </div>
+      <p class="desliza">Desliza para ver más habitaciones →</p>
       <div class="hotel-pie">
         <figure><img src="img/hotel-fachada.webp" alt="Fachada coral del hotel con palmera y escalera de piedra" loading="lazy"></figure>
         <figure><img src="img/hotel-patio.webp" alt="Patio interior del hotel con escalera de herrería" loading="lazy"></figure>
@@ -639,6 +721,14 @@ html.mov .mosaico.ver figure img{transform:none}
           <li><b>Valle de Piedras Encimadas</b><span>Rocas gigantes entre bosque, para un paseo de medio día.</span></li>
           <li><b>Feria de la Manzana</b><span>Cada agosto: sidra, dulces, pan y desfiles.</span></li>
         </ul>
+        <h3 style="margin-top:28px">¿Qué tan lejos queda?</h3>
+        <ul class="tiempos">
+          <li><b>Ciudad de México</b><span>2 h 35 min</span></li>
+          <li><b>Puebla</b><span>2 h 30 min</span></li>
+          <li><b>Cascadas Tulimán</b><span>20 a 30 min</span></li>
+          <li><b>Valle de Piedras Encimadas</b><span>30 a 40 min</span></li>
+        </ul>
+        <p style="color:var(--gris);font-size:.9rem;margin-top:8px">Tiempos aproximados en auto.</p>
       </div>
     </div>
   </section>
@@ -835,6 +925,7 @@ html.mov .mosaico.ver figure img{transform:none}
     t.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const j=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;abre(tabs[j].id.slice(4),true)})});
   document.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',e=>{
     abre(a.dataset.tab);
+    if(a.dataset.tipo){document.querySelectorAll('#h-tipo button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===a.dataset.tipo)));pintaHotel()}
     if(a.dataset.cumple){document.querySelectorAll('#m-ocasion button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent==='Cumpleaños')));if(cont['m-personas']<5)document.getElementById('m-personas')._pon(5);pintaMesa()}
   }));
   const deHash={'#reservar-mesa':'mesa','#reservar-hotel':'hotel','#cotizar-evento':'evento'};
