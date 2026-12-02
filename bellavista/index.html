@@ -507,7 +507,7 @@ html.mov .mosaico.ver figure img{transform:none}
     <div class="wrap">
       <h2>Hotel Casa Amelia</h2>
       <p class="lead">Con una hermosa vista a Zacatlán. Habitaciones sencillas, dobles y triples, con piso de barro, cabeceras de madera y, en varias, una mesa para el café frente al valle.</p>
-      <ul class="servicios"><li>Estacionamiento</li><li>TV</li><li>WiFi</li><li>Agua caliente</li></ul>
+      <ul class="servicios"><li>Desayuno incluido</li><li>Estacionamiento</li><li>TV</li><li>WiFi</li><li>Agua caliente</li></ul>
       <div class="cuartos">
         <div class="cuarto"><figure><img src="img/hab-vista.webp" alt="Habitación con ventanal al pueblo y la sierra al anochecer" loading="lazy"></figure><h3>Con vista al valle</h3><p>Mesa para dos frente a la ventana.</p></div>
         <div class="cuarto"><figure><img src="img/hab-king.webp" alt="Habitación sencilla con cabecera de madera y buró" loading="lazy" style="object-position:40% center"></figure><h3>Sencilla</h3><p>Para descansar en pareja después del evento.</p></div>
@@ -759,7 +759,7 @@ html.mov .mosaico.ver figure img{transform:none}
 
   // Reservas y cotizaciones por WhatsApp
   // Para cambiar lo que el hotel ofrece, edita esta lista:
-  const EXTRAS_HOTEL=['Desayuno','Comida','Cena','Tour por Zacatlán','Decoración para una ocasión especial'];
+  const EXTRAS_HOTEL=['Comida','Cena','Tour por Zacatlán','Decoración para una ocasión especial'];
   const meses=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   const dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
   const fmt=d=>{if(!d)return 'por definir';const [y,m,dd]=d.split('-').map(Number);const f=new Date(y,m-1,dd);return dias[f.getDay()]+' '+dd+' de '+meses[m-1]};
