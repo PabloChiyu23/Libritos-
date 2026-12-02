@@ -106,6 +106,7 @@
   --titulo:"Young Serif",Georgia,serif; --texto:"Figtree",system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:68px}
 body{font:17px/1.6 var(--texto);color:var(--tinta);background:var(--cal);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}
@@ -290,10 +291,26 @@ html.mov .fruta.ver .fr>g{transform:scale(1)}
 .rango output{font-family:var(--titulo);font-size:2rem;min-width:3ch;text-align:right;color:var(--rosa)}
 .contador{display:flex;align-items:center;gap:12px}
 .contador button{width:44px;height:44px;border-radius:50%;border:1.5px solid #ddd3cf;background:#fff;font-size:1.4rem;cursor:pointer;color:var(--sierra)}
-.contador output{font-family:var(--titulo);font-size:2rem;min-width:2ch;text-align:center}
+.contador output{display:inline-block;font-family:var(--titulo);font-size:2rem;min-width:2ch;text-align:center}
 input[type=date]{font:inherit;font-size:16px;min-height:46px;padding:.5em .9em;border-radius:12px;border:1.5px solid #ddd3cf;background:#fff;width:100%;max-width:260px}
 .resumen{background:var(--piedra);border-radius:16px;padding:16px 18px;margin-bottom:14px;white-space:pre-line;line-height:1.8}
 .resumen-t{font-weight:600;margin-bottom:8px}
+.pestanas{display:flex;gap:6px;flex-wrap:wrap;margin-top:24px}
+.pestanas button{font:600 1rem var(--texto);min-height:48px;padding:.6em 1.2em;border-radius:999px;border:1.5px solid #d9cdc7;background:#fff;color:var(--tinta);cursor:pointer}
+.pestanas button[aria-selected="true"]{background:var(--rosa);border-color:var(--rosa);color:#fff}
+.cotiza .panel{margin-top:14px}
+.fila2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fila3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:420px){.fila3{grid-template-columns:1fr 1fr}}
+select,input[type=text]{font:inherit;font-size:16px;min-height:46px;padding:.5em .9em;border-radius:12px;border:1.5px solid #ddd3cf;background:#fff;width:100%;max-width:260px;color:var(--tinta)}
+.promo{background:#fde8ef;border:2px dashed var(--rosa);border-radius:16px;padding:14px 16px;margin:-6px 0 20px;font-weight:500}
+.promo b{font-family:var(--titulo);font-weight:400;font-size:1.35rem;color:var(--rosa-2);display:block}
+.cumple{margin-top:26px;background:var(--rosa);color:#fff;border-radius:20px;padding:20px 22px;display:grid;gap:12px;align-items:center}
+@media (min-width:700px){.cumple{grid-template-columns:auto 1fr auto}}
+.cumple svg{width:56px;height:56px}
+.cumple h3{font-size:1.5rem}
+.cumple p{opacity:.92}
+.cumple .btn{background:#fff;color:var(--rosa-2)}
 .final .wa{width:100%;min-height:54px;font-size:1.05rem}
 .final .nota{font-size:.88rem;color:var(--gris);margin-top:10px}
 
@@ -355,7 +372,7 @@ html.mov .mosaico.ver figure img{transform:none}
   <div class="wrap">
     <a class="marca" href="#inicio"><img src="img/logo.webp" alt="" width="40" height="40">Grupo Bella Vista</a>
     <nav class="nav" aria-label="Secciones">
-      <a href="#salon">Salón</a><a href="#restaurante">Restaurante</a><a href="#hotel">Hotel</a><a href="#cotiza">Cotizar</a><a href="#llegar">Cómo llegar</a>
+      <a href="#salon">Salón</a><a href="#restaurante">Restaurante</a><a href="#hotel">Hotel</a><a href="#reservar">Reservar</a><a href="#llegar">Cómo llegar</a>
     </nav>
     <a class="btn wa" data-wa="Quiero información de Grupo Bella Vista" href="https://wa.me/527971117342">WhatsApp</a>
   </div>
@@ -378,7 +395,7 @@ html.mov .mosaico.ver figure img{transform:none}
       <p class="sub">Salón de eventos, restaurante y hotel en un mismo lugar, en lo alto del pueblo. Aquí celebras, comes y te quedas a dormir.</p>
       <div class="acciones">
         <a class="btn wa" data-wa="Quiero información de Grupo Bella Vista" href="https://wa.me/527971117342"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Escríbenos por WhatsApp</a>
-        <a class="btn linea" href="#cotiza">Cotiza tu evento</a>
+        <a class="btn linea" href="#reservar" data-tab="evento">Cotiza tu evento</a>
       </div>
       <div class="horas" role="group" aria-label="Ver la vista a otra hora">
         <svg class="reloj" viewBox="0 0 120 120" aria-hidden="true">
@@ -439,7 +456,7 @@ html.mov .mosaico.ver figure img{transform:none}
           <li>Banquete preparado en casa</li>
           <li>Hotel en el mismo lugar para tus invitados</li>
         </ul>
-        <a class="btn wa" data-wa="Quiero cotizar un evento en el Salón Bella Vista" href="https://wa.me/527971117342">Pide los paquetes por WhatsApp</a>
+        <a class="btn wa" href="#reservar" data-tab="evento">Cotiza tu evento</a>
         <div class="posada">
           <h3>Posadas navideñas 2026</h3>
           <p>Menú navideño o buffet para tu equipo de trabajo. Quedan pocas fechas de diciembre.</p>
@@ -464,9 +481,9 @@ html.mov .mosaico.ver figure img{transform:none}
             <div class="franja" data-de="9" data-a="12" data-dias="0,6"><time>9 a 12</time><b>Desayuno buffet <span class="dias">sábado y domingo</span></b><small>Ahora</small></div>
             <div class="franja" data-de="12" data-a="18"><time>12 a 6</time><b>Buffet de guisados</b><small>Ahora</small></div>
           </div>
-          <p class="precio">Desayunos desde <b>$85</b></p>
+          <p class="precio">Desayunos del menú desde <b>$85</b></p>
           <p class="estado" id="estado">Horario de buffet.</p>
-          <a class="btn oscuro" data-wa="Quiero reservar mesa en el Restaurante La Escondida" href="https://wa.me/527971117342">Reserva tu mesa</a>
+          <a class="btn oscuro" href="#reservar" data-tab="mesa">Reserva tu mesa</a>
         </div>
         <div class="tira" aria-label="Fotos del buffet">
           <figure><img src="img/buffet-desayuno.webp" alt="Barra del desayuno buffet con huevo a la mexicana, tamales, chilaquiles y gorditas" loading="lazy"></figure>
@@ -474,6 +491,11 @@ html.mov .mosaico.ver figure img{transform:none}
           <figure><img src="img/buffet-fruta.webp" alt="Papaya y melón del buffet de desayuno" loading="lazy"></figure>
           <figure><img src="img/rest-mesa.webp" alt="Mesa con sillas de herrería junto al horno de leña del restaurante" loading="lazy"></figure>
         </div>
+      </div>
+      <div class="cumple">
+        <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2c.8 1 1.2 1.8 1.2 2.4a1.2 1.2 0 0 1-2.4 0C10.8 3.8 11.2 3 12 2zm-1 4h2v3h5a2 2 0 0 1 2 2v2.2c-.7.5-1.3.8-2 .8-1.2 0-1.8-1-3-1s-1.8 1-3 1-1.8-1-3-1-1.8 1-3 1c-.7 0-1.3-.3-2-.8V11a2 2 0 0 1 2-2h5V6zM4 15.4c.6.4 1.3.6 2 .6 1.2 0 1.8-1 3-1s1.8 1 3 1 1.8-1 3-1 1.8 1 3 1c.7 0 1.4-.2 2-.6V20H4v-4.6z"/></svg>
+        <div><h3>¿Es tu cumpleaños? El festejado no paga</h3><p>Ven con 5 personas o más y tu platillo va por nuestra cuenta. Pregunta las condiciones al reservar.</p></div>
+        <a class="btn" href="#reservar" data-tab="mesa" data-cumple="1">Reservar para el cumpleaños</a>
       </div>
       <div class="letrero">
         <figure><img src="img/buffet-ensaladas.webp" alt="Mesa de ensaladas, fruta, gelatina y espagueti frente a un muro de ladrillo" loading="lazy"></figure>
@@ -497,19 +519,78 @@ html.mov .mosaico.ver figure img{transform:none}
         <figure><img src="img/hotel-fachada.webp" alt="Fachada coral del hotel con palmera y escalera de piedra" loading="lazy"></figure>
         <figure><img src="img/hotel-patio.webp" alt="Patio interior del hotel con escalera de herrería" loading="lazy"></figure>
         <div>
-          <h3>Pregunta por precio para invitados</h3>
-          <p class="lead" style="margin-top:8px">Si haces tu evento en el salón, aparta habitaciones para tu familia al mismo tiempo.</p>
-          <a class="btn wa" data-wa="Quiero saber disponibilidad y precios del Hotel Casa Amelia" href="https://wa.me/527971117342">Pregunta disponibilidad</a>
+          <h3>Arma tu estancia</h3>
+          <p class="lead" style="margin-top:8px">Elige fechas y habitación, y agrega desayuno, comida, cena o un tour por Zacatlán. Te confirmamos precio de temporada por WhatsApp.</p>
+          <a class="btn wa" href="#reservar" data-tab="hotel">Reserva tu habitación</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="cotiza" id="cotiza">
+  <section class="cotiza" id="reservar">
     <div class="wrap">
-      <h2>Arma tu evento y mándalo por WhatsApp</h2>
-      <p class="lead">Elige lo que necesitas. Se arma el mensaje solo y te contestamos con paquetes y precios.</p>
-      <div class="panel">
+      <h2>Reserva o cotiza por WhatsApp</h2>
+      <p class="lead">Elige lo que necesitas. El mensaje se arma solo y te contestamos con disponibilidad y precios de la temporada.</p>
+      <div class="pestanas" role="tablist" aria-label="Qué quieres reservar">
+        <button type="button" role="tab" id="tab-mesa" aria-controls="p-mesa" aria-selected="true">Mesa en el restaurante</button>
+        <button type="button" role="tab" id="tab-hotel" aria-controls="p-hotel" aria-selected="false" tabindex="-1">Habitación</button>
+        <button type="button" role="tab" id="tab-evento" aria-controls="p-evento" aria-selected="false" tabindex="-1">Evento en el salón</button>
+      </div>
+
+      <div class="panel" id="p-mesa" role="tabpanel" aria-labelledby="tab-mesa" data-tipo="mesa">
+        <div>
+          <div class="fila2">
+            <div class="paso"><label class="lbl" for="m-fecha">Día</label><input type="date" id="m-fecha"></div>
+            <div class="paso"><label class="lbl" for="m-hora">Hora</label><select id="m-hora"></select></div>
+          </div>
+          <div class="paso"><span class="lbl">¿Cuántas personas?</span>
+            <div class="contador" data-min="1" data-max="60" data-val="2" id="m-personas"><button type="button" aria-label="Una persona menos">−</button><output aria-live="polite">2</output><button type="button" aria-label="Una persona más">+</button></div>
+          </div>
+          <div class="paso"><span class="lbl" id="l-oc">¿Es una ocasión especial?</span>
+            <div class="opciones" id="m-ocasion" role="group" aria-labelledby="l-oc">
+              <button type="button" aria-pressed="true">No</button><button type="button" aria-pressed="false">Cumpleaños</button><button type="button" aria-pressed="false">Aniversario</button><button type="button" aria-pressed="false">Posada o reunión</button>
+            </div>
+          </div>
+          <div class="promo" id="m-promo" hidden></div>
+          <div class="paso"><label class="lbl" for="m-nombre">Nombre para la reservación <small>opcional</small></label><input type="text" id="m-nombre" autocomplete="name"></div>
+        </div>
+        <div class="final">
+          <p class="resumen-t">Tu mensaje</p>
+          <div class="resumen" aria-live="polite"></div>
+          <a class="btn wa enviar" href="https://wa.me/527971117342" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+          <p class="nota">Se abre WhatsApp con el mensaje listo; tú decides si lo mandas.</p>
+        </div>
+      </div>
+
+      <div class="panel" id="p-hotel" role="tabpanel" aria-labelledby="tab-hotel" data-tipo="hotel" hidden>
+        <div>
+          <div class="fila2">
+            <div class="paso"><label class="lbl" for="h-llega">Llegada</label><input type="date" id="h-llega"></div>
+            <div class="paso"><label class="lbl" for="h-sale">Salida</label><input type="date" id="h-sale"></div>
+          </div>
+          <div class="paso"><span class="lbl" id="l-tipo">Tipo de habitación</span>
+            <div class="opciones" id="h-tipo" role="group" aria-labelledby="l-tipo">
+              <button type="button" aria-pressed="false">Sencilla</button><button type="button" aria-pressed="true">Doble</button><button type="button" aria-pressed="false">Triple</button>
+            </div>
+          </div>
+          <div class="fila3">
+            <div class="paso"><span class="lbl">Habitaciones</span><div class="contador" data-min="1" data-max="20" data-val="1" id="h-cuartos"><button type="button" aria-label="Una habitación menos">−</button><output aria-live="polite">1</output><button type="button" aria-label="Una habitación más">+</button></div></div>
+            <div class="paso"><span class="lbl">Adultos</span><div class="contador" data-min="1" data-max="40" data-val="2" id="h-adultos"><button type="button" aria-label="Un adulto menos">−</button><output aria-live="polite">2</output><button type="button" aria-label="Un adulto más">+</button></div></div>
+            <div class="paso"><span class="lbl">Niños</span><div class="contador" data-min="0" data-max="20" data-val="0" id="h-ninos"><button type="button" aria-label="Un niño menos">−</button><output aria-live="polite">0</output><button type="button" aria-label="Un niño más">+</button></div></div>
+          </div>
+          <div class="paso"><span class="lbl" id="l-hx">Agrega a tu estancia <small>Puedes elegir varios</small></span>
+            <div class="opciones" id="h-extras" role="group" aria-labelledby="l-hx"></div>
+          </div>
+        </div>
+        <div class="final">
+          <p class="resumen-t">Tu mensaje</p>
+          <div class="resumen" aria-live="polite"></div>
+          <a class="btn wa enviar" href="https://wa.me/527971117342" target="_blank" rel="noopener">Pedir disponibilidad por WhatsApp</a>
+          <p class="nota">Los precios cambian según la temporada; te los confirmamos por WhatsApp.</p>
+        </div>
+      </div>
+
+      <div class="panel" id="p-evento" role="tabpanel" aria-labelledby="tab-evento" data-tipo="evento" hidden>
         <div>
           <div class="paso"><span class="lbl" id="l-ev">¿Qué vas a celebrar?</span>
             <div class="opciones" id="op-evento" role="group" aria-labelledby="l-ev">
@@ -526,13 +607,13 @@ html.mov .mosaico.ver figure img{transform:none}
             </div>
           </div>
           <div class="paso"><span class="lbl">Habitaciones para invitados <small>Hotel Casa Amelia</small></span>
-            <div class="contador"><button type="button" id="menos" aria-label="Quitar una habitación">−</button><output id="hab" aria-live="polite">0</output><button type="button" id="mas" aria-label="Agregar una habitación">+</button></div>
+            <div class="contador" data-min="0" data-max="30" data-val="0" id="e-hab"><button type="button" aria-label="Quitar una habitación">−</button><output aria-live="polite">0</output><button type="button" aria-label="Agregar una habitación">+</button></div>
           </div>
         </div>
         <div class="final">
           <p class="resumen-t">Tu mensaje</p>
-          <div class="resumen" id="resumen" aria-live="polite"></div>
-          <a class="btn wa" id="enviar" href="https://wa.me/527971117342" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+          <div class="resumen" aria-live="polite"></div>
+          <a class="btn wa enviar" href="https://wa.me/527971117342" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
           <p class="nota">Se abre WhatsApp con el mensaje listo; tú decides si lo mandas.</p>
         </div>
       </div>
@@ -570,7 +651,8 @@ html.mov .mosaico.ver figure img{transform:none}
       <details><summary>¿Los invitados se pueden quedar a dormir?</summary><p>Sí. El Hotel Casa Amelia está en el mismo lugar que el salón y el restaurante. Pide precio para invitados al cotizar tu evento.</p></details>
       <details><summary>¿A qué hora es el buffet?</summary><p>Desayuno buffet los sábados y domingos de 9:00 a 12:00, y buffet de guisados de 12:00 a 18:00 en el Restaurante La Escondida.</p></details>
       <details><summary>¿Cómo aparto una fecha?</summary><p>Escríbenos por WhatsApp al 797 111 7342 con el tipo de evento, la fecha y el número de invitados. Te mandamos paquetes y condiciones para apartar.</p></details>
-      <details><summary>¿Cuánto cuesta el desayuno?</summary><p>Los desayunos en el Restaurante La Escondida son desde $85.</p></details>
+      <details><summary>¿Cuánto cuesta el desayuno?</summary><p>Los desayunos del menú en el Restaurante La Escondida son desde $85. El desayuno buffet es sábados y domingos.</p></details>
+      <details><summary>¿Tienen promoción de cumpleaños?</summary><p>Sí: en el Restaurante La Escondida el festejado no paga si vienen 5 personas o más. Pregunta las condiciones al reservar por WhatsApp.</p></details>
       <details><summary>¿Hay estacionamiento y área para niños?</summary><p>Sí. Hay estacionamiento amplio, áreas verdes y área de juegos infantiles.</p></details>
       <details><summary>¿Dónde están?</summary><p>En Zacatlán de las Manzanas, Puebla: Carretera Federal km 72.3 (Libramiento), 200 m adelante de la Casa de Justicia.</p></details>
     </div>
@@ -677,30 +759,84 @@ html.mov .mosaico.ver figure img{transform:none}
   });
   document.getElementById('estado').textContent=abierto?'Ahora es horario de buffet.':(x>=18?'El buffet de hoy ya terminó.':(x<9&&finde?'El desayuno buffet empieza a las 9:00.':(x<12?(finde?'':'Hoy no hay desayuno buffet: es sábados y domingos. ')+'Los guisados empiezan a las 12:00.':'')));
 
-  // Cotizador
-  const grupo=(id,multi)=>{const bs=document.querySelectorAll('#'+id+' button');bs.forEach(b=>b.addEventListener('click',()=>{
+  // Reservas y cotizaciones por WhatsApp
+  // Para cambiar lo que el hotel ofrece, edita esta lista:
+  const EXTRAS_HOTEL=['Desayuno','Comida','Cena','Tour por Zacatlán','Decoración para una ocasión especial'];
+  const meses=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  const fmt=d=>{if(!d)return 'por definir';const [y,m,dd]=d.split('-').map(Number);const f=new Date(y,m-1,dd);return dias[f.getDay()]+' '+dd+' de '+meses[m-1]};
+  const hoy=new Date(); const iso=f=>new Date(f.getTime()-f.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  document.querySelectorAll('input[type=date]').forEach(i=>i.min=iso(hoy));
+  const sel=id=>[...document.querySelectorAll('#'+id+' button')].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent);
+  const grupo=(id,multi,fn)=>{const bs=document.querySelectorAll('#'+id+' button');bs.forEach(b=>b.addEventListener('click',()=>{
     if(multi)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');
     else bs.forEach(o=>o.setAttribute('aria-pressed',String(o===b)));
-    pinta()}))};
-  const sel=id=>[...document.querySelectorAll('#'+id+' button')].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent);
-  const inv=document.getElementById('invitados'), out=document.getElementById('inv-out'), fecha=document.getElementById('fecha');
-  let hab=0;
-  fecha.min=new Date().toISOString().slice(0,10);
-  const meses=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-  const fmt=d=>{if(!d)return 'por definir';const p=d.split('-');return (+p[2])+' de '+meses[+p[1]-1]+' de '+p[0]};
-  function pinta(){
+    fn()}))};
+  const cont={};
+  const contador=(id,fn)=>{const c=document.getElementById(id),o=c.querySelector('output'),[menos,mas]=c.querySelectorAll('button');
+    const mn=+c.dataset.min,mx=+c.dataset.max;cont[id]=+c.dataset.val;
+    const pon=v=>{cont[id]=Math.max(mn,Math.min(mx,v));o.textContent=cont[id];fn()};
+    menos.addEventListener('click',()=>pon(cont[id]-1));mas.addEventListener('click',()=>pon(cont[id]+1));c._pon=pon};
+  const salida=(panel,titulo,txt)=>{const p=document.getElementById(panel);p.querySelector('.resumen').textContent=txt;p.querySelector('.enviar').href=wa(titulo+'\n'+txt)};
+
+  // Mesa
+  const mh=document.getElementById('m-hora');
+  for(let h=9;h<18;h+=.5){const t=Math.floor(h)+':'+(h%1?'30':'00');mh.insertAdjacentHTML('beforeend','<option>'+t+'</option>')}
+  mh.value='14:00';
+  const mf=document.getElementById('m-fecha'),mn=document.getElementById('m-nombre'),promo=document.getElementById('m-promo');
+  const pintaMesa=()=>{
+    const oc=sel('m-ocasion')[0],n=cont['m-personas'];
+    let extra='';
+    if(oc==='Cumpleaños'){
+      promo.hidden=false;
+      promo.innerHTML=n>=5?'<b>¡El festejado no paga!</b>Con '+n+' personas aplica la promoción de cumpleaños. Te confirmamos condiciones por WhatsApp.':'<b>El festejado no paga</b>Con 5 personas o más aplica la promoción. Te faltan '+(5-n)+'.';
+      if(n>=5)extra='\nVenimos a festejar un cumpleaños y queremos la promoción del festejado.';
+    }else promo.hidden=true;
+    let nota='';
+    if(mf.value){const [y,m,d]=mf.value.split('-').map(Number);const dw=new Date(y,m-1,d).getDay();const hh=parseFloat(mh.value);if((dw===0||dw===6)&&hh<12)nota='\n(Es horario de desayuno buffet.)'}
+    salida('p-mesa','Quiero reservar mesa en el Restaurante La Escondida.','Día: '+fmt(mf.value)+'\nHora: '+mh.value+'\nPersonas: '+n+(oc&&oc!=='No'?'\nOcasión: '+oc:'')+(mn.value.trim()?'\nA nombre de: '+mn.value.trim():'')+extra+nota);
+  };
+  contador('m-personas',pintaMesa); grupo('m-ocasion',false,pintaMesa);
+  [mf,mh,mn].forEach(el=>el.addEventListener('input',pintaMesa));
+
+  // Hotel
+  const hx=document.getElementById('h-extras');
+  hx.innerHTML=EXTRAS_HOTEL.map(t=>'<button type="button" aria-pressed="false"></button>').join('');
+  [...hx.children].forEach((b,i)=>b.textContent=EXTRAS_HOTEL[i]);
+  const hl=document.getElementById('h-llega'),hs=document.getElementById('h-sale');
+  const pintaHotel=()=>{
+    if(hl.value){const m=new Date(hl.value);m.setDate(m.getDate()+1);hs.min=iso(m);if(hs.value&&hs.value<=hl.value)hs.value=''}
+    let noches='';
+    if(hl.value&&hs.value){const n=Math.round((new Date(hs.value)-new Date(hl.value))/864e5);noches=' ('+n+(n===1?' noche':' noches')+')'}
+    const ex=sel('h-extras'),k=cont['h-ninos'];
+    salida('p-hotel','Quiero reservar en el Hotel Casa Amelia.','Llegada: '+fmt(hl.value)+'\nSalida: '+fmt(hs.value)+noches+'\nHabitación: '+(sel('h-tipo')[0]||'por definir')+' x '+cont['h-cuartos']+'\nPersonas: '+cont['h-adultos']+(cont['h-adultos']===1?' adulto':' adultos')+(k?', '+k+(k===1?' niño':' niños'):'')+'\nMe interesa agregar: '+(ex.length?ex.join(', '):'solo hospedaje')+'\n¿Qué disponibilidad y precio tienen?');
+  };
+  ['h-cuartos','h-adultos','h-ninos'].forEach(id=>contador(id,pintaHotel));
+  grupo('h-tipo',false,pintaHotel); grupo('h-extras',true,pintaHotel);
+  [hl,hs].forEach(el=>el.addEventListener('input',pintaHotel));
+
+  // Evento
+  const inv=document.getElementById('invitados'),out=document.getElementById('inv-out'),fecha=document.getElementById('fecha');
+  const pintaEvento=()=>{
     out.textContent=inv.value;
-    document.getElementById('hab').textContent=hab;
-    const ex=sel('op-extra');
-    const r='Evento: '+(sel('op-evento')[0]||'Por definir')+'\nInvitados: '+inv.value+'\nFecha: '+fmt(fecha.value)+'\nMe interesa: '+(ex.length?ex.join(', '):'solo el salón')+'\nHabitaciones: '+(hab?hab+' en Hotel Casa Amelia':'ninguna');
-    document.getElementById('resumen').textContent=r;
-    document.getElementById('enviar').href=wa('Quiero cotizar un evento.\n'+r);
-  }
-  grupo('op-evento',false); grupo('op-extra',true);
-  inv.addEventListener('input',pinta); fecha.addEventListener('change',pinta);
-  document.getElementById('mas').addEventListener('click',()=>{if(hab<30){hab++;pinta()}});
-  document.getElementById('menos').addEventListener('click',()=>{if(hab>0){hab--;pinta()}});
-  pinta();
+    const ex=sel('op-extra'),hab=cont['e-hab'];
+    salida('p-evento','Quiero cotizar un evento en el Salón Bella Vista.','Evento: '+(sel('op-evento')[0]||'por definir')+'\nInvitados: '+inv.value+'\nFecha: '+fmt(fecha.value)+'\nMe interesa: '+(ex.length?ex.join(', '):'solo el salón')+'\nHabitaciones: '+(hab?hab+' en Hotel Casa Amelia':'ninguna'));
+  };
+  contador('e-hab',pintaEvento); grupo('op-evento',false,pintaEvento); grupo('op-extra',true,pintaEvento);
+  inv.addEventListener('input',pintaEvento); fecha.addEventListener('input',pintaEvento);
+  pintaMesa(); pintaHotel(); pintaEvento();
+
+  // Pestañas
+  const tabs=[...document.querySelectorAll('.pestanas [role=tab]')];
+  const abre=(id,foco)=>{tabs.forEach(t=>{const on=t.id==='tab-'+id;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;if(on&&foco)t.focus()})};
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>abre(t.id.slice(4)));
+    t.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const j=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;abre(tabs[j].id.slice(4),true)})});
+  document.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',e=>{
+    abre(a.dataset.tab);
+    if(a.dataset.cumple){document.querySelectorAll('#m-ocasion button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent==='Cumpleaños')));if(cont['m-personas']<5)document.getElementById('m-personas')._pon(5);pintaMesa()}
+  }));
+  const deHash={'#reservar-mesa':'mesa','#reservar-hotel':'hotel','#cotizar-evento':'evento'};
+  if(deHash[location.hash]){abre(deHash[location.hash]);document.getElementById('reservar').scrollIntoView()}
 }
 </script>
 </body>
