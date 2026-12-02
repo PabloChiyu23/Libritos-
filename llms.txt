@@ -51,5 +51,6 @@
 - Reservas de mesa, habitación (con desayuno, comida, cena o tours) y eventos por WhatsApp desde la página.
 - Dirección: Carretera Federal km 72.3 (Libramiento), 200 m adelante de la Casa de Justicia, Zacatlán, Puebla.
 - WhatsApp y teléfono: +52 797 111 7342
+- Teléfono: +52 797 103 1591
 - Precios y paquetes: por confirmar (página de muestra).
 - Página: https://libritos-two.vercel.app/bellavista
