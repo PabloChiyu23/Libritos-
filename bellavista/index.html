@@ -6,16 +6,16 @@
 <title>Grupo Bella Vista · Salón de eventos, restaurante y hotel en Zacatlán, Puebla</title>
 <meta name="description" content="Grupo Bella Vista en Zacatlán de las Manzanas, Puebla: Salón Bella Vista para bodas, XV años y eventos de hasta 350 personas, Restaurante La Escondida con buffet de desayuno y guisados, y Hotel Casa Amelia con vista al valle. WhatsApp 797 111 7342 y teléfono 797 103 1591.">
 <meta name="theme-color" content="#1c2740">
-<link rel="canonical" href="https://libritos-two.vercel.app/bellavista">
+<link rel="canonical" href="https://www.grupobellavistazacatlan.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Grupo Bella Vista · Zacatlán de las Manzanas">
 <meta property="og:description" content="Celebra, come y quédate frente a la mejor vista de Zacatlán: salón para 350 personas, buffet y Hotel Casa Amelia.">
-<meta property="og:image" content="https://libritos-two.vercel.app/bellavista/img/compartir.jpg">
+<meta property="og:image" content="https://www.grupobellavistazacatlan.com/img/compartir.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Atardecer sobre Zacatlán desde Grupo Bella Vista">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:url" content="https://libritos-two.vercel.app/bellavista">
+<meta property="og:url" content="https://www.grupobellavistazacatlan.com/">
 <link rel="icon" href="img/logo.webp">
 <link rel="apple-touch-icon" href="img/icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,23 +27,31 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://libritos-two.vercel.app/bellavista#grupo",
+      "@id": "https://www.grupobellavistazacatlan.com#grupo",
       "name": "Grupo Bella Vista",
       "slogan": "La mejor vista",
       "description": "Grupo de hospitalidad en Zacatlán de las Manzanas, Puebla, con salón de eventos, restaurante y hotel en el mismo lugar, con vista al valle y a la sierra.",
-      "url": "https://libritos-two.vercel.app/bellavista",
-      "logo": "https://libritos-two.vercel.app/bellavista/img/logo.webp",
+      "url": "https://www.grupobellavistazacatlan.com",
+      "logo": "https://www.grupobellavistazacatlan.com/img/logo.webp",
       "telephone": "+52 797 111 7342",
-      "address": {"@id": "https://libritos-two.vercel.app/bellavista#direccion"},
+      "address": {
+        "@id": "https://www.grupobellavistazacatlan.com#direccion"
+      },
       "subOrganization": [
-        {"@id": "https://libritos-two.vercel.app/bellavista#salon"},
-        {"@id": "https://libritos-two.vercel.app/bellavista#restaurante"},
-        {"@id": "https://libritos-two.vercel.app/bellavista#hotel"}
+        {
+          "@id": "https://www.grupobellavistazacatlan.com#salon"
+        },
+        {
+          "@id": "https://www.grupobellavistazacatlan.com#restaurante"
+        },
+        {
+          "@id": "https://www.grupobellavistazacatlan.com#hotel"
+        }
       ]
     },
     {
       "@type": "PostalAddress",
-      "@id": "https://libritos-two.vercel.app/bellavista#direccion",
+      "@id": "https://www.grupobellavistazacatlan.com#direccion",
       "streetAddress": "Carretera Federal km 72.3 (Libramiento), 200 m adelante de la Casa de Justicia",
       "addressLocality": "Zacatlán",
       "addressRegion": "Puebla",
@@ -51,49 +59,216 @@
     },
     {
       "@type": "EventVenue",
-      "@id": "https://libritos-two.vercel.app/bellavista#salon",
+      "@id": "https://www.grupobellavistazacatlan.com#salon",
       "name": "Salón Bella Vista",
       "description": "Salón de eventos para bodas, XV años, cumpleaños, posadas y eventos empresariales. Capacidad para 350 personas, ventanales al valle, cabina de DJ, barra y paquetes con banquete incluido.",
       "maximumAttendeeCapacity": 350,
-      "image": "https://libritos-two.vercel.app/bellavista/img/salon-montado.webp",
+      "image": "https://www.grupobellavistazacatlan.com/img/salon-montado.webp",
       "telephone": "+52 797 111 7342",
-      "address": {"@id": "https://libritos-two.vercel.app/bellavista#direccion"},
-      "parentOrganization": {"@id": "https://libritos-two.vercel.app/bellavista#grupo"},
-      "url": "https://libritos-two.vercel.app/bellavista#salon"
+      "address": {
+        "@id": "https://www.grupobellavistazacatlan.com#direccion"
+      },
+      "parentOrganization": {
+        "@id": "https://www.grupobellavistazacatlan.com#grupo"
+      },
+      "url": "https://www.grupobellavistazacatlan.com#salon"
     },
     {
       "@type": "Restaurant",
-      "@id": "https://libritos-two.vercel.app/bellavista#restaurante",
+      "@id": "https://www.grupobellavistazacatlan.com#restaurante",
       "name": "Restaurante La Escondida",
       "description": "Restaurante dentro del Hotel Casa Amelia con desayuno buffet los sábados y domingos de 9:00 a 12:00 y buffet de guisados de 12:00 a 18:00, con vista al valle de Zacatlán.",
-      "servesCuisine": ["Mexicana", "Comida casera", "Buffet"],
+      "servesCuisine": [
+        "Mexicana",
+        "Comida casera",
+        "Buffet"
+      ],
       "priceRange": "Desayunos desde $85 MXN",
-      "hasMenu": "https://libritos-two.vercel.app/bellavista#carta",
-      "image": ["https://libritos-two.vercel.app/bellavista/img/buffet-desayuno.webp", "https://libritos-two.vercel.app/bellavista/img/rest-comedor-ancho.webp"],
+      "hasMenu": "https://www.grupobellavistazacatlan.com#carta",
+      "image": [
+        "https://www.grupobellavistazacatlan.com/img/buffet-desayuno.webp",
+        "https://www.grupobellavistazacatlan.com/img/rest-comedor-ancho.webp"
+      ],
       "telephone": "+52 797 111 7342",
-      "address": {"@id": "https://libritos-two.vercel.app/bellavista#direccion"},
-      "parentOrganization": {"@id": "https://libritos-two.vercel.app/bellavista#grupo"},
-      "url": "https://libritos-two.vercel.app/bellavista#restaurante"
+      "address": {
+        "@id": "https://www.grupobellavistazacatlan.com#direccion"
+      },
+      "parentOrganization": {
+        "@id": "https://www.grupobellavistazacatlan.com#grupo"
+      },
+      "url": "https://www.grupobellavistazacatlan.com#restaurante"
     },
     {
       "@type": "Hotel",
-      "@id": "https://libritos-two.vercel.app/bellavista#hotel",
+      "@id": "https://www.grupobellavistazacatlan.com#hotel",
       "name": "Hotel Casa Amelia",
       "description": "Hotel en Zacatlán de las Manzanas con una hermosa vista a Zacatlán: habitaciones sencillas, dobles y triples. En el mismo lugar están el Restaurante La Escondida y el Salón Bella Vista.",
-      "amenityFeature": [{"@type":"LocationFeatureSpecification","name":"Estacionamiento amplio","value":true},{"@type":"LocationFeatureSpecification","name":"WiFi","value":true},{"@type":"LocationFeatureSpecification","name":"TV","value":true},{"@type":"LocationFeatureSpecification","name":"Agua caliente","value":true},{"@type":"LocationFeatureSpecification","name":"Áreas verdes","value":true},{"@type":"LocationFeatureSpecification","name":"Área de juegos infantiles","value":true}],
-      "image": ["https://libritos-two.vercel.app/bellavista/img/hab-vista.webp", "https://libritos-two.vercel.app/bellavista/img/hotel-fachada.webp"],
+      "amenityFeature": [
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Estacionamiento amplio",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "WiFi",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "TV",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Agua caliente",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Áreas verdes",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Área de juegos infantiles",
+          "value": true
+        }
+      ],
+      "image": [
+        "https://www.grupobellavistazacatlan.com/img/hab-vista.webp",
+        "https://www.grupobellavistazacatlan.com/img/hotel-fachada.webp"
+      ],
       "telephone": "+52 797 111 7342",
-      "address": {"@id": "https://libritos-two.vercel.app/bellavista#direccion"},
-      "parentOrganization": {"@id": "https://libritos-two.vercel.app/bellavista#grupo"},
-      "url": "https://libritos-two.vercel.app/bellavista#hotel"
+      "address": {
+        "@id": "https://www.grupobellavistazacatlan.com#direccion"
+      },
+      "parentOrganization": {
+        "@id": "https://www.grupobellavistazacatlan.com#grupo"
+      },
+      "url": "https://www.grupobellavistazacatlan.com#hotel"
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "¿Cuántas personas caben en el Salón Bella Vista?", "acceptedAnswer": {"@type": "Answer", "text": "Hasta 350 personas. Hay paquetes con banquete incluido para bodas, XV años, cumpleaños, posadas y eventos empresariales."}},
-        {"@type": "Question", "name": "¿A qué hora es el buffet del Restaurante La Escondida?", "acceptedAnswer": {"@type": "Answer", "text": "Desayuno buffet los sábados y domingos de 9:00 a 12:00, y buffet de guisados de 12:00 a 18:00."}},
-        {"@type": "Question", "name": "¿Los invitados de un evento se pueden hospedar ahí mismo?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El Hotel Casa Amelia está en el mismo lugar que el salón y el restaurante."}},
-        {"@type": "Question", "name": "¿Dónde está Grupo Bella Vista?", "acceptedAnswer": {"@type": "Answer", "text": "En Zacatlán de las Manzanas, Puebla: Carretera Federal km 72.3 (Libramiento), 200 m adelante de la Casa de Justicia."}}
+        {
+          "@type": "Question",
+          "name": "¿Cuántas personas caben en el Salón Bella Vista?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hasta 350 personas. Hay paquetes con banquete incluido para bodas, XV años, cumpleaños, posadas y eventos empresariales."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿A qué hora es el buffet del Restaurante La Escondida?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Desayuno buffet los sábados y domingos de 9:00 a 12:00, y buffet de guisados de 12:00 a 18:00."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Los invitados de un evento se pueden hospedar ahí mismo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. El Hotel Casa Amelia está en el mismo lugar que el salón y el restaurante."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Dónde está Grupo Bella Vista?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En Zacatlán de las Manzanas, Puebla: Carretera Federal km 72.3 (Libramiento), 200 m adelante de la Casa de Justicia."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Event",
+      "@id": "https://www.grupobellavistazacatlan.com#cena-24",
+      "name": "Cena de Navidad 2026 en el Salón Bella Vista, Zacatlán",
+      "description": "Cena con música en vivo con DJ en el Salón Bella Vista, Zacatlán. Incluye copa de sidra de Zacatlán o clericot y servicio de salón.",
+      "startDate": "2026-12-24",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+        "@id": "https://www.grupobellavistazacatlan.com#salon"
+      },
+      "organizer": {
+        "@id": "https://www.grupobellavistazacatlan.com#grupo"
+      },
+      "image": "https://www.grupobellavistazacatlan.com/img/compartir.jpg",
+      "url": "https://www.grupobellavistazacatlan.com/#diciembre",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Menú 1 adulto",
+          "price": "640",
+          "priceCurrency": "MXN",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.grupobellavistazacatlan.com/#diciembre"
+        },
+        {
+          "@type": "Offer",
+          "name": "Menú 2 adulto",
+          "price": "630",
+          "priceCurrency": "MXN",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.grupobellavistazacatlan.com/#diciembre"
+        },
+        {
+          "@type": "Offer",
+          "name": "Menú infantil",
+          "price": "618",
+          "priceCurrency": "MXN",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.grupobellavistazacatlan.com/#diciembre"
+        }
+      ]
+    },
+    {
+      "@type": "Event",
+      "@id": "https://www.grupobellavistazacatlan.com#cena-31",
+      "name": "Cena de Año Nuevo 2026 en el Salón Bella Vista, Zacatlán",
+      "description": "Cena con música en vivo con DJ en el Salón Bella Vista, Zacatlán. Incluye copa de sidra de Zacatlán o clericot y servicio de salón.",
+      "startDate": "2026-12-31",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+        "@id": "https://www.grupobellavistazacatlan.com#salon"
+      },
+      "organizer": {
+        "@id": "https://www.grupobellavistazacatlan.com#grupo"
+      },
+      "image": "https://www.grupobellavistazacatlan.com/img/compartir.jpg",
+      "url": "https://www.grupobellavistazacatlan.com/#diciembre",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Menú 1 adulto",
+          "price": "620",
+          "priceCurrency": "MXN",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.grupobellavistazacatlan.com/#diciembre"
+        },
+        {
+          "@type": "Offer",
+          "name": "Menú 2 adulto",
+          "price": "660",
+          "priceCurrency": "MXN",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.grupobellavistazacatlan.com/#diciembre"
+        },
+        {
+          "@type": "Offer",
+          "name": "Menú infantil",
+          "price": "550",
+          "priceCurrency": "MXN",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.grupobellavistazacatlan.com/#diciembre"
+        }
       ]
     }
   ]
@@ -932,5 +1107,6 @@ html.mov .mosaico.ver figure img{transform:none}
   if(deHash[location.hash]){abre(deHash[location.hash]);document.getElementById('reservar').scrollIntoView()}
 }
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
