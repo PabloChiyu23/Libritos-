@@ -9,7 +9,16 @@ for k,t in g:
     body={'text':t,'voice':VOICE,'outputFormat':'mp3','language':'es'}
     if MODEL.startswith('openai'):body['instructions']=INS
     req=urllib.request.Request('https://ai-gateway.vercel.sh/v4/ai/speech-model',data=json.dumps(body).encode(),headers={'Authorization':'Bearer '+KEY,'ai-gateway-protocol-version':'0.0.1','ai-speech-model-specification-version':'4','ai-model-id':MODEL,'Content-Type':'application/json'})
-    with urllib.request.urlopen(req,timeout=180) as r:d=json.load(r)
+    if os.path.exists(f'voz/{k}.wav'):
+        w=wave.open(f'voz/{k}.wav');D[k]=round(w.getnframes()/w.getframerate(),3);print(k,D[k],'(ya estaba)',flush=True);continue
+    import time
+    for intento in range(10):
+        try:
+            with urllib.request.urlopen(req,timeout=180) as r:d=json.load(r)
+            break
+        except urllib.error.HTTPError as e:
+            if e.code!=429: raise
+            print(k,'limite por minuto, espero 20 s',flush=True);time.sleep(20)
     open(f'voz/{k}.mp3','wb').write(base64.b64decode(d['audio']))
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'voz/{k}.mp3','-af','silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse','-ac','1','-ar','44100',f'voz/{k}.wav'],check=True)
     w=wave.open(f'voz/{k}.wav');D[k]=round(w.getnframes()/w.getframerate(),3);print(k,D[k],flush=True)
