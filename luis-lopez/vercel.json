@@ -1,0 +1,9 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/img/:file",
+      "destination": "https://cdn.jsdelivr.net/gh/PabloChiyu23/Libritos-@7fd600ab29700ba0eb7ac3d24c4e221403ee44ed/luis-lopez/img/:file"
+    }
+  ]
+}
