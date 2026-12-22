@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fuego Lento · Restaurante de comida mexicana en Puebla</title>
+<meta name="description" content="Fuego Lento, restaurante de comida típica mexicana en San José Xilotzingo, Puebla. Conoce la carta y pide por WhatsApp.">
+<!-- Página de muestra: quitar esta línea cuando Liliana confirme sus datos -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Fuego Lento Restaurante">
+<meta property="og:description" content="Donde el tiempo se convierte en sabor. Mira la carta y elige tu antojo.">
+<meta property="og:image" content="https://fuego-lento-puebla.vercel.app/img/portada.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="img/chile.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Pinyon+Script&family=Playfair+Display+SC:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Fuego Lento Restaurante","description":"Restaurante de comida típica mexicana en San José Xilotzingo, Puebla.","slogan":"Donde el tiempo se convierte en sabor","servesCuisine":"Mexicana","telephone":"+522213590996","url":"https://fuego-lento-puebla.vercel.app/","image":"https://fuego-lento-puebla.vercel.app/img/portada.jpg","address":{"@type":"PostalAddress","streetAddress":"Av. Gavilanes 2231, San José Xilotzingo","addressLocality":"Puebla","addressRegion":"Puebla","addressCountry":"MX"},"sameAs":["https://www.instagram.com/fuego.lento26/"]}
+</script>
+<style>
+:root{color-scheme:dark;--n:#000;--c:#121110;--b:#f6f3ee;--g:#b9b3aa;--r:#d3202f;--l:#3a3734;
+--t:"Playfair Display SC",Georgia,serif;--s:"Pinyon Script","Snell Roundhand",cursive;--p:"Alegreya Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--n);color:var(--b);font:18px/1.5 var(--p);overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:var(--t);font-weight:400;line-height:1.05}
+h2{font-size:clamp(34px,5vw,52px)}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+.w{width:min(1160px,100% - 40px);margin-inline:auto}
+.aviso{background:var(--b);color:#111;font-size:15px;text-align:center;padding:7px 16px}
+header{position:sticky;top:0;z-index:20;background:#000e;border-bottom:1px solid var(--l)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:62px}
+.marca{font:400 23px/1 var(--t);text-decoration:none;display:flex;align-items:center;gap:9px}
+.marca svg{width:30px;height:38px}
+nav{display:flex;gap:26px}nav a{text-decoration:none;padding:10px 0}nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
+
+/* Portada: el reloj es el menú */
+.hero{position:relative;padding:14px 0 44px;overflow:hidden}
+.hero .w{display:grid;gap:8px;justify-items:center;text-align:center}
+.hero h1{font-size:clamp(40px,12.4vw,60px);white-space:nowrap}h1 i{font-style:italic}
+.lema{font-size:19px;font-style:italic;color:var(--g)}
+.reloj{position:relative;width:min(82vw,400px);aspect-ratio:1;margin-top:clamp(80px,24vw,120px)}
+.reloj>svg{position:absolute;overflow:visible;inset:0;width:100%;height:100%;pointer-events:none}
+.foto{position:absolute;inset:18%;border-radius:50%;overflow:hidden;background:#000;padding:0;box-shadow:0 0 0 2px var(--b)}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity .5s,transform 1.4s}
+.foto img.on{opacity:1;transform:none}
+.h{position:absolute;width:46px;height:46px;margin:-23px;border-radius:50%;font:400 19px/46px var(--t);padding:0;text-align:center;transition:background .3s}
+.h:hover{background:#2b2826}.h[aria-pressed=true]{background:var(--r);color:#fff}
+.llama path{transform-box:fill-box;transform-origin:50% 100%;animation:f 2.6s ease-in-out infinite alternate}
+.llama path:nth-child(2){animation-duration:1.9s}.llama path:nth-child(3){animation-duration:2.2s}
+@keyframes f{from{transform:scale(1) skewX(0)}to{transform:scale(.95,1.07) skewX(-2.5deg)}}
+.plato{min-height:118px;margin-top:20px}
+.plato b{display:block;font:400 clamp(42px,11vw,60px)/1.05 var(--s)}
+.plato span{color:var(--g)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:8px 26px;border-radius:4px;background:var(--r);color:#fff;font-weight:700;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.96)}.btn.o{background:none;box-shadow:inset 0 0 0 1.5px var(--b);color:var(--b)}
+.fila{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+.mantel{height:72px;background:
+ repeating-linear-gradient(90deg,#0009 0 24px,#0000 24px 48px),
+ repeating-linear-gradient(0deg,#0009 0 24px,#0000 24px 48px),#efece6}
+
+.carta{padding:64px 0}
+.tit{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 30px;margin-bottom:30px}
+.tit p{color:var(--g);max-width:40ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.d{background:var(--c);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.d img{width:100%;aspect-ratio:1;object-fit:cover}
+.d div{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1;gap:2px}
+.d h3{font:700 18px/1.2 var(--p)}
+.d small{font-size:15px;color:var(--g);margin-top:auto;padding-top:4px}
+.mas{position:absolute;top:10px;right:10px;width:48px;height:48px;border-radius:50%;background:var(--b);color:#111;font:400 30px/46px var(--p);padding:0;transition:transform .2s,background .2s}
+.mas[aria-pressed=true]{background:var(--r);color:#fff;transform:rotate(45deg)}
+.d.gran{grid-column:1/-1}.d.gran img{aspect-ratio:16/11;object-position:50% 48%}
+.d.gran h3{font:400 40px/1.05 var(--s)}
+
+.falta{background:none;border:2px dashed var(--l)}.falta div{justify-content:center;text-align:center;flex:1}.falta h3{font:400 24px/1.15 var(--t)}.falta small{margin:0}
+
+.promos{background:var(--r);color:#fff;padding:60px 0 68px}
+.promos .tit p{color:#fff}
+.cup{display:grid;gap:18px}
+.cup article{background:var(--b);color:#141210;padding:26px 24px;border-radius:6px;min-height:200px;display:flex;flex-direction:column;gap:6px;
+ -webkit-mask:radial-gradient(circle 13px at 0 50%,#0000 98%,#000) 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 98%,#000) 100%/51% 100% no-repeat;
+ mask:radial-gradient(circle 13px at 0 50%,#0000 98%,#000) 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 98%,#000) 100%/51% 100% no-repeat}
+.cup h3{font:400 28px/1.1 var(--t)}.cup small{font-size:16px;margin-top:auto;color:#55504a}
+.cup .v{background:none;color:#fff;-webkit-mask:none;mask:none;border:2px dashed #fff}.cup .v small{color:#fff}
+
+.casa{padding:64px 0}
+.casa .w{display:grid;gap:30px}
+.casa img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+dl{margin:22px 0 26px;display:grid}
+dl div{padding:14px 0;border-bottom:1px solid var(--l)}dt{color:var(--g);font-size:16px}dd{margin:0;font-size:20px}
+dd em{display:block;font-size:15px;color:var(--g)}
+footer{border-top:1px solid var(--l);padding:28px 0;color:var(--g);font-size:16px;text-align:center}
+
+.barra{position:fixed;inset:auto 0 0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#000 45%);display:flex;justify-content:center}
+.barra .btn{width:min(520px,100%);background:#1fa855;color:#fff;font-size:19px;box-shadow:0 6px 24px #000}
+.barra svg{width:24px;height:24px;flex:none}
+
+@media(max-width:599px){nav{display:none}}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.d.gran{grid-column:span 2;grid-row:span 2}.d.gran img{flex:1;aspect-ratio:auto;height:0;min-height:300px}.d.gran div{flex:none}
+.cup{grid-template-columns:repeat(3,1fr)}.casa .w{grid-template-columns:1fr 1fr;align-items:center;gap:56px}.casa img{aspect-ratio:1}}
+@media(min-width:960px){
+.hero{padding:34px 0 60px}
+.hero .w{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto auto 1fr;justify-items:start;text-align:left;column-gap:60px}
+.hero h1{font-size:clamp(56px,5.6vw,72px);grid-area:2/1}.lema{grid-area:3/1;font-size:24px}
+.plato{grid-area:4/1;margin-top:26px;width:100%}.hero .fila{grid-area:5/1;align-self:start;margin-top:14px}
+.reloj{grid-area:1/2/6/3;width:min(480px,40vw);margin-top:140px;justify-self:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<p class="aviso">Muestra: faltan precios, promociones y horario.</p>
+<header><div class="w">
+<a class="marca" href="#inicio" aria-label="Fuego Lento, inicio"><svg viewBox="0 0 60 76" fill="none" stroke="currentColor"><circle cx="30" cy="50" r="22" stroke-width="5"/><path d="M30 50V36M30 50l9 6" stroke-width="3"/><path d="M31 0c8 9 5 14 2 18 6-1 8-5 8-9 7 9 4 17-6 22-3 2-7 2-10 0-8-3-12-10-7-19 1 5 3 6 6 7-2-7 5-10 7-19z" fill="currentColor" stroke="none"/></svg>Fuego <i>Lento</i></a>
+<nav><a href="#carta">Carta</a><a href="#promos">Promociones</a><a href="#visita">Visítanos</a></nav>
+</div></header>
+
+<main>
+<section class="hero" id="inicio"><div class="w">
+<h1>Fuego <i>Lento</i></h1>
+<p class="lema">Donde el tiempo se convierte en sabor</p>
+<div class="reloj" id="reloj">
+ <svg viewBox="0 0 400 400" fill="none" stroke="#f6f3ee" aria-hidden="true">
+  <g stroke-width="4"><path d="M-900-34H300"/><path d="M-60 190C-50 60 20-26 150-30" stroke-width="3"/><circle cx="-34" cy="4" r="30" stroke-width="3"/><path d="M-70-60V330" stroke-width="6"/></g>
+  <circle cx="200" cy="200" r="196" stroke-width="9" fill="#000"/><circle cx="200" cy="200" r="184" stroke-width="1.5"/>
+  <path d="M-3 178h-12v44h12M403 178h12v44h-12" stroke-width="7"/>
+  <g class="llama" fill="#f6f3ee" stroke="#000" stroke-width="3">
+   <path d="M196 26C150 14 122-14 140-62c6 20 14 26 24 28-12-34 28-46 32-92 34 34 22 62 8 84 20-4 28-20 26-38 34 36 22 82-34 106z"/>
+   <path d="M150 16C118 10 100-8 100-36c12 16 26 18 36 34 6 8 10 12 14 18z"/>
+   <path d="M216 18c30-8 42-26 34-58 28 28 24 58-34 58z"/>
+  </g>
+  <g id="mano" style="transform-origin:200px 200px;transition:transform .7s cubic-bezier(.3,1.5,.5,1)"><path d="M200 58l-9 18h18z" fill="#d3202f" stroke="none"/></g>
+ </svg>
+ <button class="foto" id="foto" aria-label="Agregar este platillo a mi antojo"></button>
+</div>
+<div class="plato" aria-live="polite"><b id="nom">Chiles en nogada</b><span id="nota">Viernes, sábado y domingo</span></div>
+<div class="fila"><button class="btn" id="add">Se me antoja</button><button class="btn o" id="azar">Sorpréndeme</button></div>
+</div></section>
+
+<div class="mantel" aria-hidden="true"></div>
+
+<section class="carta" id="carta"><div class="w">
+<div class="tit"><h2>La carta</h2><p>Toca el + de lo que se te antoje y mándanos tu lista por WhatsApp.</p></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section class="promos" id="promos"><div class="w">
+<div class="tit"><h2>Promociones</h2><p>Aquí se anuncian las de cada semana.</p></div>
+<div class="cup">
+<article><h3>Chiles en nogada</h3><p>Una tradición poblana, servida en fin de semana.</p><small>Viernes, sábado y domingo</small></article>
+<article class="v"><h3>Tu promoción</h3><p>Este espacio es para la promoción que tú elijas.</p><small>Días por confirmar</small></article>
+<article class="v"><h3>Otra promoción</h3><p>Puede cambiar cada mes, con su precio y sus días.</p><small>Días por confirmar</small></article>
+</div></div></section>
+
+<section class="casa" id="visita"><div class="w">
+<img src="img/azul.webp" alt="La carta de Fuego Lento sobre la mesa, junto a una bebida azul con hielo" loading="lazy" width="720" height="720">
+<div><h2>Te esperamos en la mesa</h2>
+<dl>
+<div><dt>Dirección</dt><dd>Av. Gavilanes 2231, San José Xilotzingo, Puebla<em>Por confirmar</em></dd></div>
+<div><dt>Horario</dt><dd>Por confirmar</dd></div>
+<div><dt>WhatsApp</dt><dd>221 359 0996</dd></div>
+<div><dt>Instagram</dt><dd><a href="https://www.instagram.com/fuego.lento26/">@fuego.lento26</a></dd></div>
+</dl>
+<a class="btn o" href="https://www.google.com/maps/search/?api=1&query=Av.+Gavilanes+2231+San+Jos%C3%A9+Xilotzingo+Puebla">Cómo llegar</a></div>
+</div></section>
+</main>
+<footer><div class="w">Fuego Lento Restaurante. Comida típica mexicana en Puebla.</div></footer>
+
+<div class="barra"><a class="btn" id="wa" href="https://wa.me/522213590996"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.300 14.800l-.4-.2-2.500.6.700-2.400-.3-.4A8 8 0 0 1 12 4zM8.500 7.500c-.8.200-1.500 1-1.500 2.200 0 2.900 4.200 6.800 7.300 6.800 1.500 0 2.500-.9 2.500-2.200 0-.4-2.300-1.500-2.600-1.500-.4 0-.9 1.200-1.300 1.200-.6 0-3-2-3-2.800 0-.4.900-.8.900-1.300 0-.3-.9-2.400-1.300-2.400z"/></svg><span id="wat">Escríbenos por WhatsApp</span></a></div>
+
+<script>
+{
+// Para actualizar el menú: cambia aquí nombre, nota y precio (ej. "$95"). Vacío = por confirmar.
+const M=[
+ ["chile","Chiles en nogada","Viernes, sábado y domingo",""],
+ ["tacos","Tacos de chicharrón prensado","",""],
+ ["tostadas","Tostadas de quesillo","",""],
+ ["tostas","Tostas de jamón","",""],
+ ["chimichangas","Chimichangas","",""],
+ ["boneless","Boneless","",""],
+ ["espagueti","Espagueti","",""],
+ ["sopa","Sopa","",""],
+ ["arroz","Arroz con plátano","",""],
+ ["tisana","Tisanas","",""],
+ ["azul","Bebida azul","",""],
+ ["lila","Bebida lila","",""]];
+const R=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
+const $=i=>document.getElementById(i),sel=new Set(),precio=m=>m[3]||"Precio por confirmar";
+let k=0,giro=0,auto;
+$("grid").innerHTML=M.map((m,i)=>`<article class="d${i?"":" gran"}"><img src="img/${m[0]}.webp" alt="${m[1]}" loading="lazy" width="720" height="720"><button class="mas" data-i="${i}" aria-pressed="false" aria-label="Agregar ${m[1]}">+</button><div><h3>${m[1]}</h3>${m[2]?`<span>${m[2]}</span>`:""}<small>${precio(m)}</small></div></article>`).join("")+`<article class="d falta"><div><h3>¿Qué más hay en tu carta?</h3><small>Aquí van los platillos que falten</small></div></article>`;
+$("foto").innerHTML=M.map((m,i)=>`<img ${i?"data-":""}src="img/${m[0]}.webp" alt=""${i?"":' class="on"'}>`).join("");
+M.forEach((m,i)=>{const b=document.createElement("button"),a=(i+1)*Math.PI/6;b.className="h";b.textContent=R[i];b.setAttribute("aria-label",m[1]);
+ b.style.left=50+40.4*Math.sin(a)+"%";b.style.top=50-40.4*Math.cos(a)+"%";b.onclick=()=>{alto();ver(i)};$("reloj").append(b)});
+const F=$("foto").children,H=document.querySelectorAll(".h");
+function carga(i){const f=F[i];if(f.dataset.src){f.src=f.dataset.src;delete f.dataset.src}}
+function ver(i){giro+=((i-k)%12+12)%12;k=i;carga(i);carga((i+1)%12);
+ $("mano").style.transform=`rotate(${(giro+1)*30}deg)`;
+ [...F].forEach((f,j)=>f.classList.toggle("on",j===i));H.forEach((h,j)=>h.setAttribute("aria-pressed",j===i));
+ $("nom").textContent=M[i][1];$("nota").textContent=M[i][2]||precio(M[i]);pinta()}
+function pinta(){$("add").textContent=sel.has(k)?"Quitar de mi lista":"Se me antoja";
+ document.querySelectorAll(".mas").forEach(b=>{const s=sel.has(+b.dataset.i);b.setAttribute("aria-pressed",s);b.setAttribute("aria-label",(s?"Quitar ":"Agregar ")+M[b.dataset.i][1])});
+ const l=[...sel].map(i=>"• "+M[i][1]);
+ $("wa").href="https://wa.me/522213590996?text="+encodeURIComponent(l.length?"Hola, vengo de la página de Fuego Lento. Se me antoja:\n"+l.join("\n"):"Hola, vengo de la página de Fuego Lento. Quiero más información.");
+ $("wat").textContent=l.length?`Mandar mi antojo (${l.length})`:"Escríbenos por WhatsApp"}
+function toca(i){sel.has(i)?sel.delete(i):sel.add(i);pinta()}
+function alto(){clearInterval(auto)}
+$("add").onclick=$("foto").onclick=()=>{alto();toca(k)};
+$("azar").onclick=()=>{alto();ver((k+1+Math.floor(Math.random()*11))%12)};
+$("grid").onclick=e=>{const b=e.target.closest(".mas");if(b)toca(+b.dataset.i)};
+ver(0);
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&!location.search)auto=setInterval(()=>document.hidden||ver((k+1)%12),3800);
+}
+</script>
+</body></html>
