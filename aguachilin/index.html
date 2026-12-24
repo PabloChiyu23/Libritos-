@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aguachilín · Marisquería Mexicana en Puebla | Aguachiles, ceviches y mariscos</title>
-<meta name="claude:search" content="Página web de una marisquería mexicana con menú completo de aguachiles, ceviches y mariscos. Se elige salsa verde, negra o roja, se agregan platillos a una comanda y se envía por WhatsApp. Estilo ilustrado con talavera azul, azul marino y rojo chile.">
+<meta name="claude:search" content="Página de una marisquería mexicana en Puebla con menú completo de aguachiles, ceviches y mariscos. Al escoger salsa verde, negra o roja cambia el color de toda la página; un plato se arma al bajar y los platillos se juntan en una comanda que se manda por WhatsApp.">
 <meta name="description" content="Aguachilín, marisquería mexicana en Puebla: aguachiles verdes, negros y rojos, ceviches, tostadas de atún, tacos gobernador, tostiaguachiles y menú infantil. Arma tu pedido y mándalo por WhatsApp. ¡Aquí sí pica sabroso!">
 <meta name="theme-color" content="#14213D">
 <link rel="canonical" href="https://aguachilin.vercel.app">
 <meta property="og:title" content="Aguachilín · ¡Aquí sí pica sabroso!">
 <meta property="og:description" content="Marisquería mexicana en Puebla. Aguachiles, ceviches, tostadas de atún y tostiaguachiles. Arma tu comanda y pídela por WhatsApp.">
+<meta property="og:image" content="https://aguachilin.vercel.app/compartir.png">
 <meta property="og:type" content="restaurant">
 <meta property="og:url" content="https://aguachilin.vercel.app">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314213D'/%3E%3Cpath d='M38 10c-2 6 2 8 0 14-4 12-14 22-26 26 14 2 30-6 34-22 2-8-2-12-8-18z' fill='%23E1352B'/%3E%3Cpath d='M40 9c2-3 5-3 6-1' stroke='%237DBE3C' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -26,13 +27,11 @@
   "description": "Marisquería mexicana en Puebla con aguachiles y ceviches en salsa verde, negra o roja, tostadas de carnitas de atún, tacos gobernador, caldos, cocteles, tostiaguachiles, mariscos especiales, cervezas preparadas y menú infantil.",
   "url": "https://aguachilin.vercel.app",
   "image": "https://aguachilin.vercel.app/compartir.png",
-  "telephone": "+52XXXXXXXXXX",
   "servesCuisine": ["Mariscos", "Mexicana", "Sinaloense"],
   "priceRange": "$$",
   "currenciesAccepted": "MXN",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "[CALLE Y NÚMERO]",
     "addressLocality": "Puebla",
     "addressRegion": "Puebla",
     "addressCountry": "MX"
@@ -65,786 +64,521 @@
 }
 </script>
 <style>
-:root{
-  --navy:#14213D; --navy2:#0B1530; --ink:#1B1A2E;
-  --cream:#FBF3E6; --peach:#F7DCC4; --sand:#F1E3CC;
-  --chile:#E1352B; --chile2:#B8241C;
-  --verde:#7DBE3C; --negro:#3B2A20; --rojo:#E1352B;
-  --lima:#DDEB6B; --talavera:#1E4FA8; --terra:#C8663F;
-  --r:8px;
-  --disp:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif; --txt:Archivo,system-ui,sans-serif;
-}
+:root{--navy:#14213D;--ink:#17131a;--cream:#FBF1DF;--paper:#fffaf0;--rojo:#E1352B;--tala:#1E4FA8;
+--deep:#17401f;--hi:#b4e04f;--onhi:#10240f;--salsa:#7DBE3C;
+--disp:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;--txt:Archivo,system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
+[data-salsa=negro]{--deep:#1b110c;--hi:#f2a950;--onhi:#23130a;--salsa:#3d2718}
+[data-salsa=rojo]{--deep:#a3190f;--hi:#ffd84d;--onhi:#4d0c07;--salsa:#dd2f22}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--txt),system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;overflow-x:hidden}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-a{color:inherit}
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-.slab{font-family:var(--disp);font-weight:900,Georgia,serif;font-weight:400;letter-spacing:.2px}
-.script{font-family:var(--disp);font-weight:800,cursive}
-.word i{font-style:normal;color:var(--chile)}
-
-/* ---------- barra ---------- */
-.top{position:sticky;top:0;z-index:40;background:rgba(20,33,61,.94);backdrop-filter:blur(10px);color:#fff}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand b{font-family:var(--disp);font-weight:900;font-size:21px;letter-spacing:.5px;line-height:1}
-.brand small{display:block;font-size:10.5px;letter-spacing:2.6px;text-transform:uppercase;opacity:.7;margin-top:3px}
-.top nav{display:flex;gap:22px;font-weight:600;font-size:15px}
-.top nav a{text-decoration:none;opacity:.85}.top nav a:hover{opacity:1}
-.pill{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:10px 16px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s}
-.pill:active{transform:scale(.96)}
-.pill.wa{background:#25D366;color:#06301a}
-.acc-top{display:flex;gap:8px;align-items:center}
-.pill.menu-btn{background:var(--chile);color:#fff}
-@media(max-width:480px){.wa-txt{display:none}.pill{padding:10px 14px}.brand small{display:none}}
-@media(max-width:820px){.top nav{display:none}.brand small{letter-spacing:1.2px;font-size:9.5px}}
-
-/* ---------- hero ---------- */
-.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding-top:56px;padding-bottom:86px}
-.kicker{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--lima)}
-.kicker:before{content:"";width:22px;height:2px;background:var(--lima)}
-.hero h1{font-family:var(--disp);font-weight:900;font-size:clamp(48px,7vw,92px);line-height:.92;margin:18px 0 18px}
-.hero h1 em{font-style:normal;color:var(--chile);display:inline-block;animation:pica 2.6s ease-in-out infinite}
-@keyframes pica{0%,90%,100%{transform:none}93%{transform:translateX(-3px) rotate(-1.5deg)}96%{transform:translateX(3px) rotate(1.5deg)}}
-.hero p.lead{font-size:19px;max-width:30ch;opacity:.86}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:10px;border-radius:16px;padding:16px 22px;font-weight:800;font-size:17px;text-decoration:none;transition:transform .15s, box-shadow .15s}
-.btn:active{transform:translateY(2px) scale(.98)}
-.btn.chile{background:var(--chile);color:#fff;box-shadow:0 6px 0 var(--chile2)}
-.btn.ghost{border:2px solid rgba(255,255,255,.3);color:#fff}
-.hero .bowlbox{position:relative;aspect-ratio:1;max-width:480px;justify-self:center;width:100%}
-.hero .bowlbox svg.bowl{width:100%;height:100%;animation:gira 60s linear infinite}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+body{font:400 17px/1.5 var(--txt);background:var(--deep);color:var(--ink);overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}img,svg{display:block}
+:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.d{font-family:var(--disp);font-weight:900;line-height:.98;text-transform:uppercase;text-wrap:balance}
+h2{font-size:clamp(58px,10.5vw,150px)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;font:800 22px/1 var(--disp);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;background:var(--hi);color:var(--onhi);position:relative;overflow:hidden;isolation:isolate;transition:color .35s,transform .2s}
+.b:before{content:"";position:absolute;z-index:-1;left:-10%;width:120%;height:220%;top:110%;border-radius:45%;background:var(--paper);transition:top .55s var(--ease)}
+.b:active{transform:scale(.96)}
+@media(hover:hover){.b:hover:before{top:-60%}.b:hover{color:var(--ink)}}
+.b.lin{background:none;color:var(--cream);box-shadow:inset 0 0 0 2px currentColor}
+/* ola que cambia el color de todo */
+#ola{position:fixed;inset:0;z-index:95;pointer-events:none;transform:translateY(125%);visibility:hidden}
+#ola i{position:absolute;inset:0;background:var(--c)}
+#ola svg{position:absolute;left:0;width:200%;height:90px;fill:var(--c)}
+#ola svg:first-child{bottom:calc(100% - 1px)}#ola svg:last-child{top:calc(100% - 1px);transform:scaleY(-1)}
+.onda{position:absolute;left:0;bottom:-1px;width:200%;height:clamp(28px,5vw,70px);z-index:3;pointer-events:none;animation:onda 11s linear infinite}
+@keyframes onda{to{transform:translateX(-50%)}}
+/* barra */
+.top{position:fixed;inset:0 0 auto;z-index:40;color:var(--cream);transition:background .3s,transform .4s var(--ease)}
+.top.s{background:var(--deep)}
+.top .w{display:flex;align-items:center;gap:26px;height:64px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.marca .iso{height:44px;width:auto}.marca .pal{height:20px;width:auto}
+.top .iso path{stroke:currentColor;stroke-width:1.6}.top .iso .ch{stroke:var(--hi)}.iso .ch{fill:var(--hi)}.pal .i{fill:var(--hi)}
+.top nav{display:flex;gap:24px;font-weight:600;font-size:15px}
+.top nav a{text-decoration:none;padding:10px 0;background:linear-gradient(var(--hi),var(--hi)) 0 80%/0 2px no-repeat;transition:background-size .35s}
+.top nav a:hover{background-size:100% 2px}
+.top .b{min-height:44px;font-size:19px;padding:0 18px}
+@media(max-width:860px){.top nav{display:none}}
+/* portada */
+.hero{position:relative;height:100svh;min-height:620px;max-height:1100px;color:var(--cream);overflow:hidden;background:var(--deep)}
+.hero .foto{position:absolute;inset:-4% 0;will-change:transform}
+.hero .foto img{width:100%;height:100%;object-fit:cover;object-position:58% 50%;animation:abre 1.5s var(--ease) both}
+@keyframes abre{from{clip-path:circle(0% at 60% 42%);transform:scale(1.35)}to{clip-path:circle(120% at 60% 42%);transform:none}}
+.hero .som{position:absolute;inset:0;background:linear-gradient(0deg,var(--deep) 4%,color-mix(in srgb,var(--deep) 82%,transparent) 34%,transparent 66%),linear-gradient(180deg,color-mix(in srgb,var(--deep) 85%,transparent),transparent 20%)}
+.hero .w{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(44px,7vh,84px)}
+.hero h1{font-size:clamp(84px,min(17.6vw,30svh),270px);line-height:.86;letter-spacing:-.01em}
+.hero h1 span{display:block;overflow:hidden;padding:.17em .04em .02em 0;margin-top:-.15em}
+.hero h1 b{display:inline-block;font-weight:900;animation:sube .9s var(--ease) both;animation-delay:calc(.35s + var(--n)*.045s)}
+@keyframes sube{from{transform:translateY(110%) rotate(8deg)}}
+.hero h1 .pica b{color:var(--hi)}
+.hero h1 .pica:hover b,.hero h1 .pica.t b{animation:tiembla .4s linear 2;animation-delay:calc(var(--n)*.03s)}
+@keyframes tiembla{25%{transform:translate(-3px,3px) rotate(-4deg)}75%{transform:translate(3px,-3px) rotate(4deg)}}
+.pie{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;margin-top:20px;animation:entra .8s 1s var(--ease) both}
+@keyframes entra{from{opacity:0;transform:translateY(24px)}}
+.pie p{font-size:clamp(17px,1.5vw,20px);max-width:34em}
+.pie .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.sal3{display:flex;gap:8px}
+.sal3 button{display:grid;justify-items:center;gap:14px;width:96px;font:800 20px/1 var(--disp);text-transform:uppercase;letter-spacing:.04em;padding:6px 0}
+.sal3 i{width:66px;height:66px;border-radius:50%;background:var(--cream);position:relative;overflow:hidden;box-shadow:0 0 0 3px var(--cream);transition:transform .4s var(--ease),box-shadow .3s}
+.sal3 i:after{content:"";position:absolute;left:-20%;width:140%;height:140%;top:38%;border-radius:42%;background:var(--c);transition:top .6s var(--ease);animation:gira 6s linear infinite}
+.sal3 button:hover i:after{top:18%}
+.sal3 [aria-pressed=true] i{transform:scale(1.12);box-shadow:0 0 0 3px var(--cream),0 0 0 7px var(--hi)}
+.sal3 [aria-pressed=true] i:after{top:-15%}
+.sal3 [aria-pressed=true]{color:var(--hi)}
 @keyframes gira{to{transform:rotate(360deg)}}
-.sticker{position:absolute;background:var(--lima);color:var(--navy);font-family:var(--disp);font-weight:800;font-size:24px;line-height:1;padding:12px 16px;border-radius:14px;transform:rotate(-8deg);box-shadow:0 6px 0 rgba(0,0,0,.18)}
-.sticker.s1{top:6%;left:-2%}
-.sticker.s2{bottom:8%;right:-2%;background:#fff;transform:rotate(6deg)}
-.tiles{height:34px;background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' fill='%23FBF3E6'/%3E%3Cpath d='M17 3c3 6 8 9 14 14-6 5-11 8-14 14-3-6-8-9-14-14 6-5 11-8 14-14z' fill='%231E4FA8'/%3E%3Ccircle cx='17' cy='17' r='4' fill='%23FBF3E6'/%3E%3Ccircle cx='17' cy='17' r='2' fill='%23E1352B'/%3E%3Cpath d='M0 0h5L0 5zM34 0h-5l5 5zM0 34h5l-5-5zM34 34h-5l5-5z' fill='%231E4FA8'/%3E%3C/svg%3E") repeat-x;background-size:34px 34px}
-.wave{display:block;width:100%;height:46px;margin-top:-1px}
-@media(max-width:820px){
-  .hero .wrap{grid-template-columns:1fr;padding-top:34px;padding-bottom:70px;gap:44px}
-  .hero .bowlbox{max-width:230px;order:-1}
-  .sticker{font-size:20px}
-}
-
-/* ---------- secciones ---------- */
-section{padding:72px 0}
-.h2{font-family:var(--disp);font-weight:900;font-size:clamp(34px,5.4vw,58px);line-height:1;color:var(--navy)}
-.sub{font-size:18px;max-width:52ch;margin-top:12px;color:#4a4760}
-.eyebrow{font-family:var(--disp);font-weight:800;font-size:26px;color:var(--chile);display:block;margin-bottom:4px}
-
-/* ---------- picómetro ---------- */
-.pico{background:var(--peach)}
-.pico .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center;margin-top:34px}
-.pico .plato{position:relative;aspect-ratio:1;max-width:420px;width:100%;justify-self:center}
-.pico .plato svg{width:100%;height:100%}
-#caldo{transition:fill .5s}
-.salsas{display:grid;gap:14px}
-.salsa{display:flex;gap:16px;align-items:center;text-align:left;background:#fff;border-radius:var(--r);padding:18px 20px;border:3px solid transparent;transition:transform .15s,border-color .2s, box-shadow .2s;box-shadow:0 4px 0 rgba(20,33,61,.08)}
-.salsa:hover{transform:translateY(-2px)}
-.salsa .dot{flex:none;width:54px;height:54px;border-radius:50%;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
-.salsa h3{font-family:var(--disp);font-weight:900;font-size:24px;line-height:1}
-.salsa p{font-size:15.5px;color:#55526a;margin-top:4px}
-.salsa[aria-pressed=true]{border-color:var(--navy);box-shadow:0 6px 0 var(--navy)}
-.pico .pedir{margin-top:18px}
-@media(max-width:820px){.pico .grid{grid-template-columns:1fr;gap:20px}.pico .plato{max-width:280px}}
-
-/* ---------- menú ---------- */
-.menu{background:var(--cream)}
-.tabs{position:sticky;top:62px;z-index:30;background:var(--cream);margin:26px -20px 0;padding:12px 20px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+@media(max-width:860px){.pie{grid-template-columns:1fr;gap:16px;margin-top:12px}.hero h1{font-size:min(29vw,21svh)}.pie .sal3{order:-1}.sal3 button{width:82px}.sal3 i{width:50px;height:50px}.pie p{display:none}.pie .cta{margin:0;flex-wrap:nowrap}.pie .cta .b{flex:1;padding:0 12px}}
+/* cinta */
+.cinta{background:var(--hi);color:var(--onhi);overflow:hidden;padding:16px 0;position:relative;z-index:4}
+.cinta div{display:inline-flex;align-items:center;white-space:nowrap;will-change:transform}
+.cinta span{font:900 clamp(30px,4vw,54px)/1 var(--disp);text-transform:uppercase;padding-right:26px;display:inline-flex;align-items:center;gap:26px}
+.cinta svg{height:.95em;width:auto;fill:currentColor}
+/* armado */
+.arma{background:var(--deep);color:var(--cream);height:520vh;position:relative}
+.arma .fijo{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden}
+.arma .w{height:100%;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:20px}
+.arma .plato{width:100%;height:min(88svh,760px);overflow:visible}
+.pasos{position:relative;height:430px}
+.pasos>div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(60px);transition:opacity .35s,transform .7s var(--ease);pointer-events:none}
+.pasos>div.fue{transform:translateY(-60px)}
+.pasos>div.on{opacity:1;transform:none;pointer-events:auto}
+.pasos h2,.pasos h3{font-size:clamp(60px,8vw,124px)}
+.pasos p{font-size:clamp(18px,1.6vw,22px);max-width:26em;margin-top:18px}
+.pasos .b{align-self:flex-start;margin-top:22px}.pasos .sal3{margin-top:22px}
+@media(max-width:860px){.arma .w{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:0;padding-top:78px;padding-bottom:16px}.pasos{height:min(43svh,330px)}.pasos>div{justify-content:flex-start}.pasos h2,.pasos h3{font-size:min(17vw,9.4svh)}.pasos p{margin-top:10px;font-size:17px;line-height:1.4}.pasos .b,.pasos .sal3{margin-top:14px}.arma .plato{height:100%}}
+/* imperdibles */
+.fav{background:var(--cream);padding:clamp(80px,10vw,140px) 0 clamp(70px,8vw,120px);position:relative}
+.cab{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.fl{width:56px;height:56px;border:2px solid var(--ink);font-size:22px;transition:.2s}.fl:hover{background:var(--ink);color:var(--cream)}
+.fls{display:flex;gap:8px;flex:none}@media(max-width:860px){.fls{display:none}}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:36px max(20px,calc((100vw - 1200px)/2)) 10px;scrollbar-width:none;cursor:grab}
+.car::-webkit-scrollbar{display:none}.car.dr{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.fc{flex:0 0 min(78vw,440px);height:min(72svh,580px);position:relative;overflow:hidden;scroll-snap-align:center;color:var(--cream);background:var(--navy)}
+.fc:first-child{flex-basis:min(82vw,640px)}
+.fc img{position:absolute;top:0;left:-14%;width:128%;max-width:none;height:100%;object-fit:cover;will-change:transform;-webkit-user-drag:none}
+.fc:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(12,9,12,.88) 75%)}
+.fc div{position:absolute;inset:auto 22px 20px;z-index:2}
+.fc h3{font-size:clamp(40px,4.4vw,60px)}.fc p{margin:8px 0 14px;max-width:24em}
+.fc .f{position:static;display:flex;align-items:center;justify-content:space-between;gap:12px}.fc .f b{font:900 46px/1 var(--disp);color:var(--hi)}
+.nota{font-size:14px;opacity:.7;margin-top:14px}
+/* carta */
+.carta{background:var(--paper);position:relative;padding:clamp(70px,9vw,120px) 0 clamp(110px,12vw,170px)}
+.carta .cab p{max-width:23em;padding-bottom:8px}
+@media(max-width:860px){.carta .cab{display:block}.carta .cab p{margin-top:14px}}
+.tabs{position:sticky;top:64px;z-index:20;background:var(--paper);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:12px 0;margin:26px 0 10px}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;padding:10px 16px;border-radius:99px;font-weight:700;font-size:15px;background:#fff;border:2px solid #eadcc6;white-space:nowrap}
-.tab[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.cat{scroll-margin-top:130px;padding-top:30px}
-.cat h3{font-family:var(--disp);font-weight:900;font-size:30px;color:var(--navy);display:flex;align-items:center;gap:12px}
-.cat h3 .ico{width:38px;height:38px}
-.cat .nota{color:#6a667e;font-size:15px;margin-top:4px}
-.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin-top:16px}
-.item{background:#fff;border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 3px 0 #eadcc6;position:relative}
-.item .row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.item h4{font-size:19px;font-weight:800;line-height:1.2}
-.item .desc{font-size:14.5px;color:#6a667e;margin-top:3px}
-.item .precio{font-family:var(--disp);font-weight:900;font-size:22px;color:var(--chile);white-space:nowrap}
-.tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:4px 9px;border-radius:99px;background:var(--lima);color:var(--navy);margin-bottom:6px}
-.tag.nuevo{background:var(--talavera);color:#fff}
-.tag.finde{background:var(--terra);color:#fff}
-.item .acc{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.item .acc{flex-wrap:wrap}
-@media(max-width:420px){.chip{padding:6px 9px;font-size:13px}}
-.chip{display:flex;align-items:center;gap:6px;padding:7px 11px;border-radius:99px;border:2px solid #eadcc6;font-size:13.5px;font-weight:700}
-.chip i{width:12px;height:12px;border-radius:50%;display:block}
-.chip[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
-.add{flex:none;margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--navy);color:#fff;border-radius:14px;padding:10px 14px;font-weight:800;font-size:15px;transition:transform .12s}
-.add:active{transform:scale(.92)}
-.add.ok{background:#25a35a}
-.item .pr{display:flex;align-items:center;gap:10px;flex:none}
-.add.mini{padding:0;width:42px;height:42px;justify-content:center;font-size:24px;border-radius:13px}
-.item.simple{padding:16px 16px 16px 18px}.item.simple .row{align-items:center}
-
-/* ---------- tostiaguachiles ---------- */
-.tosti{background:var(--navy);color:#fff;overflow:hidden;position:relative}
-.tosti .grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
-.tosti .h2{color:#fff}
-.tosti .precio{font-family:var(--disp);font-weight:900;font-size:clamp(70px,12vw,140px);color:var(--chile);line-height:1;margin:14px 0 0;text-shadow:0 6px 0 rgba(0,0,0,.25)}
-.tosti .precio small{font-family:var(--disp);font-weight:800;font-size:30px;color:#fff;margin-left:8px}
-.tosti .bolsas{display:flex;justify-content:center;gap:8px}
-.tosti .bolsas svg{width:46%;max-width:230px;animation:flota 4s ease-in-out infinite}
-.tosti .bolsas svg:last-child{animation-delay:-2s}
-@keyframes flota{50%{transform:translateY(-10px) rotate(2deg)}}
-@media(max-width:820px){.tosti .grid{grid-template-columns:1fr}}
-
-/* ---------- diccionario ---------- */
-.dic .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:30px}
-.card{border-radius:var(--r);padding:24px;position:relative;overflow:hidden;min-height:180px}
-.card h3{font-family:var(--disp);font-weight:900;font-size:26px;line-height:1.05;margin-bottom:8px}
-.card p{font-size:16px}
-.c1{grid-column:span 3;background:var(--talavera);color:#fff}
-.c2{grid-column:span 3;background:var(--lima);color:var(--navy)}
-.c3{grid-column:span 2;background:#fff}
-.c4{grid-column:span 2;background:var(--terra);color:#fff}
-.c5{grid-column:span 2;background:var(--navy);color:#fff}
-.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:start;margin-top:10px}
-.vs b{display:block;font-size:18px}
-.vs .x{font-family:var(--disp);font-weight:800;font-size:30px;line-height:1}
-@media(max-width:820px){.dic .bento{grid-template-columns:1fr}.c1,.c2,.c3,.c4,.c5{grid-column:auto}}
-
-/* ---------- chela ---------- */
-.chela{background:var(--sand)}
-.armar{display:grid;grid-template-columns:1fr 1fr auto;gap:18px;margin-top:28px;align-items:stretch}
-.paso{background:#fff;border-radius:var(--r);padding:20px}
-.paso h3{font-weight:800;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:#77738c;margin-bottom:12px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{padding:11px 14px;border-radius:14px;border:2px solid #eadcc6;font-weight:700;font-size:15.5px}
-.opt span{color:var(--chile);margin-left:4px}
-.opt[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.opt[aria-pressed=true] span{color:var(--lima)}
-.vaso{background:var(--navy);color:#fff;border-radius:var(--r);padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:220px;text-align:center}
-.vaso svg{width:92px;height:120px}
-#liq{transition:fill .4s, y .4s, height .4s}
-.vaso .total{font-family:var(--disp);font-weight:900;font-size:34px;color:var(--lima)}
-@media(max-width:820px){.armar{grid-template-columns:1fr}}
-
-/* ---------- peques ---------- */
-.peques{background:#E6F0FA;position:relative}
-.peques .h2{color:var(--talavera)}
-.kids{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
-.kid{background:#fff;border-radius:26px;padding:18px;text-align:center;box-shadow:0 5px 0 #c9dbee}
-.kid .em{font-size:44px;line-height:1.1}
-.kid h4{font-weight:800;font-size:18px;margin-top:8px}
-.kid .precio{font-family:var(--disp);font-weight:900;font-size:22px;color:var(--talavera)}
-.kid .add{margin:10px auto 0;background:var(--talavera)}
-.incluye{margin-top:18px;font-size:16px;background:#fff;border-radius:16px;padding:14px 18px;display:inline-block}
-@media(max-width:820px){.kids{grid-template-columns:1fr 1fr}}
-
-/* ---------- visita ---------- */
-.visita{background:var(--navy);color:#fff}
-.visita .h2{color:#fff}
-.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
-.vcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:22px}
-.vcard h3{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--lima);margin-bottom:8px}
-.vcard p{font-size:18px}
-.porconf{display:inline-block;background:var(--chile);color:#fff;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;letter-spacing:.5px;vertical-align:middle}
-@media(max-width:820px){.vgrid{grid-template-columns:1fr}}
-footer{background:var(--navy2);color:rgba(255,255,255,.65);padding:34px 0 120px;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
-footer .word{font-family:var(--disp);font-weight:900;color:#fff;font-size:20px}
-
-/* ---------- comanda ---------- */
-.barra{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:10px;max-width:560px;margin:0 auto;transform:translateY(140%);transition:transform .35s cubic-bezier(.2,1.3,.5,1)}
-.barra.on{transform:none}
-.barra .ver{flex:1;display:flex;align-items:center;justify-content:space-between;background:var(--chile);color:#fff;border-radius:18px;padding:14px 18px;font-weight:800;font-size:17px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.barra .ver .n{background:#fff;color:var(--chile);border-radius:99px;min-width:28px;height:28px;display:inline-grid;place-items:center;font-size:15px;margin-right:8px}
-.barra .ver.bump{animation:bump .4s}
-@keyframes bump{40%{transform:scale(1.05)}}
-.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:55;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:opacity .2s}
-.fab.hide{opacity:0;pointer-events:none}
-.velo{position:fixed;inset:0;background:rgba(11,21,48,.55);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
-.velo.on{opacity:1;pointer-events:auto}
-.ticket{position:fixed;left:0;right:0;bottom:0;z-index:80;max-width:520px;margin:0 auto;background:#fffdf7;border-radius:24px 24px 0 0;max-height:88vh;overflow:auto;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,1,.4,1);padding:22px 22px calc(22px + env(safe-area-inset-bottom));font-family:var(--txt)}
-.ticket.on{transform:none}
-.ticket:before{content:"";position:absolute;left:0;right:0;top:-1px;height:10px;background:radial-gradient(circle at 10px -2px,transparent 9px,#fffdf7 10px) repeat-x;background-size:20px 10px}
-.ticket .cab{text-align:center;border-bottom:2px dashed #d9cbb2;padding-bottom:14px}
-.ticket .cab b{font-family:var(--disp);font-weight:900;font-size:26px}
-.ticket .cab small{display:block;font-family:var(--disp);font-weight:800;font-size:20px;color:var(--chile)}
-.linea{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px dashed #e6dac6;font-size:16px}
-.linea .nom{flex:1}.linea .nom small{display:block;color:#7b778d;font-size:13.5px}
-.cnt{display:flex;align-items:center;gap:6px}
-.cnt button{width:30px;height:30px;border-radius:10px;background:var(--sand);font-weight:800;font-size:18px}
-.linea .imp{font-weight:800;min-width:56px;text-align:right}
-.tot{display:flex;justify-content:space-between;font-family:var(--disp);font-weight:900;font-size:26px;padding:16px 0 6px}
-.modo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-.modo button{padding:12px;border-radius:14px;border:2px solid #e6dac6;font-weight:700}
-.modo button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
-.ticket input,.ticket textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid #e6dac6;background:#fff;margin-top:8px}
-.ticket .mandar{width:100%;justify-content:center;margin-top:14px;background:#25D366;color:#06301a;box-shadow:0 6px 0 #1a9c4a}
-.ticket .vacio{text-align:center;padding:30px 0;color:#7b778d}
-.cerrar{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;background:var(--sand);font-size:20px;font-weight:800}
-.leyenda{font-size:13px;color:#7b778d;text-align:center;margin-top:10px}
-.toast{position:fixed;top:76px;left:50%;transform:translate(-50%,-30px);opacity:0;background:var(--navy);color:#fff;padding:10px 16px;border-radius:99px;font-weight:700;z-index:90;transition:.3s;pointer-events:none;white-space:nowrap;font-size:15px}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-
-/* ---------- v2: fotos y detalles ---------- */
-.defs{position:absolute;width:0;height:0;overflow:hidden}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hero h1 em{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M2 8c12-6 22 4 34-2s22 4 34-2 22 4 34-2 12 2 14 0' stroke='%23DDEB6B' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") bottom/100% 14px no-repeat;padding-bottom:10px}
-.hfoto{position:relative;justify-self:center;width:100%;max-width:500px}
-.arco{border-radius:260px 260px 28px 28px;overflow:hidden;aspect-ratio:4/5;border:8px solid #FBF3E6;box-shadow:0 0 0 3px var(--talavera),0 30px 60px rgba(0,0,0,.45);background:#22305a}
-.arco img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 6s ease}
-.hfoto:hover .arco img{transform:scale(1.1)}
-.sello{position:absolute;width:132px;height:132px;top:-14px;right:-14px;animation:gira 22s linear infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
-.etiqueta{position:absolute;left:-18px;bottom:34px;background:rgba(251,243,230,.96);color:var(--navy);border-radius:18px;padding:14px 18px;box-shadow:0 14px 30px rgba(0,0,0,.35);transform:rotate(-3deg)}
-.etiqueta small{display:block;font-family:var(--disp);font-weight:800;font-size:19px;color:var(--chile);line-height:1}
-.etiqueta b{display:block;font-family:var(--disp);font-weight:900;font-size:20px;line-height:1.1;margin-top:2px}
-.etiqueta span{font-size:14px;font-weight:600;opacity:.75}
-.hfoto .sticker.s2{top:auto;bottom:-14px;right:10px}
-.hdatos{list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-size:14.5px;opacity:.85}
-.hdatos b{display:block;font-family:var(--disp);font-weight:900;font-size:22px;color:var(--lima);font-weight:400}
-.ticker{background:var(--chile);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;border-top:3px solid #fff;font-family:var(--disp);font-weight:900;font-size:20px;letter-spacing:.5px}
-.cinta{display:inline-flex;animation:cinta 28s linear infinite}
-.cinta span{padding-right:20px}
-@keyframes cinta{to{transform:translateX(-50%)}}
-@media(max-width:820px){.hfoto{max-width:340px}.sello{width:100px;height:100px}.etiqueta{left:-6px;bottom:24px;padding:10px 14px}.etiqueta b{font-size:17px}.ticker{font-size:16px;padding:11px 0}}
-.fav{background:var(--cream);padding-bottom:40px}
-.favhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
-.flechas{display:flex;gap:8px}
-@media(max-width:820px){.flechas{display:none}}
-.fl{width:48px;height:48px;border-radius:50%;border:2px solid var(--navy);font-size:20px;font-weight:800;color:var(--navy);transition:.15s}
-.fl:hover{background:var(--navy);color:#fff}
-.carrusel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 20px 18px;margin:0 -20px;scrollbar-width:none}
-.carrusel::-webkit-scrollbar{display:none}
-.fcard{flex:0 0 300px;scroll-snap-align:start;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 4px 0 #eadcc6,0 18px 40px rgba(20,33,61,.08);transition:transform .25s,box-shadow .25s}
-.fcard:hover{transform:translateY(-6px);box-shadow:0 4px 0 #eadcc6,0 28px 50px rgba(20,33,61,.16)}
-.fimg{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--sand)}
-.fimg img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.fcard:hover .fimg img{transform:scale(1.07)}
-.fimg .tag{position:absolute;top:12px;left:12px;margin:0;box-shadow:0 4px 10px rgba(0,0,0,.2)}
-.fbody{padding:18px 20px 20px}
-.fbody h3{font-family:var(--disp);font-weight:900;font-size:22px;color:var(--navy);line-height:1.1}
-.fbody p{font-size:15px;color:#6a667e;margin:6px 0 14px;min-height:44px}
-.frow{display:flex;align-items:center;justify-content:space-between}
-.frow .precio{font-family:var(--disp);font-weight:900;font-size:24px;color:var(--chile)}
-.frow a.add{text-decoration:none}
-.muestra{font-size:13px;color:#8a8699;margin-top:6px}
-.pasos{background:var(--cream);padding:10px 0 70px}
-.ptres{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:p}
-.ptres li{background:var(--navy);color:#fff;border-radius:24px;padding:24px;position:relative;overflow:hidden}
-.ptres li:after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;border:14px solid rgba(255,255,255,.06)}
-.ptres .num{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--chile);font-family:var(--disp);font-weight:900;font-size:20px;margin-bottom:12px}
-.ptres h3{font-family:var(--disp);font-weight:900;font-size:24px}
-.ptres p{opacity:.8;font-size:15.5px;margin-top:4px}
-.ptres li:nth-child(2) .num{background:var(--verde)}.ptres li:nth-child(3) .num{background:#25D366}
-@media(max-width:820px){.ptres{grid-template-columns:1fr}.ptres li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;padding:18px}.ptres .num{grid-row:span 2;margin:0}}
-.costa{position:relative;color:#fff;padding:120px 0;overflow:hidden;background:var(--navy2)}
-.costa .cfondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.costa:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,21,48,.92) 0%,rgba(11,21,48,.6) 55%,rgba(11,21,48,.2) 100%)}
-.costa .wrap{position:relative;z-index:2}
-.costa .h2{color:#fff;max-width:14ch}
-.costa p{font-size:19px;max-width:44ch;margin:16px 0 26px;opacity:.9}
-@media(max-width:820px){.costa{padding:80px 0}.costa:before{background:linear-gradient(0deg,rgba(11,21,48,.95) 10%,rgba(11,21,48,.55) 100%)}}
-.armar{grid-template-columns:.8fr 1fr 1fr auto}
-.chfoto{border-radius:var(--r);overflow:hidden;min-height:220px;background:var(--navy)}
-.chfoto img{width:100%;height:100%;object-fit:cover;display:block}
-@media(max-width:820px){.armar{grid-template-columns:1fr}.chfoto{aspect-ratio:16/10;min-height:0}}
-.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
-.js .rv.in{opacity:1;transform:none}
-.ptres li.rv:nth-child(2){transition-delay:.1s}.ptres li.rv:nth-child(3){transition-delay:.2s}
-
-/* ---------- v3: tipografía y botones ---------- */
-body{font-family:var(--txt);font-size:16.5px}
-.hero h1{font-size:clamp(60px,9.4vw,124px);line-height:.88;letter-spacing:-.005em}
-.h2{font-size:clamp(44px,6.6vw,78px);line-height:.92}
-.eyebrow{font-family:var(--txt)!important;font-weight:700!important;font-size:15px!important;letter-spacing:0;margin-bottom:8px;color:var(--chile)}
-.eyebrow::first-letter{text-transform:uppercase}
-.kicker{font-size:12.5px;letter-spacing:.14em}
-.btn{border-radius:3px;padding:16px 24px 15px;font-family:var(--disp);font-weight:800;font-size:21px;letter-spacing:.05em;text-transform:uppercase;line-height:1;box-shadow:none!important;transition:background .2s,color .2s,border-color .2s}
-.btn:active{transform:translateY(1px)}
-.btn.chile{background:var(--chile);color:#fff;border:2px solid var(--chile)}
-.btn.chile:hover{background:var(--chile2);border-color:var(--chile2)}
-.btn.ghost{border:2px solid rgba(251,243,230,.45);color:var(--cream)}
-.btn.ghost:hover{background:var(--cream);color:var(--navy);border-color:var(--cream)}
-.pill{border-radius:3px;font-family:var(--disp);font-weight:800;font-size:17px;letter-spacing:.05em;text-transform:uppercase;padding:9px 14px 8px}
-.pill.wa{background:transparent;color:#fff;border:2px solid #25D366}
-.pill.wa svg{color:#25D366}
-.pill.wa:hover{background:#25D366;color:#06301a}.pill.wa:hover svg{color:#06301a}
-.vcard .pill.wa{background:#25D366;color:#06301a}.vcard .pill.wa svg{color:#06301a}
-.pill.menu-btn:hover{background:var(--chile2)}
-.add{border-radius:3px;font-family:var(--disp);font-weight:800;font-size:17px;letter-spacing:.05em;text-transform:uppercase;padding:10px 14px 9px;transition:background .2s}
-.add:hover{background:var(--chile)}
-.add.mini{width:40px;height:40px;font-size:24px;border-radius:3px}
-.chip,.opt,.tab,.modo button{border-radius:3px;font-family:var(--txt);font-weight:600}
-.tab{padding:10px 14px}
-.salsa{border-radius:6px;box-shadow:none;border:2px solid #ecdcc4}
-.salsa[aria-pressed=true]{border-color:var(--navy);box-shadow:none;background:#fffdf8}
-.salsa .dot{border-radius:3px;width:48px;height:48px}
-.tag{border-radius:2px;font-family:var(--txt);font-size:11px;letter-spacing:.06em}
-.fl{border-radius:3px}
-.fcard,.item,.kid,.paso,.card,.vcard,.chfoto,.vaso{border-radius:8px}
-.fcard{box-shadow:0 1px 0 #e6d6bd,0 10px 28px rgba(20,33,61,.07)}
-.item{box-shadow:none;border:1px solid #ecdcc4}
-.kid{box-shadow:none;border:1px solid #c9dbee}
-.barra .ver{border-radius:6px;font-family:var(--disp);font-size:20px;letter-spacing:.04em;text-transform:uppercase}
-.barra .ver .n{font-family:var(--txt);border-radius:3px}
-.ticket .mandar{border-radius:3px}
-.ticket input,.ticket textarea{border-radius:6px}
-.sticker{border-radius:2px;font-size:19px;text-transform:uppercase;letter-spacing:.04em;padding:10px 14px 8px;box-shadow:none}
-.etiqueta{border-radius:6px}
-.etiqueta small{font-family:var(--txt)!important;font-weight:600!important;font-size:12.5px!important;letter-spacing:.02em}
-.etiqueta b{font-size:24px}
-.ticket .cab small{font-family:var(--txt)!important;font-weight:600!important;font-size:14px!important}
-.vs .x{font-size:26px}
-.cat h3{font-size:36px;border-bottom:3px solid var(--navy);padding-bottom:6px}
-.ptres li{border-radius:8px}
-.ptres .num{border-radius:3px}
-.precio,.frow .precio,.item .precio{letter-spacing:.01em}
-.tosti .precio small{font-family:var(--txt)!important;font-weight:600!important;font-size:20px!important}
-.hero h1 em{background:none;padding-bottom:0}
-.brand b{font-size:26px;letter-spacing:.02em}
-.ticker{font-size:23px;letter-spacing:.06em;text-transform:uppercase;font-weight:800}
-
-/* v4: en celular la foto va primero, a todo lo ancho */
-@media(max-width:820px){
-  .hero .wrap{padding-top:0;gap:0}
-  .hfoto{order:-1;max-width:none;width:calc(100% + 40px);margin:0 -20px}
-  .arco{border:0;box-shadow:none;border-radius:0;aspect-ratio:auto;height:62vh;min-height:340px;max-height:560px;position:relative}
-  .arco:after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(180deg,rgba(20,33,61,0) 0%,rgba(20,33,61,.75) 55%,#14213D 100%)}
-  .arco img{transform:none}
-  .htxt{margin-top:-120px;position:relative;z-index:2}
-  .etiqueta,.hfoto .sticker{display:none}
-  .sello{width:86px;height:86px;top:14px;right:auto;left:14px}
+.tabs button{position:relative;z-index:1;flex:none;padding:0 16px;height:46px;font:800 21px/1 var(--disp);text-transform:uppercase;letter-spacing:.03em;transition:color .25s}
+.tabs button[aria-current=true]{color:var(--cream)}
+.tabs i{position:absolute;top:12px;left:0;height:46px;background:var(--deep);transition:transform .5s var(--ease),width .5s var(--ease)}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px clamp(30px,6vw,90px);margin-top:26px}
+.cat{scroll-margin-top:150px}.cat.todo{grid-column:1/-1}.cat.todo ul{columns:2;column-gap:clamp(30px,6vw,90px)}
+@media(max-width:860px){.cats{grid-template-columns:minmax(0,1fr);gap:44px}.cat.todo ul{columns:1}}
+.cat h3{font-size:clamp(46px,5vw,68px);color:var(--deep);margin-bottom:8px}
+.cat ul{list-style:none}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) auto 46px;gap:2px 14px;align-items:center;padding:13px 0;border-bottom:2px dotted #d9c7a6;break-inside:avoid;position:relative}
+.pl:before{content:"";position:absolute;left:-14px;right:-14px;inset-block:0;background:color-mix(in srgb,var(--hi) 34%,transparent);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--ease)}
+.pl>*{position:relative}@media(hover:hover){.pl:hover:before{transform:none}}
+.pl h4{font-size:18px;font-weight:700;line-height:1.25}.pl p{font-size:15px;color:#6a5e58;line-height:1.35}
+.pl em{font:700 13px/1.2 var(--txt);color:var(--rojo);display:block}
+.pl .pr{font:900 30px/1 var(--disp)}
+.mas{width:46px;height:46px;background:var(--ink);color:var(--cream);position:relative;transition:background .25s,transform .25s}
+.mas:before,.mas:after{content:"";position:absolute;left:14px;right:14px;top:22px;height:2px;background:currentColor;transition:transform .4s var(--ease)}.mas:after{transform:rotate(90deg)}
+.mas:hover{background:var(--deep)}.mas:hover:before{transform:rotate(90deg)}.mas:hover:after{transform:rotate(180deg)}
+.mas:active{transform:scale(.86)}
+.gotas{display:flex;align-items:center;gap:0;margin-left:-8px;font-size:15px}
+.gotas button{width:38px;height:40px;display:grid;place-items:center}
+.gotas button i{width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(135deg);background:var(--c);transition:transform .35s var(--ease)}
+.gotas button[aria-pressed=true] i{transform:rotate(135deg) scale(1.45)}
+.gotas button:not([aria-pressed=true]) i{opacity:.38}
+.gotas span{font-weight:700;margin-left:6px}
+/* tosti */
+.tosti{background:var(--hi);color:var(--onhi);position:relative;overflow:hidden;padding:clamp(70px,9vw,120px) 0 clamp(120px,14vw,200px)}
+.tosti h2{font-size:clamp(76px,17.4vw,280px);white-space:nowrap}
+.tosti h2 span{display:block;will-change:transform}
+.tosti .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:30px;align-items:center;margin-top:clamp(-60px,-4vw,-10px);position:relative}
+.tosti p{font-size:clamp(18px,1.7vw,22px);max-width:22em}
+.bols{display:flex;justify-content:center;gap:clamp(8px,2vw,26px)}
+.bol{flex:0 1 320px;min-width:0;text-align:center;position:relative}
+.bol svg{width:100%;overflow:visible;transition:transform .5s var(--ease)}
+.bol:hover svg.bo{transform:rotate(-2deg) scale(1.03)}
+.bol b{font:900 clamp(24px,2.4vw,34px)/1 var(--disp);text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;background:var(--ink);color:var(--cream);margin-top:14px}
+.estrella{position:absolute;width:clamp(130px,15vw,220px);right:2%;top:clamp(-120px,-8vw,-60px);z-index:3;animation:baila 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes baila{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(7deg) scale(1.05)}}
+.tt{position:absolute;pointer-events:none;z-index:6;width:44px;left:0;top:0}
+@media(max-width:860px){.tosti .g{grid-template-columns:minmax(0,1fr);margin-top:16px}.estrella{top:-26px;right:-6px}.tosti .g>p{padding-right:120px}}
+/* curtido o cocido */
+.comp{background:var(--cream);padding:clamp(80px,9vw,130px) 0;position:relative}
+.cc{position:relative;height:clamp(330px,46vw,560px);margin-top:36px;overflow:hidden;touch-action:pan-y;background:#cfe3d2;--x:50%}
+.cc .lado{position:absolute;inset:0}.cc .lado.co{background:#ffb99a;clip-path:inset(0 0 0 var(--x))}
+.cc svg{position:absolute;inset:0;width:100%;height:100%}
+.cc .tx{position:absolute;bottom:20px;max-width:min(38%,300px);line-height:1.35;font-size:clamp(14px,1.3vw,17px)}.cc .tx b{display:block;font:900 clamp(38px,6vw,84px)/.9 var(--disp);text-transform:uppercase;margin-bottom:6px}
+.cc .cu .tx{left:20px}.cc .co .tx{right:20px;text-align:right}
+.cc hr{position:absolute;border:0;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:var(--ink);pointer-events:none}
+.cc hr:after{content:"";position:absolute;left:-28px;top:calc(50% - 30px);width:60px;height:60px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23FBF1DF' stroke-width='4'%3E%3Cpath d='M23 20 13 30l10 10M37 20l10 10-10 10'/%3E%3C/svg%3E")}
+.cc input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cc:focus-within{outline:3px solid var(--deep);outline-offset:4px}
+.dic{margin-top:50px;border-top:3px solid var(--ink)}
+.dic details{border-bottom:3px solid var(--ink)}
+.dic summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font:900 clamp(38px,6.4vw,88px)/1 var(--disp);text-transform:uppercase;padding:14px 0;transition:padding .4s var(--ease),color .3s}
+.dic summary::-webkit-details-marker{display:none}
+.dic summary:after{content:"";width:.42em;height:.42em;border:solid;border-width:0 5px 5px 0;transform:rotate(45deg);transition:transform .4s var(--ease);margin-right:12px;flex:none}
+.dic [open] summary:after{transform:rotate(-135deg)}
+@media(hover:hover){.dic summary:hover{padding-left:24px;color:var(--deep)}}
+.dic p{font-size:clamp(18px,1.7vw,22px);max-width:34em;padding:0 0 24px;animation:entra .5s var(--ease)}
+/* chela */
+.chela{background:var(--navy);color:var(--cream);position:relative;padding:clamp(80px,9vw,130px) 0 clamp(110px,12vw,170px);overflow:hidden}
+.chela .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:30px 60px;align-items:center}
+.chela fieldset{border:0;margin-top:28px}.chela legend{font-weight:700;margin-bottom:10px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops button{min-height:52px;padding:0 18px;font:800 23px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;box-shadow:inset 0 0 0 2px #ffffff55;transition:.25s}
+.ops button small{font:600 15px var(--txt);opacity:.8;margin-left:8px;text-transform:none}
+.ops button:hover{box-shadow:inset 0 0 0 2px var(--cream)}
+.ops [aria-pressed=true]{background:var(--cream);color:var(--navy)}
+.cuenta{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:30px}
+.cuenta .d{font-size:84px;color:#f8c33e}
+.vaso{width:100%;max-height:660px;height:78svh}
+@media(max-width:860px){.chela .w{grid-template-columns:minmax(0,1fr)}.vaso{height:400px;grid-row:2}}
+.bur{animation:bur var(--t) var(--dl) linear infinite}
+@keyframes bur{0%{transform:translateY(0);opacity:0}10%{opacity:.8}100%{transform:translateY(-300px);opacity:0}}
+/* peques */
+.peq{background:#2b8fd6;color:#fff;position:relative;overflow:hidden;padding:clamp(80px,9vw,130px) 0 clamp(120px,14vw,190px)}
+.peq .w{position:relative;z-index:2}
+.peq .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 60px;margin-top:30px;align-items:start}
+.peq p.l{font-size:clamp(18px,1.7vw,22px);max-width:24em}
+.peq ul{list-style:none}.peq .pl{border-color:#ffffff88}.peq .pl p{color:#eaf6ff}.peq .pl:before{background:#ffffff2e}.peq .mas{background:#fff;color:#14549a}
+@media(max-width:860px){.peq .g{grid-template-columns:minmax(0,1fr);gap:22px}}
+.pez{position:absolute;left:0;top:0;z-index:1;width:110px;will-change:transform;cursor:pointer}
+.pez .cola{animation:cola .5s ease-in-out infinite alternate;transform-origin:30px 40px}
+@keyframes cola{from{transform:scaleX(.75)}to{transform:scaleX(1.12)}}
+/* visita */
+.vis{position:relative;color:var(--cream);overflow:hidden;background:#0c1220;padding:clamp(110px,14vw,200px) 0 0}
+.vis .mar{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;will-change:transform}
+.vis:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(9,14,28,.45),rgba(9,14,28,.35) 45%,rgba(9,14,28,.95))}
+.vis .w{position:relative;z-index:2}
+.dat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 40px;margin-top:44px;border-top:2px solid #ffffff66;padding-top:22px}
+.dat h3{font-size:34px;margin-bottom:8px}.dat p{margin-bottom:14px}
+@media(max-width:860px){.dat{grid-template-columns:minmax(0,1fr)}}
+.firma{margin:clamp(70px,10vw,140px) 0 0}
+.firma svg{width:100%;overflow:visible;fill:var(--cream)}.firma .i{fill:var(--hi)}
+.firma path{transform:translateY(calc((1 - var(--p,1))*var(--k)*1px))}
+.cred{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;font-size:14px;opacity:.85;padding:26px 0 110px}
+/* comanda */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;transition:transform .45s var(--ease)}.fab.no{transform:translateY(120px)}
+.barra{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;max-width:520px;margin:0 auto;transform:translateY(170%);transition:transform .6s var(--ease);visibility:hidden}.barra.on{transform:none;visibility:visible}
+.barra button{width:100%;height:62px;display:flex;align-items:center;gap:12px;padding:0 20px;background:var(--rojo);color:#fff;font:800 24px/1 var(--disp);text-transform:uppercase;letter-spacing:.03em}
+.barra button span:last-child{margin-left:auto;font-size:30px;font-weight:900}
+.barra #n{background:#fff;color:var(--rojo);min-width:34px;height:34px;display:grid;place-items:center;border-radius:50%}
+.velo{position:fixed;inset:0;z-index:70;background:rgba(10,8,12,.62);opacity:0;pointer-events:none;transition:opacity .3s}.velo.on{opacity:1;pointer-events:auto}
+.tk{position:fixed;inset:auto 0 0;z-index:80;max-width:480px;margin:0 auto;max-height:90svh;overflow:auto;overscroll-behavior:contain;background:var(--paper);padding:26px 22px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .7s steps(14),visibility 0s .7s}
+.tk:before{content:"";display:block;height:14px;margin:-26px -22px 14px;background:linear-gradient(135deg,rgba(10,8,12,.62) 7px,transparent 0) 0 0/14px 14px,linear-gradient(-135deg,rgba(10,8,12,.62) 7px,transparent 0) 0 0/14px 14px}
+.tk.on{transform:none;visibility:visible;transition:transform .7s steps(14)}
+.tk .c{text-align:center;border-bottom:2px dashed #cdbb99;padding-bottom:14px}.tk .c svg{height:64px;margin:0 auto 6px;fill:var(--ink)}.tk .c .ch{fill:var(--rojo)}.tk .c b{font:900 32px/1 var(--disp);text-transform:uppercase}
+.x{position:absolute;top:22px;right:14px;width:46px;height:46px;font-size:28px}
+.ln{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px dashed #d9c7a6}.ln>div:first-child{flex:1;line-height:1.25}.ln small{display:block;color:#6a5e58}
+.ln button{width:40px;height:40px;font-size:22px;background:#f1e4c9}.ln b.q{min-width:20px;text-align:center}.ln .im{min-width:58px;text-align:right;font:900 24px/1 var(--disp)}
+.tt2{display:flex;justify-content:space-between;font:900 44px/1 var(--disp);text-transform:uppercase;padding:18px 0 12px}
+.mo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mo button{height:48px;font-weight:700;box-shadow:inset 0 0 0 2px #d9c7a6}.mo [aria-pressed=true]{background:var(--ink);color:var(--cream);box-shadow:none}
+.tk label{display:block;font-size:14px;font-weight:700;margin-top:12px}.tk input,.tk textarea{width:100%;font:inherit;padding:11px 12px;border:2px solid #d9c7a6;border-radius:0;background:#fff;margin-top:4px}
+.tk .b{width:100%;margin-top:16px;background:#25D366;color:#052a14;min-height:60px}
+.vol{position:fixed;left:0;top:0;width:64px;height:64px;z-index:65;pointer-events:none}
+.apa{opacity:0;transform:translateY(50px)}.apa.in{opacity:1;transform:none;transition:opacity .6s,transform .9s var(--ease)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.apa{opacity:1;transform:none}}
+@keyframes ondaI{to{transform:translateX(-50%)}}
+html,main>section{overflow-x:clip}main>section.arma{overflow:visible}
+.hero h1 span,.top .b{white-space:nowrap}
+@media(max-width:860px){
+.hero h1{font-size:min(20.4vw,17svh)}
+.marca .pal{height:16px}.marca .iso{height:38px}.top .b{padding:0 14px}
+.pasos>div{justify-content:center}
+.vaso{height:320px;grid-row:1}
+.cc{height:440px}.cc svg{height:72%}
 }
-
-@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.bol svg.tt{width:46px;transition:none}
+.marca .iso,.marca .pal,.pasos{fill:currentColor}
 </style>
 </head>
-<body>
-<script>document.documentElement.classList.add("js")</script>
+<body data-salsa="verde">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="onda" viewBox="0 0 2400 70" preserveAspectRatio="none"><path d="M0 38 Q75 0 150 38T300 38T450 38T600 38T750 38T900 38T1050 38T1200 38T1350 38T1500 38T1650 38T1800 38T1950 38T2100 38T2250 38T2400 38V71H0z"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></symbol>
+</defs></svg>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#inicio" aria-label="Aguachilín, inicio">
-      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M38 10c-2 6 2 8 0 14-4 12-14 22-26 26 14 2 30-6 34-22 2-8-2-12-8-18z" fill="#E1352B"/><path d="M40 9c2-3 5-3 6-1" stroke="#7DBE3C" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M44 30c6 0 10 5 9 11-1 7-8 11-15 9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="49" cy="35" r="1.8" fill="#fff"/></svg>
-      <span><b class="word">AGUACH<i>i</i>LIN</b><small>Marisquería Mexicana</small></span>
-    </a>
-    <nav aria-label="Secciones">
-      <a href="#picometro">Picómetro</a><a href="#menu">Menú</a><a href="#chela">Chelas</a><a href="#peques">Peques</a><a href="#visita">Visítanos</a>
-    </nav>
-    <div class="acc-top"><a class="pill menu-btn" href="#menu">Ver menú</a>
-    <a class="pill wa js-wa" href="#" data-msg="Hola, vengo de la página de Aguachilín. Quiero hacer una pregunta.">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
-      <span class="wa-txt">WhatsApp</span>
-    </a></div>
-  </div>
-</header>
+<header class="top" id="top"><div class="w">
+  <a class="marca" href="#inicio" aria-label="Aguachilín, inicio"><svg class="iso" viewBox="0 0 149 104" aria-hidden="true"><path class="ch" d="M29.5 96.9C28.9 96.9 27.4 96.9 26.2 96.9C24.8 96.9 23.7 96.8 23.1 96.8C21.8 96.6 19.3 96.4 18.4 96.4C17.2 96.3 16.7 96.2 16.1 96.0C15.6 95.8 14.9 95.7 13.8 95.5C12.7 95.4 12.0 95.2 11.6 95.1C11.3 95.0 10.6 94.8 10.1 94.7C8.6 94.4 5.6 93.1 4.7 92.3C3.3 91.2 3.0 89.3 4.0 88.4C4.9 87.6 6.4 87.2 8.9 87.1C10.7 87.0 11.3 86.9 12.0 86.7C12.7 86.5 14.4 86.2 15.4 86.1C16.6 86.0 19.0 85.4 20.3 85.1C20.9 84.9 21.8 84.6 22.4 84.5C23.8 84.2 25.4 83.6 26.8 83.0C27.5 82.7 28.3 82.4 28.7 82.2C29.0 82.1 29.5 81.9 29.8 81.7C31.1 81.0 31.4 80.8 32.1 80.6C33.5 80.0 34.5 79.3 37.9 76.7C38.3 76.5 38.8 76.0 39.2 75.7C39.6 75.5 40.2 75.0 40.6 74.6C41.0 74.2 41.8 73.5 42.4 72.9C43.0 72.3 43.7 71.6 44.1 71.2C44.4 70.8 44.9 70.2 45.3 69.8C45.6 69.4 46.0 68.9 46.3 68.6C46.5 68.3 46.9 67.8 47.2 67.5C47.9 66.7 48.8 65.4 49.9 63.8C50.4 63.0 51.1 62.0 51.4 61.6C51.8 61.1 52.2 60.5 52.3 60.2C52.5 59.9 52.8 59.4 53.0 59.0C53.3 58.7 53.8 57.7 54.3 56.8C54.8 56.0 55.6 54.4 56.2 53.5C57.9 50.4 58.3 49.6 58.8 48.3C59.3 47.0 59.4 46.8 60.0 45.5C60.3 45.1 60.6 44.3 60.8 43.8C61.0 43.3 61.3 42.5 61.5 42.0C62.0 41.1 62.6 39.6 63.1 38.3C63.3 37.9 63.7 37.1 63.9 36.7C64.2 36.3 64.6 35.5 64.9 34.9C65.1 34.4 65.5 33.5 65.8 33.0C66.5 31.5 67.3 30.2 68.2 29.2C68.4 29.0 68.9 28.4 69.2 28.0C71.2 25.3 73.7 23.5 76.9 22.6C77.3 22.5 77.8 22.4 78.0 22.3C79.9 21.6 83.0 21.5 87.8 22.0C90.0 22.2 90.2 22.1 91.2 19.2C92.6 14.9 92.3 10.0 90.4 7.2C89.4 5.7 89.5 4.6 90.7 3.7C94.3 0.9 97.3 4.6 97.1 11.5C97.0 12.8 96.8 16.1 96.7 16.5C96.2 19.2 95.7 20.6 95.0 22.1C94.1 23.9 94.2 24.3 96.1 25.9C96.5 26.2 97.0 26.8 97.3 27.1C97.5 27.4 98.0 27.9 98.3 28.2C98.9 28.9 98.9 29.0 99.4 30.3C100.1 32.1 100.2 33.0 100.0 36.4C99.9 37.4 99.8 38.5 99.8 38.9C99.8 39.2 99.7 39.9 99.6 40.4C99.5 40.9 99.4 41.9 99.4 42.5C99.2 44.1 99.1 44.5 98.5 44.9C97.8 45.3 97.1 45.7 96.7 46.0C96.5 46.1 96.2 46.3 96.0 46.3C95.8 46.3 95.5 46.4 95.4 46.4C94.2 46.6 93.7 46.2 93.7 45.0C93.8 44.5 93.9 44.3 94.4 42.8C95.1 40.9 95.3 39.5 95.3 36.6C95.3 30.8 93.8 28.4 88.9 26.3C86.5 25.3 82.3 24.9 80.5 25.5C76.8 26.7 76.4 27.0 73.9 29.3C73.3 29.8 72.8 30.3 72.6 30.6C72.5 30.8 72.1 31.3 71.9 31.7C71.6 32.1 71.1 32.9 70.7 33.5C69.6 35.2 68.6 37.2 68.1 39.3C67.8 40.5 67.7 40.8 67.3 41.4C67.2 41.7 67.0 42.2 66.9 42.6C66.6 43.6 65.8 45.4 65.1 46.6C64.9 46.9 64.6 47.5 64.4 48.0C64.1 48.9 63.0 51.0 62.7 51.5C62.3 52.2 61.1 54.4 60.7 55.2C60.5 55.6 60.1 56.3 59.9 56.7C59.7 57.0 59.4 57.6 59.2 57.9C58.8 58.8 57.9 60.3 57.1 61.3C56.8 61.8 56.1 62.9 55.5 63.7C54.8 64.8 54.3 65.6 53.6 66.3C53.1 66.9 52.4 67.7 52.2 68.0C52.0 68.3 51.4 68.9 50.9 69.4C50.5 69.9 49.8 70.6 49.5 71.0C49.1 71.5 48.7 71.9 48.5 72.1C48.4 72.2 47.8 72.7 47.4 73.1C47.0 73.5 46.3 74.1 46.0 74.4C45.6 74.7 45.1 75.1 44.8 75.4C44.6 75.7 44.1 76.1 43.8 76.4C43.4 76.7 42.9 77.1 42.6 77.3C42.3 77.6 41.9 78.0 41.6 78.3C41.3 78.5 40.8 78.9 40.5 79.2C40.2 79.5 39.7 79.9 39.3 80.1C39.0 80.4 38.5 80.8 38.2 81.1C37.9 81.3 37.3 81.7 37.0 81.9C36.6 82.1 36.0 82.5 35.6 82.8C33.3 84.3 31.3 85.3 29.8 86.0C29.3 86.2 28.8 86.4 28.7 86.5C28.5 86.5 27.9 86.8 27.3 87.0C26.7 87.2 25.8 87.5 25.4 87.7C24.0 88.3 23.5 88.5 21.6 89.0C17.5 90.0 16.2 90.4 15.8 90.9C15.1 91.7 16.5 92.3 19.4 92.5C20.1 92.5 21.0 92.6 21.4 92.6C22.4 92.7 26.3 92.8 26.6 92.8C27.3 92.7 28.8 92.6 29.2 92.5C29.5 92.5 30.0 92.4 30.4 92.4C30.8 92.3 31.7 92.2 32.4 92.2C34.6 92.0 39.6 91.1 42.0 90.3C43.0 90.0 44.3 89.6 45.1 89.4C46.3 89.1 46.8 88.9 49.5 87.8C51.3 87.0 55.5 84.8 56.6 84.0C56.9 83.9 57.7 83.3 58.4 82.9C60.4 81.5 61.0 81.0 61.6 80.6C61.8 80.4 62.3 80.0 62.6 79.8C62.8 79.7 63.6 79.0 64.3 78.4C64.9 77.8 65.7 77.1 66.0 76.9C66.3 76.6 67.6 75.4 68.9 74.1C71.6 71.4 71.6 71.4 72.1 71.7C72.4 72.0 72.4 72.2 72.5 73.9C72.6 76.3 72.4 77.0 71.8 77.6C71.0 78.4 70.0 79.3 69.4 79.7C69.1 79.9 68.4 80.4 68.0 80.8C67.4 81.5 67.0 81.8 65.4 82.9C64.4 83.5 63.3 84.3 63.0 84.6C62.2 85.2 61.6 85.6 60.7 86.1C60.3 86.3 59.7 86.7 59.3 87.0C58.8 87.3 58.2 87.7 57.5 88.0C56.9 88.3 56.0 88.8 55.5 89.1C55.0 89.5 54.2 90.0 53.6 90.3C53.0 90.5 52.4 90.8 52.3 90.9C52.1 91.0 51.5 91.3 51.0 91.5C50.5 91.8 49.8 92.1 49.5 92.2C49.2 92.3 48.4 92.7 47.8 92.9C47.1 93.2 46.2 93.6 45.8 93.8C43.4 94.8 41.8 95.3 39.0 95.8C38.3 95.9 37.2 96.2 36.6 96.3C35.7 96.6 35.3 96.6 34.4 96.7C33.9 96.7 33.0 96.8 32.4 96.8C30.9 97.0 30.6 97.0 29.5 96.9zM58.1 67.6C57.8 67.4 58.2 66.6 59.6 64.7C60.0 64.3 60.5 63.5 60.8 63.0C61.1 62.6 61.5 61.9 61.7 61.6C62.2 60.9 63.2 59.2 64.0 57.6C64.3 57.0 64.7 56.2 64.9 55.8C65.5 54.7 65.9 53.9 66.8 51.5C67.3 50.4 67.8 49.2 67.9 49.0C68.3 48.2 69.0 46.2 69.5 44.4C70.5 40.8 72.2 37.3 74.1 34.9C75.9 32.6 80.5 30.0 81.3 30.7C81.7 31.1 81.5 31.4 80.6 32.5C80.3 32.7 79.9 33.3 79.7 33.7C79.5 34.0 79.1 34.6 78.9 34.8C78.3 35.5 78.2 35.7 77.4 37.0C77.1 37.6 76.6 38.5 76.3 39.0C75.7 40.0 75.5 40.5 75.0 41.7C74.7 42.2 74.4 43.1 74.1 43.5C73.9 44.1 73.7 44.7 73.6 45.1C73.1 46.9 73.1 47.2 72.6 48.2C72.3 48.7 72.0 49.5 71.8 50.0C71.1 52.0 70.9 52.6 70.2 53.2C70.0 53.5 69.6 54.0 69.4 54.3C68.7 55.2 67.5 57.0 67.2 57.4C65.8 59.8 65.1 60.8 63.0 63.0C62.6 63.4 62.2 63.9 62.0 64.1C61.2 65.2 59.0 67.4 58.5 67.6C58.2 67.7 58.2 67.7 58.1 67.6z"/><path d="M101.1 96.8C98.3 96.7 95.7 96.2 93.8 95.4C93.3 95.2 92.5 94.9 92.0 94.7C90.5 94.1 88.3 93.1 87.5 92.4C87.3 92.3 86.7 91.9 86.2 91.6C85.4 91.0 84.4 90.1 83.3 89.0C80.8 86.4 80.9 86.5 80.1 85.3C79.3 84.1 79.3 84.1 79.0 83.2C78.8 82.8 78.5 82.0 78.2 81.5C77.8 80.8 77.7 80.4 77.5 79.8C76.0 73.5 76.1 70.3 78.3 64.7C78.9 62.9 80.9 59.5 82.0 58.3C82.3 57.9 82.8 57.3 83.1 56.8C83.7 55.9 85.2 54.4 86.6 53.5C89.9 51.2 91.3 50.4 92.7 49.8C93.0 49.7 93.6 49.4 94.0 49.2C94.5 48.9 95.0 48.7 95.2 48.6C95.8 48.3 96.3 48.2 97.4 48.1C97.9 48.1 98.6 48.0 99.1 47.9C99.5 47.8 100.2 47.7 100.6 47.7C101.0 47.7 101.6 47.6 101.9 47.5C102.5 47.3 102.6 47.3 106.0 47.4C108.2 47.4 109.7 47.4 110.1 47.3C110.5 47.3 115.5 47.3 123.2 47.2C137.6 47.2 136.5 47.3 137.8 46.4C139.6 45.3 140.2 43.8 139.8 41.6C139.4 39.0 137.4 37.4 134.5 37.0C132.8 36.8 132.6 36.8 131.8 37.0C131.4 37.1 130.8 37.2 130.5 37.3C129.3 37.4 127.6 37.9 126.1 38.6C123.2 39.9 120.2 40.4 117.6 40.2C114.9 40.0 115.1 40.1 112.8 38.9C111.1 38.1 110.6 37.8 110.2 37.2C109.1 36.0 109.6 35.3 111.1 36.0C113.5 36.9 113.6 37.0 117.1 36.9C120.3 36.9 120.4 36.9 122.4 36.4C123.8 36.1 123.9 36.0 126.3 35.0C130.7 33.1 130.7 33.1 133.5 33.2C138.4 33.3 142.0 35.5 143.6 39.4C145.1 42.8 144.6 46.4 142.0 50.2C140.6 52.3 140.6 52.3 138.4 54.5C136.2 56.7 135.4 57.4 134.1 58.5C133.6 58.9 132.8 59.6 132.4 60.0C130.7 61.6 129.2 62.7 127.7 63.5C127.3 63.7 126.6 64.1 126.3 64.4C125.9 64.6 125.3 65.1 124.8 65.3C124.4 65.5 123.7 65.9 123.2 66.1C122.8 66.4 122.2 66.7 121.8 66.8C121.0 67.2 120.2 67.6 119.1 68.2C118.1 68.7 117.5 69.0 116.3 69.3C115.8 69.4 114.9 69.7 114.3 69.9C112.7 70.4 111.1 70.8 109.4 71.0C109.0 71.1 108.5 71.1 108.2 71.2C108.0 71.3 107.6 71.4 107.4 71.4C104.7 71.8 103.3 72.3 102.2 73.4C101.8 73.7 101.3 74.2 100.9 74.5C98.6 76.6 97.4 80.6 98.2 83.5C99.4 88.1 103.1 91.3 107.3 91.4C108.9 91.5 108.9 91.4 109.2 88.7C109.4 87.3 109.8 85.9 110.7 84.3C112.5 80.9 116.2 78.2 120.3 77.4C122.4 77.0 122.6 77.0 126.9 77.3C130.4 77.5 130.9 77.8 130.8 79.3C130.7 80.4 130.5 81.0 129.7 82.0C129.5 82.3 128.9 83.1 128.5 83.8C127.6 85.2 127.4 85.6 126.9 86.0C126.5 86.4 125.6 87.4 124.9 88.4C124.4 89.1 122.7 90.7 122.3 90.9C122.1 91.0 121.7 91.2 121.5 91.3C120.8 91.5 119.9 92.0 119.4 92.4C119.1 92.6 118.6 92.9 118.3 93.1C118.0 93.3 117.5 93.5 117.2 93.7C116.3 94.3 116.0 94.4 114.7 94.8C113.3 95.3 110.5 96.0 109.4 96.2C109.1 96.2 108.5 96.3 108.2 96.4C106.4 96.8 104.0 97.0 101.1 96.8zM96.7 91.4C97.1 91.2 97.0 90.8 96.4 90.0C95.3 88.6 94.3 86.5 93.7 84.1C93.2 82.5 92.8 82.3 90.8 82.9C89.9 83.1 89.9 83.1 87.9 83.1C85.7 83.1 85.6 83.1 85.4 83.5C85.1 84.4 87.3 86.8 90.2 88.9C92.5 90.5 95.9 91.8 96.7 91.4zM115.4 89.2C116.2 88.9 117.4 88.2 118.0 87.6C118.3 87.4 118.9 87.0 119.2 86.8C121.9 84.7 123.4 82.1 122.0 81.7C121.2 81.5 118.0 82.8 117.0 83.9C116.7 84.1 116.2 84.7 115.8 85.0C115.1 85.8 114.7 86.4 114.2 87.6C113.6 89.3 114.0 89.8 115.4 89.2zM88.6 78.8C91.2 78.5 94.6 76.2 94.6 74.8C94.6 74.2 94.2 73.9 93.1 73.7C92.6 73.6 92.1 73.5 90.4 72.8C88.8 72.2 87.4 71.2 86.0 69.7C84.7 68.3 84.6 68.1 84.0 66.9C83.1 65.0 82.4 65.3 81.9 67.8C81.8 68.3 81.6 68.9 81.5 69.3C81.0 70.7 81.0 72.4 81.4 74.4C81.9 76.3 83.3 77.7 85.6 78.5C86.8 78.8 87.6 78.9 88.6 78.8zM97.3 69.4C98.5 69.0 98.5 68.5 97.2 66.9C95.8 65.2 95.9 65.2 95.1 63.4C94.2 61.1 94.0 59.0 94.5 56.4C94.9 54.8 94.8 54.4 94.0 54.5C92.6 54.6 88.4 57.9 87.6 59.4C86.1 62.4 88.2 67.0 91.9 68.8C93.4 69.5 96.1 69.8 97.3 69.4zM110.3 66.2C111.0 66.1 112.1 65.8 112.6 65.6C113.2 65.4 114.0 65.2 114.5 65.1C115.6 64.8 116.4 64.5 117.2 64.1C117.5 63.9 118.4 63.5 119.0 63.2C120.3 62.6 121.8 61.8 122.5 61.3C122.8 61.1 123.6 60.6 124.2 60.3C124.9 59.9 125.7 59.4 126.1 59.1C126.4 58.9 127.1 58.4 127.5 58.1C128.0 57.9 128.5 57.5 128.7 57.3C129.0 57.1 129.4 56.6 129.8 56.3C133.1 53.5 134.1 52.0 132.9 51.5C132.3 51.2 125.2 51.1 122.9 51.3C122.4 51.4 120.7 51.4 119.1 51.4C116.8 51.4 116.2 51.4 115.6 51.5C114.9 51.7 114.4 51.7 112.6 51.6C104.8 51.6 104.3 51.6 102.3 52.8C100.8 53.7 99.4 55.6 99.1 57.2C98.2 61.2 100.2 65.1 103.8 66.2C105.3 66.7 108.2 66.7 110.3 66.2zM120.2 58.3C117.9 57.8 117.8 54.4 120.0 53.6C122.0 52.7 124.1 54.6 123.4 56.8C123.1 57.8 121.4 58.6 120.2 58.3z"/></svg><svg class="pal" viewBox="0 -2 678.4 76" role="img" aria-label="Aguachilín"><path d="M-0.9 72 30.3 2H46.3L77.6 72H60.6L35 10.2H41.4L15.7 72ZM14.7 57 19 44.7H55L59.4 57Z"/><path d="M119.9 73.2Q111.6 73.2 104.7 70.6Q97.7 67.9 92.6 63Q87.4 58.1 84.6 51.5Q81.7 44.9 81.7 37Q81.7 29.1 84.6 22.5Q87.4 15.9 92.6 11Q97.8 6.1 104.8 3.4Q111.8 0.8 120.2 0.8Q129.5 0.8 137 3.9Q144.4 7 149.5 12.9L139.1 22.5Q135.3 18.5 130.8 16.5Q126.3 14.6 121 14.6Q115.9 14.6 111.7 16.2Q107.5 17.8 104.5 20.8Q101.4 23.8 99.8 27.9Q98.1 32 98.1 37Q98.1 41.9 99.8 46Q101.4 50.1 104.5 53.1Q107.5 56.2 111.7 57.8Q115.8 59.4 120.8 59.4Q125.6 59.4 130.2 57.8Q134.7 56.3 139 52.6L148.2 64.3Q142.5 68.6 134.9 70.9Q127.4 73.2 119.9 73.2ZM148.2 64.3 133.4 62.2V35.9H148.2Z"/><path d="M195.5 73.2Q180.6 73.2 172.2 64.9Q163.8 56.6 163.8 41.2V2H180V40.6Q180 50.6 184.1 55Q188.2 59.4 195.6 59.4Q203 59.4 207.1 55Q211.2 50.6 211.2 40.6V2H227.2V41.2Q227.2 56.6 218.8 64.9Q210.4 73.2 195.5 73.2Z"/><path d="M235.2 72 266.4 2H282.4L313.7 72H296.7L271.1 10.2H277.5L251.8 72ZM250.8 57 255.1 44.7H291.1L295.5 57Z"/><path d="M355.7 73.2Q347.6 73.2 340.7 70.6Q333.7 67.9 328.6 63Q323.5 58.1 320.7 51.5Q317.8 44.9 317.8 37Q317.8 29.1 320.7 22.5Q323.5 15.9 328.7 11Q333.8 6.1 340.7 3.4Q347.6 0.8 355.8 0.8Q364.9 0.8 372.2 3.9Q379.6 7.1 384.6 13.2L374.2 22.8Q370.6 18.7 366.2 16.6Q361.8 14.6 356.6 14.6Q351.7 14.6 347.6 16.2Q343.5 17.8 340.5 20.8Q337.5 23.8 335.9 27.9Q334.2 32 334.2 37Q334.2 42 335.9 46.1Q337.5 50.2 340.5 53.2Q343.5 56.2 347.6 57.8Q351.7 59.4 356.6 59.4Q361.8 59.4 366.2 57.3Q370.6 55.3 374.2 51.1L384.6 60.7Q379.6 66.8 372.2 70Q364.9 73.2 355.7 73.2Z"/><path d="M443.8 72V2H460V72ZM395.8 72V2H412V72ZM410.8 43.3V29.6H445V43.3Z"/><path class=i d="M476.7 72V18.2H492.3V72ZM484.5 10.7Q480.2 10.7 477.5 8.2Q474.8 5.7 474.8 2Q474.8 -1.7 477.5 -4.2Q480.2 -6.7 484.5 -6.7Q488.8 -6.7 491.5 -4.4Q494.2 -2 494.2 1.7Q494.2 5.6 491.6 8.1Q488.9 10.7 484.5 10.7Z"/><path d="M509.1 72V2H525.3V58.8H560.4V72Z"/><path d="M570.7 72V2H586.9V72Z"/><path d="M604.7 72V2H618.1L659.4 52.4H652.9V2H668.9V72H655.6L614.2 21.6H620.7V72Z"/></svg></a>
+  <nav aria-label="Secciones"><a href="#arma">Las salsas</a><a href="#menu">Menú</a><a href="#chela">Chelas</a><a href="#peques">Niños</a><a href="#visita">Visítanos</a></nav>
+  <a class="b" href="#menu">Ver menú</a>
+</div></header>
 
 <main id="inicio">
-<!-- HERO -->
-<div class="defs" aria-hidden="true"><svg class="bowl" viewBox="0 0 400 400">
-        <defs>
-          <radialGradient id="g1" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#9fd35a"/><stop offset="1" stop-color="#5a9a2a"/></radialGradient>
-        </defs>
-        <circle cx="200" cy="200" r="190" fill="#1E4FA8"/>
-        <g fill="#fff" opacity=".95">
-          <path id="pet" d="M200 14c10 14 10 26 0 34-10-8-10-20 0-34z"/>
-          <use href="#pet" transform="rotate(30 200 200)"/><use href="#pet" transform="rotate(60 200 200)"/><use href="#pet" transform="rotate(90 200 200)"/><use href="#pet" transform="rotate(120 200 200)"/><use href="#pet" transform="rotate(150 200 200)"/><use href="#pet" transform="rotate(180 200 200)"/><use href="#pet" transform="rotate(210 200 200)"/><use href="#pet" transform="rotate(240 200 200)"/><use href="#pet" transform="rotate(270 200 200)"/><use href="#pet" transform="rotate(300 200 200)"/><use href="#pet" transform="rotate(330 200 200)"/>
-        </g>
-        <circle cx="200" cy="200" r="148" fill="#FBF3E6"/>
-        <circle cx="200" cy="200" r="128" fill="url(#g1)"/>
-        <g id="pepinos">
-          <g id="pep"><circle cx="200" cy="96" r="22" fill="#2f6b2a"/><circle cx="200" cy="96" r="18" fill="#d9f0a8"/><g fill="#f4fbe3"><circle cx="194" cy="92" r="2.4"/><circle cx="206" cy="92" r="2.4"/><circle cx="200" cy="102" r="2.4"/></g></g>
-          <use href="#pep" transform="rotate(45 200 200)"/><use href="#pep" transform="rotate(90 200 200)"/><use href="#pep" transform="rotate(135 200 200)"/><use href="#pep" transform="rotate(180 200 200)"/><use href="#pep" transform="rotate(225 200 200)"/><use href="#pep" transform="rotate(270 200 200)"/><use href="#pep" transform="rotate(315 200 200)"/>
-        </g>
-        <g id="cams">
-          <g id="cam"><g transform="translate(0 -34) scale(.9) translate(22 20)"><path d="M168 168c10-22 44-24 52-2 4 12-4 22-14 22-6 0-8-6-4-10 6-6 0-14-8-12-8 2-12 8-12 16" fill="#ff9c7a" stroke="#e8674a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M180 160l4 8M192 156l2 9M204 158l-1 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/></g></g>
-          <use href="#cam" transform="rotate(72 200 200)"/><use href="#cam" transform="rotate(144 200 200)"/><use href="#cam" transform="rotate(216 200 200)"/><use href="#cam" transform="rotate(288 200 200)"/>
-        </g>
-        <g stroke="#b53a8a" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9">
-          <path d="M150 210c20-30 70-30 96-6"/><path d="M170 246c24 10 54 6 70-14"/><path d="M226 150c18 8 28 24 26 44"/>
-        </g>
-        <g fill="#E1352B"><circle cx="186" cy="200" r="3"/><circle cx="222" cy="214" r="3"/><circle cx="206" cy="180" r="3"/><circle cx="240" cy="190" r="2.5"/><circle cx="168" cy="230" r="2.5"/></g>
-      </svg></div>
-<section class="hero" style="padding:0">
-  <div class="wrap">
-    <div class="htxt">
-      <span class="kicker">Marisquería mexicana · Puebla</span>
-      <h1>Aquí sí <em>pica</em> sabroso.</h1>
-      <p class="lead">Aguachiles verdes, negros y rojos, ceviches, tostadas de atún y tacos gobernador. Escoge tu salsa, arma tu comanda y mándala por WhatsApp.</p>
-      <div class="ctas">
-        <a class="btn chile" href="#menu">Ver el menú →</a>
-        <a class="btn ghost" href="#picometro">¿Verde, negro o rojo?</a>
-      </div>
-    </div>
-    <div class="hfoto">
-      <div class="arco"><img class="" src="https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=800&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=480&q=70&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=800&q=70&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=1200&q=70&auto=format&fit=crop 1200w" sizes="(max-width:820px) 90vw, 560px" alt="Aguachile de camarón con pepino y cebolla morada" fetchpriority="high" decoding="async"></div>
-      <svg class="sello" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><circle cx="100" cy="100" r="98" fill="#E1352B"/><circle cx="100" cy="100" r="60" fill="#14213D"/><text font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="21" fill="#FBF3E6"><textPath href="#circ" textLength="486" lengthAdjust="spacing">¡AQUÍ SÍ PICA SABROSO! • VERDE • NEGRO • ROJO •</textPath></text><path d="M108 66c-2 6 2 8 0 14-4 12-14 22-26 26 14 2 30-6 34-22 2-8-2-12-8-18z" fill="#E1352B"/><path d="M110 65c2-3 5-3 6-1" stroke="#7DBE3C" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M114 86c6 0 10 5 9 11-1 7-8 11-15 9" stroke="#FBF3E6" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
-      <div class="etiqueta"><small>La firma de la casa</small><b>Aguachile de camarón</b><span>curtido o cocido · $230</span></div>
-      <span class="sticker s2">verde · negro · rojo</span>
+<section class="hero">
+  <div class="foto" data-par=".18"><img src="https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=1600&amp;q=70&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=900&amp;q=70&amp;auto=format&amp;fit=crop 900w, https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=1600&amp;q=70&amp;auto=format&amp;fit=crop 1600w, https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=2200&amp;q=70&amp;auto=format&amp;fit=crop 2200w" sizes="100vw" alt="Aguachile de camarón con pepino y cebolla morada" decoding="async" fetchpriority="high"></div><div class="som"></div>
+  <div class="w">
+    <h1 aria-label="Aquí sí pica sabroso"><span aria-hidden="true">Aquí sí <i class="pica" style="font-style:normal">pica</i></span><span aria-hidden="true">sabroso</span></h1>
+    <div class="pie">
+      <div><p>Marisquería mexicana en Puebla. Aguachiles y ceviches bañados en la salsa que tú escojas: toca un color y pinta la página.</p>
+      <div class="cta"><a class="b" href="#menu">Ver el menú</a><button class="b lin" data-ver>Mi comanda</button></div></div>
+      <div class="sal3" role="group" aria-label="Escoge tu salsa"></div>
     </div>
   </div>
-  <div class="ticker" aria-hidden="true"><div class="cinta"><span>Aguachiles ✦ Ceviches ✦ Tostadas de atún ✦ Tacos gobernador ✦ Tostiaguachiles ✦ Callo de hacha ✦ Chelas preparadas ✦ </span><span>Aguachiles ✦ Ceviches ✦ Tostadas de atún ✦ Tacos gobernador ✦ Tostiaguachiles ✦ Callo de hacha ✦ Chelas preparadas ✦ </span></div></div>
-  <div class="tiles"></div>
 </section>
 
-<!-- IMPERDIBLES -->
+<div class="cinta" aria-hidden="true"><div id="cinta"></div></div>
+
+<section class="arma" id="arma"><div class="fijo"><div class="w">
+  <div class="pasos" id="pasos">
+    <div class="on"><h2>Así se arma un aguachile</h2><p>Baja despacio y míralo servirse.</p></div>
+    <div><h3>Primero, camarón</h3><p>Curtido en limón o cocido. También hay mixto, con pescado y pulpo.</p></div>
+    <div><h3>Harto limón</h3><p>Es el que curte el camarón y le da la acidez.</p></div>
+    <div><h3>Luego, la salsa</h3><p id="desc"></p></div>
+    <div><h3>Pepino y cebolla</h3><p>Lo fresco y lo crujiente, para que aguante el picor.</p></div>
+    <div><h3>Listo. ¿De qué color?</h3><div class="sal3" role="group" aria-label="Escoge tu salsa"></div><button class="b" id="pidePico"></button></div>
+  </div>
+  <svg class="plato" id="plato" viewBox="-310 -310 620 620" role="img" aria-label="Un plato de aguachile armándose paso a paso"></svg>
+</div></div></section>
+
 <section class="fav" id="favoritos">
-  <div class="wrap">
-    <div class="favhead rv">
-      <div><span class="eyebrow">los imperdibles</span><h2 class="h2">Para abrir boca.</h2></div>
-      <div class="flechas"><button class="fl" data-d="-1" aria-label="Anterior">←</button><button class="fl" data-d="1" aria-label="Siguiente">→</button></div>
-    </div>
-    <div class="carrusel" id="carrusel">
-      <article class="fcard"><div class="fimg"><img class="" src="https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=640&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=400&q=70&auto=format&fit=crop 400w, https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=640&q=70&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=900&q=70&auto=format&fit=crop 900w" sizes="320px" alt="Aguachile de camarón" loading="lazy" decoding="async"><span class="tag">Firma de la casa</span></div><div class="fbody"><h3>Aguachile de camarón</h3><p>Curtido o cocido, en salsa verde, negra o roja.</p><div class="frow"><span class="precio">$230</span><button class="add js-add" data-id="ag-curtido" data-s="verde">+ Agregar</button></div></div></article>
-      <article class="fcard"><div class="fimg"><img class="" src="https://images.unsplash.com/photo-1611250188496-e966043a0629?w=640&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1611250188496-e966043a0629?w=400&q=70&auto=format&fit=crop 400w, https://images.unsplash.com/photo-1611250188496-e966043a0629?w=640&q=70&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1611250188496-e966043a0629?w=900&q=70&auto=format&fit=crop 900w" sizes="320px" alt="Tacos de camarón" loading="lazy" decoding="async"><span class="tag">Favorito de la casa</span></div><div class="fbody"><h3>Tacos gobernador</h3><p>Tortilla dorada rellena de camarón y queso gratinado. 3 piezas.</p><div class="frow"><span class="precio">$200</span><button class="add js-add" data-id="gober">+ Agregar</button></div></div></article>
-      <article class="fcard"><div class="fimg"><img class="" src="https://images.unsplash.com/photo-1533658266890-8bd362930725?w=640&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1533658266890-8bd362930725?w=400&q=70&auto=format&fit=crop 400w, https://images.unsplash.com/photo-1533658266890-8bd362930725?w=640&q=70&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1533658266890-8bd362930725?w=900&q=70&auto=format&fit=crop 900w" sizes="320px" alt="Ceviche de pescado con cebolla morada" loading="lazy" decoding="async"></div><div class="fbody"><h3>Ceviche de pescado</h3><p>Curado en limón, salseado a tu gusto.</p><div class="frow"><span class="precio">$180</span><button class="add js-add" data-id="ce-pescado" data-s="verde">+ Agregar</button></div></div></article>
-      <article class="fcard"><div class="fimg"><img class="" src="https://images.unsplash.com/photo-1691201659377-978b28daa417?w=640&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1691201659377-978b28daa417?w=400&q=70&auto=format&fit=crop 400w, https://images.unsplash.com/photo-1691201659377-978b28daa417?w=640&q=70&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1691201659377-978b28daa417?w=900&q=70&auto=format&fit=crop 900w" sizes="320px" alt="Camarones con salsa coctelera y limón" loading="lazy" decoding="async"><span class="tag nuevo">Nuevo</span></div><div class="fbody"><h3>Cóctel de camarón</h3><p>También mixto, con pulpo, por $250.</p><div class="frow"><span class="precio">$200</span><button class="add js-add" data-id="coctel">+ Agregar</button></div></div></article>
-      <article class="fcard"><div class="fimg"><img class="" src="https://images.unsplash.com/photo-1726514736662-39440f265356?w=640&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1726514736662-39440f265356?w=400&q=70&auto=format&fit=crop 400w, https://images.unsplash.com/photo-1726514736662-39440f265356?w=640&q=70&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1726514736662-39440f265356?w=900&q=70&auto=format&fit=crop 900w" sizes="320px" alt="Michelada con camarón en tarro escarchado" loading="lazy" decoding="async"></div><div class="fbody"><h3>Chela preparada</h3><p>Tu cerveza con vaso chelado, salsas negras o clamato.</p><div class="frow"><span class="precio">desde $70</span><a class="add" href="#chela">Armar →</a></div></div></article>
-    </div>
-    <p class="muestra">Fotos de muestra mientras llegan las fotos reales del restaurante.</p>
-  </div>
+  <svg class="onda" style="bottom:auto;top:-1px;transform:none;fill:var(--deep);animation-name:ondaI"><use href="#onda" transform="scale(1 -1) translate(0 -70)"/></svg>
+  <div class="w cab"><h2 class="apa">Para abrir boca</h2><div class="fls"><button class="fl" data-d="-1" aria-label="Anterior">←</button><button class="fl" data-d="1" aria-label="Siguiente">→</button></div></div>
+  <div class="car" id="car" tabindex="0" role="region" aria-label="Platillos para abrir boca"><article class="fc"><img src="https://images.unsplash.com/photo-1611250188496-e966043a0629?w=1000&amp;q=70&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/photo-1611250188496-e966043a0629?w=640&amp;q=70&amp;auto=format&amp;fit=crop 640w, https://images.unsplash.com/photo-1611250188496-e966043a0629?w=1000&amp;q=70&amp;auto=format&amp;fit=crop 1000w, https://images.unsplash.com/photo-1611250188496-e966043a0629?w=1400&amp;q=70&amp;auto=format&amp;fit=crop 1400w" sizes="(max-width:860px) 105vw, 780px" alt="Tacos de camarón" decoding="async" loading="lazy" draggable="false"><div><h3>Tacos gobernador</h3><p>Tortilla dorada con camarón y queso gratinado. Tres piezas.</p><div class="f"><b>$200</b><button class="b" data-id="gober">Agregar</button></div></div></article><article class="fc"><img src="https://images.unsplash.com/photo-1533658266890-8bd362930725?w=1000&amp;q=70&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/photo-1533658266890-8bd362930725?w=640&amp;q=70&amp;auto=format&amp;fit=crop 640w, https://images.unsplash.com/photo-1533658266890-8bd362930725?w=1000&amp;q=70&amp;auto=format&amp;fit=crop 1000w, https://images.unsplash.com/photo-1533658266890-8bd362930725?w=1400&amp;q=70&amp;auto=format&amp;fit=crop 1400w" sizes="(max-width:860px) 105vw, 780px" alt="Ceviche de pescado con cebolla morada" decoding="async" loading="lazy" draggable="false"><div><h3>Ceviche de pescado</h3><p>Curado en limón y salseado a tu gusto.</p><div class="f"><b>$180</b><button class="b" data-id="ce-pescado" data-s="verde">Agregar</button></div></div></article><article class="fc"><img src="https://images.unsplash.com/photo-1691201659377-978b28daa417?w=1000&amp;q=70&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/photo-1691201659377-978b28daa417?w=640&amp;q=70&amp;auto=format&amp;fit=crop 640w, https://images.unsplash.com/photo-1691201659377-978b28daa417?w=1000&amp;q=70&amp;auto=format&amp;fit=crop 1000w, https://images.unsplash.com/photo-1691201659377-978b28daa417?w=1400&amp;q=70&amp;auto=format&amp;fit=crop 1400w" sizes="(max-width:860px) 105vw, 780px" alt="Camarones con salsa y limón" decoding="async" loading="lazy" draggable="false"><div><h3>Cóctel de camarón</h3><p>También mixto, con pulpo, por $250.</p><div class="f"><b>$200</b><button class="b" data-id="coctel">Agregar</button></div></div></article><article class="fc"><img src="https://images.unsplash.com/photo-1726514736662-39440f265356?w=1000&amp;q=70&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/photo-1726514736662-39440f265356?w=640&amp;q=70&amp;auto=format&amp;fit=crop 640w, https://images.unsplash.com/photo-1726514736662-39440f265356?w=1000&amp;q=70&amp;auto=format&amp;fit=crop 1000w, https://images.unsplash.com/photo-1726514736662-39440f265356?w=1400&amp;q=70&amp;auto=format&amp;fit=crop 1400w" sizes="(max-width:860px) 105vw, 780px" alt="Michelada con camarón en tarro escarchado" decoding="async" loading="lazy" draggable="false"><div><h3>Chela preparada</h3><p>Tu cerveza con vaso chelado, salsas negras o clamato.</p><div class="f"><b>desde $70</b><a class="b" href="#chela">Armarla</a></div></div></article></div>
+  <div class="w"><p class="nota">Fotos de muestra mientras llegan las del restaurante.</p></div>
 </section>
 
-<!-- CÓMO PEDIR -->
-<section class="pasos">
-  <div class="wrap">
-    <ol class="ptres">
-      <li class="rv"><span class="num">1</span><h3>Escoge</h3><p>Toca "+ Agregar" en lo que se te antoje.</p></li>
-      <li class="rv"><span class="num">2</span><h3>Salsea</h3><p>Verde, negra o roja para tus aguachiles y ceviches.</p></li>
-      <li class="rv"><span class="num">3</span><h3>Manda</h3><p>Tu comanda llega por WhatsApp con el total.</p></li>
-    </ol>
-  </div>
-</section>
+<section class="carta" id="menu"><div class="w">
+  <div class="cab"><h2 class="apa">La carta</h2><p>Toca el + y se va a tu comanda. Al final la mandas completa por WhatsApp.</p></div>
+  <div class="tabs" id="tabs"><i></i></div>
+  <div class="cats" id="cats"></div>
+</div><svg class="onda" style="fill:var(--hi)"><use href="#onda"/></svg></section>
 
-<!-- PICÓMETRO -->
-<section class="pico" id="picometro">
-  <div class="wrap">
-    <span class="eyebrow rv">el picómetro</span>
-    <h2 class="h2">¿De qué color lo quieres?</h2>
-    <p class="sub">Aguachiles y ceviches se salsean a tu gusto. Toca un color y mira cómo cambia tu plato.</p>
-    <div class="grid">
-      <div class="plato" aria-hidden="true">
-        <svg viewBox="0 0 300 300">
-          <ellipse cx="150" cy="270" rx="110" ry="14" fill="rgba(20,33,61,.15)"/>
-          <circle cx="150" cy="150" r="130" fill="#fff"/><circle cx="150" cy="150" r="130" fill="none" stroke="#1E4FA8" stroke-width="8" stroke-dasharray="4 10"/>
-          <circle id="caldo" cx="150" cy="150" r="104" fill="#7DBE3C"/>
-          <g transform="translate(-50 -50)"><use href="#pepinos" transform="scale(.75) translate(66 66)"/></g>
-          <g transform="translate(-50 -50)"><use href="#cams" transform="scale(.75) translate(66 66)"/></g>
-          <g stroke="#b53a8a" stroke-width="4" fill="none" stroke-linecap="round"><path d="M110 160c16-22 52-22 72-4"/><path d="M126 186c18 8 40 4 52-10"/></g>
-        </svg>
-      </div>
-      <div>
-        <div class="salsas" role="group" aria-label="Elige tu salsa">
-          <button class="salsa" data-s="verde" aria-pressed="true"><span class="dot" style="background:#7DBE3C"></span><span><h3>Verde</h3><p>El clásico de Sinaloa: fresco, cítrico y con chile verde. El que pides la primera vez.</p></span></button>
-          <button class="salsa" data-s="negro" aria-pressed="false"><span class="dot" style="background:#3B2A20"></span><span><h3>Negro</h3><p>Oscuro y profundo, con salsas negras. Para los que ya saben lo que quieren.</p></span></button>
-          <button class="salsa" data-s="rojo" aria-pressed="false"><span class="dot" style="background:#E1352B"></span><span><h3>Rojo</h3><p>Intenso y con chile rojo. El que se siente.</p></span></button>
-        </div>
-        <button class="btn chile pedir" id="pedirPico">Agregar aguachile <span id="picoNom">verde</span> · $230</button>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="tosti" id="tosti"><div class="w">
+  <h2><span data-lat="-.10">Tosti</span><span data-lat=".10">aguachiles</span></h2>
+  <div class="g"><p>Aguachile servido directo en la bolsa de totopos. Escoge tu bolsa y ábrela.</p>
+  <div class="bols" id="bols"></div>
+  <svg class="estrella" viewBox="-100 -100 200 200" aria-hidden="true"><path id="est" fill="#E1352B"/><text text-anchor="middle" y="16" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="900" font-size="66" fill="#fffaf0">$110</text><text text-anchor="middle" y="40" font-family="Archivo,sans-serif" font-weight="700" font-size="17" fill="#fffaf0">cada uno</text></svg></div>
+</div><svg class="onda" style="fill:var(--cream)"><use href="#onda"/></svg></section>
 
-<!-- MENÚ -->
-<section class="menu" id="menu">
-  <div class="wrap">
-    <span class="eyebrow">la carta</span>
-    <h2 class="h2">Toca, agrega y pide.</h2>
-    <p class="sub">Todo el menú con precios. Lo que agregues se junta en tu comanda y la mandas completa por WhatsApp.</p>
-    <div class="tabs" role="tablist" id="tabs"></div>
-    <div id="carta"></div>
+<section class="comp" id="diccionario"><div class="w">
+  <h2 class="apa">¿Curtido o cocido?</h2>
+  <div class="cc" id="cc">
+    <div class="lado cu"><svg id="s1" preserveAspectRatio="xMidYMid slice" viewBox="-300 -160 600 320" aria-hidden="true"></svg><p class="tx"><b>Curtido</b>El limón lo “cocina” en frío. Queda firme y jugoso.</p></div>
+    <div class="lado co"><svg id="s2" preserveAspectRatio="xMidYMid slice" viewBox="-300 -160 600 320" aria-hidden="true"></svg><p class="tx"><b>Cocido</b>Pasa por agua caliente. Más suave, bueno para la primera vez.</p></div>
+    <hr><input type="range" min="0" max="100" value="50" aria-label="Compara camarón curtido y cocido">
   </div>
-</section>
-
-<!-- HISTORIA -->
-<section class="costa">
-  <img class="cfondo" src="https://images.unsplash.com/photo-1534715960457-62713a563bf6?w=1400&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1534715960457-62713a563bf6?w=800&q=70&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1534715960457-62713a563bf6?w=1400&q=70&auto=format&fit=crop 1400w, https://images.unsplash.com/photo-1534715960457-62713a563bf6?w=2000&q=70&auto=format&fit=crop 2000w" sizes="100vw" alt="Atardecer en el mar del Pacífico mexicano" loading="lazy" decoding="async">
-  <div class="wrap rv">
-    <span class="eyebrow" style="color:var(--lima)">sabor de costa, corazón poblano</span>
-    <h2 class="h2">El Pacífico se sirve en talavera.</h2>
-    <p>Aguachiles al estilo de la costa del Pacífico mexicano, ceviches y mariscos, servidos aquí en Puebla. Tres salsas, una barra de talavera y la chela bien preparada.</p>
-    <a class="btn chile" href="#menu">Ver el menú →</a>
+  <p class="nota">El camarón curtido no lleva cocción con calor.</p>
+  <div class="dic">
+    <details name="d"><summary>Callo de hacha</summary><p>El músculo de un molusco de concha grande y triangular. Delicado y dulzón. Aquí va solo por $400 o en la botana especial.</p></details>
+    <details name="d"><summary>Tiradito</summary><p>Pescado en láminas delgadas con salsa encima. En la carta hay dos de $200: el de atún tropical y el sellado Aguachilín.</p></details>
+    <details name="d"><summary>Gobernador</summary><p>Taco dorado de camarón con queso gratinado, de origen sinaloense. Tres piezas por $200.</p></details>
   </div>
-</section>
+</div></section>
 
-<!-- TOSTIAGUACHILES -->
-<section class="tosti">
-  <div class="wrap grid">
-    <div>
-      <span class="eyebrow" style="color:var(--lima)">la botana de la casa</span>
-      <h2 class="h2">Tostiaguachiles</h2>
-      <p class="sub" style="color:rgba(255,255,255,.8)">El aguachile servido directo en la bolsa de totopos. Verdes o negros, para picar entre todos.</p>
-      <div class="precio">$110<small>cada uno</small></div>
-      <div class="ctas" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
-        <button class="btn chile js-add" data-id="tosti" data-s="verde">+ Verde</button>
-        <button class="btn chile js-add" data-id="tosti" data-s="negro" style="background:#3B2A20;box-shadow:0 6px 0 #1d140f">+ Negro</button>
-      </div>
-    </div>
-    <div class="bolsas" aria-hidden="true">
-      <svg viewBox="0 0 200 240"><path d="M30 60 L170 60 L180 225 Q100 240 20 225 Z" fill="#2f7d4a"/><path d="M30 60 L170 60 L174 110 Q100 124 26 110 Z" fill="#c9ccd4"/><g fill="#f2b33d"><path d="M50 40l30 30-40 6z"/><path d="M120 30l36 34-44 4z"/><path d="M84 46l28 24-36 6z"/></g><g fill="#7DBE3C"><circle cx="70" cy="66" r="10"/><circle cx="130" cy="70" r="11"/></g><g fill="#ff9c7a" stroke="#e8674a" stroke-width="3"><path d="M86 70c6-14 28-14 32 0"/><path d="M100 58c6-12 24-10 26 2"/></g><rect x="40" y="150" width="120" height="34" rx="8" fill="#E1352B"/><text x="100" y="173" text-anchor="middle" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="18" fill="#fff">VERDES</text></svg>
-      <svg viewBox="0 0 200 240"><path d="M30 60 L170 60 L180 225 Q100 240 20 225 Z" fill="#2f7d4a"/><path d="M30 60 L170 60 L174 110 Q100 124 26 110 Z" fill="#c9ccd4"/><g fill="#f2b33d"><path d="M50 40l30 30-40 6z"/><path d="M120 30l36 34-44 4z"/><path d="M84 46l28 24-36 6z"/></g><g fill="#3B2A20"><circle cx="70" cy="66" r="10"/><circle cx="130" cy="70" r="11"/></g><g fill="#d9784f" stroke="#7a3a22" stroke-width="3"><path d="M86 70c6-14 28-14 32 0"/><path d="M100 58c6-12 24-10 26 2"/></g><rect x="40" y="150" width="120" height="34" rx="8" fill="#14213D"/><text x="100" y="173" text-anchor="middle" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="18" fill="#fff">NEGROS</text></svg>
-    </div>
-  </div>
-</section>
-
-<!-- DICCIONARIO -->
-<section class="dic" id="diccionario">
-  <div class="wrap">
-    <span class="eyebrow">diccionario marisquero</span>
-    <h2 class="h2">Para pedir como experto.</h2>
-    <div class="bento rv">
-      <div class="card c1">
-        <h3>¿Curtido o cocido?</h3>
-        <div class="vs">
-          <div><b>Curtido</b>El camarón crudo se "cocina" en limón. Queda firme y traslúcido.</div>
-          <div class="x script">vs</div>
-          <div><b>Cocido</b>El camarón se cuece antes. Más suave, ideal si es tu primera vez.</div>
-        </div>
-      </div>
-      <div class="card c2">
-        <h3>¿Aguachile o ceviche?</h3>
-        <div class="vs">
-          <div><b>Aguachile</b>Camarón bañado en un caldo de chile y limón, con pepino y cebolla morada.</div>
-          <div class="x script">vs</div>
-          <div><b>Ceviche</b>Mariscos picaditos, curados en limón y mezclados con verdura fresca.</div>
-        </div>
-      </div>
-      <div class="card c3"><h3>Callo de hacha</h3><p>El músculo de un molusco de concha grande, la hacha. Delicado y dulzón; el lujo de la carta.</p></div>
-      <div class="card c4"><h3>Tiradito</h3><p>Pescado en láminas delgadas, bañado en salsa al momento. Aquí: tropical o sellado de la casa.</p></div>
-      <div class="card c5"><h3>Gobernador</h3><p>Taco dorado de camarón con queso gratinado. Nació en Sinaloa y aquí es favorito de la casa.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- CHELA -->
 <section class="chela" id="chela">
-  <div class="wrap">
-    <span class="eyebrow">el ritual</span>
-    <h2 class="h2">Arma tu chela.</h2>
-    <p class="sub">Escoge cerveza y vaso preparado. El ceviche sabe distinto con chela al lado.</p>
-    <div class="armar">
-      <figure class="chfoto"><img class="" src="https://images.unsplash.com/photo-1726514736662-39440f265356?w=640&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1726514736662-39440f265356?w=400&q=70&auto=format&fit=crop 400w, https://images.unsplash.com/photo-1726514736662-39440f265356?w=640&q=70&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1726514736662-39440f265356?w=900&q=70&auto=format&fit=crop 900w" sizes="(max-width:820px) 90vw, 300px" alt="Michelada con camarón" loading="lazy" decoding="async"></figure>
-      <div class="paso"><h3>1 · La cerveza</h3><div class="opts" id="cervezas"></div></div>
-      <div class="paso"><h3>2 · El vaso</h3><div class="opts" id="vasos"></div></div>
-      <div class="vaso">
-        <svg viewBox="0 0 92 120" aria-hidden="true"><defs><clipPath id="vc"><path d="M10 8h72l-8 106H18z"/></clipPath></defs><g clip-path="url(#vc)"><rect width="92" height="120" fill="#22305a"/><rect id="liq" x="0" y="30" width="92" height="90" fill="#f2b33d"/></g><path d="M10 8h72l-8 106H18z" fill="none" stroke="#fff" stroke-width="3"/><path id="escarcha" d="M10 8h72" stroke="#E1352B" stroke-width="7" stroke-linecap="round"/><circle cx="76" cy="10" r="9" fill="#7DBE3C" stroke="#cfe98a" stroke-width="2"/></svg>
-        <div id="chelaNom" style="font-weight:700">Tecate + vaso chelado</div>
-        <div class="total" id="chelaTot">$70</div>
-        <button class="btn chile" id="chelaAdd" style="padding:12px 18px;font-size:16px">+ A la comanda</button>
-      </div>
-    </div>
-    <p style="margin-top:14px;font-size:14px;color:#6a667e">Venta de alcohol solo a mayores de 18 años.</p>
-  </div>
+  <svg class="onda" style="bottom:auto;top:-1px;fill:var(--cream);animation-name:ondaI"><use href="#onda" transform="scale(1 -1) translate(0 -70)"/></svg>
+  <div class="w"><div><h2 class="apa">Arma tu chela</h2>
+    <fieldset><legend>Tu cerveza</legend><div class="ops" id="cz"></div></fieldset>
+    <fieldset><legend>Tu vaso</legend><div class="ops" id="vs"></div></fieldset>
+    <div class="cuenta"><span class="d" id="ct"></span><button class="b" id="cadd">A la comanda</button></div>
+    <p class="nota">Venta de alcohol solo a mayores de 18 años.</p></div>
+  <svg class="vaso" id="vaso" viewBox="0 0 300 440" role="img" aria-label="Vaso de cerveza preparada"></svg></div>
+  <svg class="onda" style="fill:#2b8fd6"><use href="#onda"/></svg>
 </section>
 
-<!-- PEQUES -->
-<section class="peques" id="peques">
-  <div class="wrap">
-    <span class="eyebrow" style="color:var(--talavera)">menú infantil</span>
-    <h2 class="h2">Para los peques del puerto.</h2>
-    <p class="sub">Crujientes, sin espinas y con papas. Para que toda la familia coma a gusto.</p>
-    <div class="kids rv" id="kids"></div>
-    <div class="incluye">Nuggets y dedos van con <b>papas a la francesa, pepino y zanahoria</b>. Agrega agua de sabor o jugo por <b>$20</b>.</div>
-  </div>
-</section>
+<section class="peq" id="peques"><div id="peces" aria-hidden="true"></div><div class="w">
+  <h2 class="apa">Los peques también comen</h2>
+  <div class="g"><p class="l">Los nuggets y los dedos van con papas a la francesa, pepino y zanahoria. Los peces se espantan si los tocas.</p><ul id="kids"></ul></div>
+</div><svg class="onda" style="fill:#0c1220"><use href="#onda"/></svg></section>
 
-<!-- VISITA -->
-<section class="visita" id="visita">
-  <div class="wrap">
-    <span class="eyebrow" style="color:var(--lima)">visítanos</span>
-    <h2 class="h2">Te esperamos con la mesa puesta.</h2>
-    <div class="vgrid rv">
-      <div class="vcard"><h3>Dónde</h3><p>[Calle y número], [Colonia], Puebla <span class="porconf">POR CONFIRMAR</span></p><a class="pill" style="margin-top:14px;background:#fff;color:var(--navy)" href="https://www.google.com/maps/search/?api=1&query=Aguachil%C3%ADn%20Marisquer%C3%ADa%20Mexicana%20Puebla" target="_blank" rel="noopener">Cómo llegar →</a></div>
-      <div class="vcard"><h3>Horario</h3><p>[Días y horas] <span class="porconf">POR CONFIRMAR</span></p><p style="font-size:15px;opacity:.75;margin-top:8px">Las pescadillas salen solo en fin de semana.</p></div>
-      <div class="vcard"><h3>Pedidos</h3><p>Arma tu comanda aquí y mándala por WhatsApp.</p><a class="pill wa js-wa" style="margin-top:14px" href="#" data-msg="Hola, vengo de la página de Aguachilín. ¿Me pasan su ubicación?">Escribir por WhatsApp</a></div>
-    </div>
+<section class="vis" id="visita"><img src="https://images.unsplash.com/photo-1534715960457-62713a563bf6?w=1600&amp;q=70&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/photo-1534715960457-62713a563bf6?w=900&amp;q=70&amp;auto=format&amp;fit=crop 900w, https://images.unsplash.com/photo-1534715960457-62713a563bf6?w=1600&amp;q=70&amp;auto=format&amp;fit=crop 1600w, https://images.unsplash.com/photo-1534715960457-62713a563bf6?w=2200&amp;q=70&amp;auto=format&amp;fit=crop 2200w" sizes="100vw" alt="Atardecer en el mar de Mazatlán" decoding="async" loading="lazy" class="mar"><div class="w">
+  <h2 class="apa">El mar también llega a Puebla</h2>
+  <div class="dat">
+    <div><h3>Dónde</h3><p>Dirección por confirmar.</p><a class="b" href="https://www.google.com/maps/search/?api=1&query=Aguachil%C3%ADn%20Marisquer%C3%ADa%20Mexicana%20Puebla" target="_blank" rel="noopener">Buscar en Maps</a></div>
+    <div><h3>Cuándo</h3><p>Horario por confirmar. Las pescadillas salen solo en fin de semana.</p></div>
+    <div><h3>Pedidos</h3><p>Arma tu comanda y mándala, o escríbenos.</p><a class="b js-wa" data-msg="Hola, vengo de la página de Aguachilín. ¿Me pasan su ubicación?" href="#">WhatsApp</a></div>
   </div>
-</section>
+  <div class="firma" id="firma"><svg class="pal2" viewBox="0 -2 678.4 76" role="img" aria-label="Aguachilín"><path d="M-0.9 72 30.3 2H46.3L77.6 72H60.6L35 10.2H41.4L15.7 72ZM14.7 57 19 44.7H55L59.4 57Z"/><path d="M119.9 73.2Q111.6 73.2 104.7 70.6Q97.7 67.9 92.6 63Q87.4 58.1 84.6 51.5Q81.7 44.9 81.7 37Q81.7 29.1 84.6 22.5Q87.4 15.9 92.6 11Q97.8 6.1 104.8 3.4Q111.8 0.8 120.2 0.8Q129.5 0.8 137 3.9Q144.4 7 149.5 12.9L139.1 22.5Q135.3 18.5 130.8 16.5Q126.3 14.6 121 14.6Q115.9 14.6 111.7 16.2Q107.5 17.8 104.5 20.8Q101.4 23.8 99.8 27.9Q98.1 32 98.1 37Q98.1 41.9 99.8 46Q101.4 50.1 104.5 53.1Q107.5 56.2 111.7 57.8Q115.8 59.4 120.8 59.4Q125.6 59.4 130.2 57.8Q134.7 56.3 139 52.6L148.2 64.3Q142.5 68.6 134.9 70.9Q127.4 73.2 119.9 73.2ZM148.2 64.3 133.4 62.2V35.9H148.2Z"/><path d="M195.5 73.2Q180.6 73.2 172.2 64.9Q163.8 56.6 163.8 41.2V2H180V40.6Q180 50.6 184.1 55Q188.2 59.4 195.6 59.4Q203 59.4 207.1 55Q211.2 50.6 211.2 40.6V2H227.2V41.2Q227.2 56.6 218.8 64.9Q210.4 73.2 195.5 73.2Z"/><path d="M235.2 72 266.4 2H282.4L313.7 72H296.7L271.1 10.2H277.5L251.8 72ZM250.8 57 255.1 44.7H291.1L295.5 57Z"/><path d="M355.7 73.2Q347.6 73.2 340.7 70.6Q333.7 67.9 328.6 63Q323.5 58.1 320.7 51.5Q317.8 44.9 317.8 37Q317.8 29.1 320.7 22.5Q323.5 15.9 328.7 11Q333.8 6.1 340.7 3.4Q347.6 0.8 355.8 0.8Q364.9 0.8 372.2 3.9Q379.6 7.1 384.6 13.2L374.2 22.8Q370.6 18.7 366.2 16.6Q361.8 14.6 356.6 14.6Q351.7 14.6 347.6 16.2Q343.5 17.8 340.5 20.8Q337.5 23.8 335.9 27.9Q334.2 32 334.2 37Q334.2 42 335.9 46.1Q337.5 50.2 340.5 53.2Q343.5 56.2 347.6 57.8Q351.7 59.4 356.6 59.4Q361.8 59.4 366.2 57.3Q370.6 55.3 374.2 51.1L384.6 60.7Q379.6 66.8 372.2 70Q364.9 73.2 355.7 73.2Z"/><path d="M443.8 72V2H460V72ZM395.8 72V2H412V72ZM410.8 43.3V29.6H445V43.3Z"/><path class=i d="M476.7 72V18.2H492.3V72ZM484.5 10.7Q480.2 10.7 477.5 8.2Q474.8 5.7 474.8 2Q474.8 -1.7 477.5 -4.2Q480.2 -6.7 484.5 -6.7Q488.8 -6.7 491.5 -4.4Q494.2 -2 494.2 1.7Q494.2 5.6 491.6 8.1Q488.9 10.7 484.5 10.7Z"/><path d="M509.1 72V2H525.3V58.8H560.4V72Z"/><path d="M570.7 72V2H586.9V72Z"/><path d="M604.7 72V2H618.1L659.4 52.4H652.9V2H668.9V72H655.6L614.2 21.6H620.7V72Z"/></svg></div>
+  <div class="cred"><span>Precios en pesos mexicanos, sujetos a cambio.</span><span>Fotos de muestra en Unsplash: Carlos Dávila Cepeda, Daniel Arriola, Silvia Trigo, Sheri Silver, Alimentos Fotogénicos y Carlos Gomezcésar.</span></div>
+</div></section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div><span class="word">AGUACH<i style="font-style:normal;color:#E1352B">i</i>LIN</span><br>Marisquería Mexicana · Puebla · ¡Aquí sí pica sabroso!</div>
-    <div>Precios en pesos mexicanos, sujetos a cambio.<br>Fotos de muestra: Carlos Dávila Cepeda, Daniel Arriola, Silvia Trigo, Sheri Silver, Alimentos Fotogénicos y Carlos Gomezcésar en Unsplash.</div>
-  </div>
-</footer>
-
-<!-- comanda -->
-<a class="fab js-wa" id="fab" href="#" data-msg="Hola, vengo de la página de Aguachilín." aria-label="Escribir por WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
-<div class="barra" id="barra"><button class="ver" id="ver"><span><span class="n" id="n">0</span>Ver mi comanda</span><span id="tot">$0</span></button></div>
+<a class="fab js-wa no" id="fab" href="#" data-msg="Hola, vengo de la página de Aguachilín." aria-label="Escribir por WhatsApp"><svg width="30" height="30" fill="#fff"><use href="#wa"/></svg></a>
+<div class="barra" id="barra"><button data-ver id="ver"><span id="n">0</span><span>Mi comanda</span><span id="tot">$0</span></button></div>
+<div class="vh" id="aviso" aria-live="polite"></div>
 <div class="velo" id="velo"></div>
-<div class="ticket" id="ticket" role="dialog" aria-modal="true" aria-label="Tu comanda">
-  <button class="cerrar" id="cerrar" aria-label="Cerrar">×</button>
-  <div class="cab"><b class="word">AGUACH<i>i</i>LIN</b><small>tu comanda</small></div>
-  <div id="lineas"></div>
-  <div id="pie">
-    <div class="tot"><span>Total</span><span id="tot2">$0</span></div>
-    <div class="modo" role="group" aria-label="¿Cómo lo quieres?"><button data-m="Para comer allá" aria-pressed="true">Comer allá</button><button data-m="Para llevar" aria-pressed="false">Para llevar</button></div>
-    <input id="nombre" placeholder="Tu nombre" autocomplete="given-name">
-    <textarea id="nota" rows="2" placeholder="¿Algo más? Ej.: sin cebolla, 4 personas a las 3 pm"></textarea>
-    <a class="btn mandar" id="mandar" href="#">Mandar por WhatsApp</a>
-    <p class="leyenda">Te confirman disponibilidad y tiempo por WhatsApp.</p>
-  </div>
+<div class="tk" id="tk" role="dialog" aria-modal="true" aria-label="Tu comanda" inert>
+  <button class="x" id="x" aria-label="Cerrar">×</button>
+  <div class="c"><svg class="iso" viewBox="0 0 149 104" aria-hidden="true"><path class="ch" d="M29.5 96.9C28.9 96.9 27.4 96.9 26.2 96.9C24.8 96.9 23.7 96.8 23.1 96.8C21.8 96.6 19.3 96.4 18.4 96.4C17.2 96.3 16.7 96.2 16.1 96.0C15.6 95.8 14.9 95.7 13.8 95.5C12.7 95.4 12.0 95.2 11.6 95.1C11.3 95.0 10.6 94.8 10.1 94.7C8.6 94.4 5.6 93.1 4.7 92.3C3.3 91.2 3.0 89.3 4.0 88.4C4.9 87.6 6.4 87.2 8.9 87.1C10.7 87.0 11.3 86.9 12.0 86.7C12.7 86.5 14.4 86.2 15.4 86.1C16.6 86.0 19.0 85.4 20.3 85.1C20.9 84.9 21.8 84.6 22.4 84.5C23.8 84.2 25.4 83.6 26.8 83.0C27.5 82.7 28.3 82.4 28.7 82.2C29.0 82.1 29.5 81.9 29.8 81.7C31.1 81.0 31.4 80.8 32.1 80.6C33.5 80.0 34.5 79.3 37.9 76.7C38.3 76.5 38.8 76.0 39.2 75.7C39.6 75.5 40.2 75.0 40.6 74.6C41.0 74.2 41.8 73.5 42.4 72.9C43.0 72.3 43.7 71.6 44.1 71.2C44.4 70.8 44.9 70.2 45.3 69.8C45.6 69.4 46.0 68.9 46.3 68.6C46.5 68.3 46.9 67.8 47.2 67.5C47.9 66.7 48.8 65.4 49.9 63.8C50.4 63.0 51.1 62.0 51.4 61.6C51.8 61.1 52.2 60.5 52.3 60.2C52.5 59.9 52.8 59.4 53.0 59.0C53.3 58.7 53.8 57.7 54.3 56.8C54.8 56.0 55.6 54.4 56.2 53.5C57.9 50.4 58.3 49.6 58.8 48.3C59.3 47.0 59.4 46.8 60.0 45.5C60.3 45.1 60.6 44.3 60.8 43.8C61.0 43.3 61.3 42.5 61.5 42.0C62.0 41.1 62.6 39.6 63.1 38.3C63.3 37.9 63.7 37.1 63.9 36.7C64.2 36.3 64.6 35.5 64.9 34.9C65.1 34.4 65.5 33.5 65.8 33.0C66.5 31.5 67.3 30.2 68.2 29.2C68.4 29.0 68.9 28.4 69.2 28.0C71.2 25.3 73.7 23.5 76.9 22.6C77.3 22.5 77.8 22.4 78.0 22.3C79.9 21.6 83.0 21.5 87.8 22.0C90.0 22.2 90.2 22.1 91.2 19.2C92.6 14.9 92.3 10.0 90.4 7.2C89.4 5.7 89.5 4.6 90.7 3.7C94.3 0.9 97.3 4.6 97.1 11.5C97.0 12.8 96.8 16.1 96.7 16.5C96.2 19.2 95.7 20.6 95.0 22.1C94.1 23.9 94.2 24.3 96.1 25.9C96.5 26.2 97.0 26.8 97.3 27.1C97.5 27.4 98.0 27.9 98.3 28.2C98.9 28.9 98.9 29.0 99.4 30.3C100.1 32.1 100.2 33.0 100.0 36.4C99.9 37.4 99.8 38.5 99.8 38.9C99.8 39.2 99.7 39.9 99.6 40.4C99.5 40.9 99.4 41.9 99.4 42.5C99.2 44.1 99.1 44.5 98.5 44.9C97.8 45.3 97.1 45.7 96.7 46.0C96.5 46.1 96.2 46.3 96.0 46.3C95.8 46.3 95.5 46.4 95.4 46.4C94.2 46.6 93.7 46.2 93.7 45.0C93.8 44.5 93.9 44.3 94.4 42.8C95.1 40.9 95.3 39.5 95.3 36.6C95.3 30.8 93.8 28.4 88.9 26.3C86.5 25.3 82.3 24.9 80.5 25.5C76.8 26.7 76.4 27.0 73.9 29.3C73.3 29.8 72.8 30.3 72.6 30.6C72.5 30.8 72.1 31.3 71.9 31.7C71.6 32.1 71.1 32.9 70.7 33.5C69.6 35.2 68.6 37.2 68.1 39.3C67.8 40.5 67.7 40.8 67.3 41.4C67.2 41.7 67.0 42.2 66.9 42.6C66.6 43.6 65.8 45.4 65.1 46.6C64.9 46.9 64.6 47.5 64.4 48.0C64.1 48.9 63.0 51.0 62.7 51.5C62.3 52.2 61.1 54.4 60.7 55.2C60.5 55.6 60.1 56.3 59.9 56.7C59.7 57.0 59.4 57.6 59.2 57.9C58.8 58.8 57.9 60.3 57.1 61.3C56.8 61.8 56.1 62.9 55.5 63.7C54.8 64.8 54.3 65.6 53.6 66.3C53.1 66.9 52.4 67.7 52.2 68.0C52.0 68.3 51.4 68.9 50.9 69.4C50.5 69.9 49.8 70.6 49.5 71.0C49.1 71.5 48.7 71.9 48.5 72.1C48.4 72.2 47.8 72.7 47.4 73.1C47.0 73.5 46.3 74.1 46.0 74.4C45.6 74.7 45.1 75.1 44.8 75.4C44.6 75.7 44.1 76.1 43.8 76.4C43.4 76.7 42.9 77.1 42.6 77.3C42.3 77.6 41.9 78.0 41.6 78.3C41.3 78.5 40.8 78.9 40.5 79.2C40.2 79.5 39.7 79.9 39.3 80.1C39.0 80.4 38.5 80.8 38.2 81.1C37.9 81.3 37.3 81.7 37.0 81.9C36.6 82.1 36.0 82.5 35.6 82.8C33.3 84.3 31.3 85.3 29.8 86.0C29.3 86.2 28.8 86.4 28.7 86.5C28.5 86.5 27.9 86.8 27.3 87.0C26.7 87.2 25.8 87.5 25.4 87.7C24.0 88.3 23.5 88.5 21.6 89.0C17.5 90.0 16.2 90.4 15.8 90.9C15.1 91.7 16.5 92.3 19.4 92.5C20.1 92.5 21.0 92.6 21.4 92.6C22.4 92.7 26.3 92.8 26.6 92.8C27.3 92.7 28.8 92.6 29.2 92.5C29.5 92.5 30.0 92.4 30.4 92.4C30.8 92.3 31.7 92.2 32.4 92.2C34.6 92.0 39.6 91.1 42.0 90.3C43.0 90.0 44.3 89.6 45.1 89.4C46.3 89.1 46.8 88.9 49.5 87.8C51.3 87.0 55.5 84.8 56.6 84.0C56.9 83.9 57.7 83.3 58.4 82.9C60.4 81.5 61.0 81.0 61.6 80.6C61.8 80.4 62.3 80.0 62.6 79.8C62.8 79.7 63.6 79.0 64.3 78.4C64.9 77.8 65.7 77.1 66.0 76.9C66.3 76.6 67.6 75.4 68.9 74.1C71.6 71.4 71.6 71.4 72.1 71.7C72.4 72.0 72.4 72.2 72.5 73.9C72.6 76.3 72.4 77.0 71.8 77.6C71.0 78.4 70.0 79.3 69.4 79.7C69.1 79.9 68.4 80.4 68.0 80.8C67.4 81.5 67.0 81.8 65.4 82.9C64.4 83.5 63.3 84.3 63.0 84.6C62.2 85.2 61.6 85.6 60.7 86.1C60.3 86.3 59.7 86.7 59.3 87.0C58.8 87.3 58.2 87.7 57.5 88.0C56.9 88.3 56.0 88.8 55.5 89.1C55.0 89.5 54.2 90.0 53.6 90.3C53.0 90.5 52.4 90.8 52.3 90.9C52.1 91.0 51.5 91.3 51.0 91.5C50.5 91.8 49.8 92.1 49.5 92.2C49.2 92.3 48.4 92.7 47.8 92.9C47.1 93.2 46.2 93.6 45.8 93.8C43.4 94.8 41.8 95.3 39.0 95.8C38.3 95.9 37.2 96.2 36.6 96.3C35.7 96.6 35.3 96.6 34.4 96.7C33.9 96.7 33.0 96.8 32.4 96.8C30.9 97.0 30.6 97.0 29.5 96.9zM58.1 67.6C57.8 67.4 58.2 66.6 59.6 64.7C60.0 64.3 60.5 63.5 60.8 63.0C61.1 62.6 61.5 61.9 61.7 61.6C62.2 60.9 63.2 59.2 64.0 57.6C64.3 57.0 64.7 56.2 64.9 55.8C65.5 54.7 65.9 53.9 66.8 51.5C67.3 50.4 67.8 49.2 67.9 49.0C68.3 48.2 69.0 46.2 69.5 44.4C70.5 40.8 72.2 37.3 74.1 34.9C75.9 32.6 80.5 30.0 81.3 30.7C81.7 31.1 81.5 31.4 80.6 32.5C80.3 32.7 79.9 33.3 79.7 33.7C79.5 34.0 79.1 34.6 78.9 34.8C78.3 35.5 78.2 35.7 77.4 37.0C77.1 37.6 76.6 38.5 76.3 39.0C75.7 40.0 75.5 40.5 75.0 41.7C74.7 42.2 74.4 43.1 74.1 43.5C73.9 44.1 73.7 44.7 73.6 45.1C73.1 46.9 73.1 47.2 72.6 48.2C72.3 48.7 72.0 49.5 71.8 50.0C71.1 52.0 70.9 52.6 70.2 53.2C70.0 53.5 69.6 54.0 69.4 54.3C68.7 55.2 67.5 57.0 67.2 57.4C65.8 59.8 65.1 60.8 63.0 63.0C62.6 63.4 62.2 63.9 62.0 64.1C61.2 65.2 59.0 67.4 58.5 67.6C58.2 67.7 58.2 67.7 58.1 67.6z"/><path d="M101.1 96.8C98.3 96.7 95.7 96.2 93.8 95.4C93.3 95.2 92.5 94.9 92.0 94.7C90.5 94.1 88.3 93.1 87.5 92.4C87.3 92.3 86.7 91.9 86.2 91.6C85.4 91.0 84.4 90.1 83.3 89.0C80.8 86.4 80.9 86.5 80.1 85.3C79.3 84.1 79.3 84.1 79.0 83.2C78.8 82.8 78.5 82.0 78.2 81.5C77.8 80.8 77.7 80.4 77.5 79.8C76.0 73.5 76.1 70.3 78.3 64.7C78.9 62.9 80.9 59.5 82.0 58.3C82.3 57.9 82.8 57.3 83.1 56.8C83.7 55.9 85.2 54.4 86.6 53.5C89.9 51.2 91.3 50.4 92.7 49.8C93.0 49.7 93.6 49.4 94.0 49.2C94.5 48.9 95.0 48.7 95.2 48.6C95.8 48.3 96.3 48.2 97.4 48.1C97.9 48.1 98.6 48.0 99.1 47.9C99.5 47.8 100.2 47.7 100.6 47.7C101.0 47.7 101.6 47.6 101.9 47.5C102.5 47.3 102.6 47.3 106.0 47.4C108.2 47.4 109.7 47.4 110.1 47.3C110.5 47.3 115.5 47.3 123.2 47.2C137.6 47.2 136.5 47.3 137.8 46.4C139.6 45.3 140.2 43.8 139.8 41.6C139.4 39.0 137.4 37.4 134.5 37.0C132.8 36.8 132.6 36.8 131.8 37.0C131.4 37.1 130.8 37.2 130.5 37.3C129.3 37.4 127.6 37.9 126.1 38.6C123.2 39.9 120.2 40.4 117.6 40.2C114.9 40.0 115.1 40.1 112.8 38.9C111.1 38.1 110.6 37.8 110.2 37.2C109.1 36.0 109.6 35.3 111.1 36.0C113.5 36.9 113.6 37.0 117.1 36.9C120.3 36.9 120.4 36.9 122.4 36.4C123.8 36.1 123.9 36.0 126.3 35.0C130.7 33.1 130.7 33.1 133.5 33.2C138.4 33.3 142.0 35.5 143.6 39.4C145.1 42.8 144.6 46.4 142.0 50.2C140.6 52.3 140.6 52.3 138.4 54.5C136.2 56.7 135.4 57.4 134.1 58.5C133.6 58.9 132.8 59.6 132.4 60.0C130.7 61.6 129.2 62.7 127.7 63.5C127.3 63.7 126.6 64.1 126.3 64.4C125.9 64.6 125.3 65.1 124.8 65.3C124.4 65.5 123.7 65.9 123.2 66.1C122.8 66.4 122.2 66.7 121.8 66.8C121.0 67.2 120.2 67.6 119.1 68.2C118.1 68.7 117.5 69.0 116.3 69.3C115.8 69.4 114.9 69.7 114.3 69.9C112.7 70.4 111.1 70.8 109.4 71.0C109.0 71.1 108.5 71.1 108.2 71.2C108.0 71.3 107.6 71.4 107.4 71.4C104.7 71.8 103.3 72.3 102.2 73.4C101.8 73.7 101.3 74.2 100.9 74.5C98.6 76.6 97.4 80.6 98.2 83.5C99.4 88.1 103.1 91.3 107.3 91.4C108.9 91.5 108.9 91.4 109.2 88.7C109.4 87.3 109.8 85.9 110.7 84.3C112.5 80.9 116.2 78.2 120.3 77.4C122.4 77.0 122.6 77.0 126.9 77.3C130.4 77.5 130.9 77.8 130.8 79.3C130.7 80.4 130.5 81.0 129.7 82.0C129.5 82.3 128.9 83.1 128.5 83.8C127.6 85.2 127.4 85.6 126.9 86.0C126.5 86.4 125.6 87.4 124.9 88.4C124.4 89.1 122.7 90.7 122.3 90.9C122.1 91.0 121.7 91.2 121.5 91.3C120.8 91.5 119.9 92.0 119.4 92.4C119.1 92.6 118.6 92.9 118.3 93.1C118.0 93.3 117.5 93.5 117.2 93.7C116.3 94.3 116.0 94.4 114.7 94.8C113.3 95.3 110.5 96.0 109.4 96.2C109.1 96.2 108.5 96.3 108.2 96.4C106.4 96.8 104.0 97.0 101.1 96.8zM96.7 91.4C97.1 91.2 97.0 90.8 96.4 90.0C95.3 88.6 94.3 86.5 93.7 84.1C93.2 82.5 92.8 82.3 90.8 82.9C89.9 83.1 89.9 83.1 87.9 83.1C85.7 83.1 85.6 83.1 85.4 83.5C85.1 84.4 87.3 86.8 90.2 88.9C92.5 90.5 95.9 91.8 96.7 91.4zM115.4 89.2C116.2 88.9 117.4 88.2 118.0 87.6C118.3 87.4 118.9 87.0 119.2 86.8C121.9 84.7 123.4 82.1 122.0 81.7C121.2 81.5 118.0 82.8 117.0 83.9C116.7 84.1 116.2 84.7 115.8 85.0C115.1 85.8 114.7 86.4 114.2 87.6C113.6 89.3 114.0 89.8 115.4 89.2zM88.6 78.8C91.2 78.5 94.6 76.2 94.6 74.8C94.6 74.2 94.2 73.9 93.1 73.7C92.6 73.6 92.1 73.5 90.4 72.8C88.8 72.2 87.4 71.2 86.0 69.7C84.7 68.3 84.6 68.1 84.0 66.9C83.1 65.0 82.4 65.3 81.9 67.8C81.8 68.3 81.6 68.9 81.5 69.3C81.0 70.7 81.0 72.4 81.4 74.4C81.9 76.3 83.3 77.7 85.6 78.5C86.8 78.8 87.6 78.9 88.6 78.8zM97.3 69.4C98.5 69.0 98.5 68.5 97.2 66.9C95.8 65.2 95.9 65.2 95.1 63.4C94.2 61.1 94.0 59.0 94.5 56.4C94.9 54.8 94.8 54.4 94.0 54.5C92.6 54.6 88.4 57.9 87.6 59.4C86.1 62.4 88.2 67.0 91.9 68.8C93.4 69.5 96.1 69.8 97.3 69.4zM110.3 66.2C111.0 66.1 112.1 65.8 112.6 65.6C113.2 65.4 114.0 65.2 114.5 65.1C115.6 64.8 116.4 64.5 117.2 64.1C117.5 63.9 118.4 63.5 119.0 63.2C120.3 62.6 121.8 61.8 122.5 61.3C122.8 61.1 123.6 60.6 124.2 60.3C124.9 59.9 125.7 59.4 126.1 59.1C126.4 58.9 127.1 58.4 127.5 58.1C128.0 57.9 128.5 57.5 128.7 57.3C129.0 57.1 129.4 56.6 129.8 56.3C133.1 53.5 134.1 52.0 132.9 51.5C132.3 51.2 125.2 51.1 122.9 51.3C122.4 51.4 120.7 51.4 119.1 51.4C116.8 51.4 116.2 51.4 115.6 51.5C114.9 51.7 114.4 51.7 112.6 51.6C104.8 51.6 104.3 51.6 102.3 52.8C100.8 53.7 99.4 55.6 99.1 57.2C98.2 61.2 100.2 65.1 103.8 66.2C105.3 66.7 108.2 66.7 110.3 66.2zM120.2 58.3C117.9 57.8 117.8 54.4 120.0 53.6C122.0 52.7 124.1 54.6 123.4 56.8C123.1 57.8 121.4 58.6 120.2 58.3z"/></svg><b>Tu comanda</b></div>
+  <div id="lns"></div>
+  <div id="pt"><div class="tt2"><span>Total</span><span id="tot2"></span></div>
+    <div class="mo" role="group" aria-label="¿Cómo lo quieres?"><button data-m="para comer allá" aria-pressed="true">Comer allá</button><button data-m="para llevar" aria-pressed="false">Para llevar</button></div>
+    <label>Tu nombre<input id="nombre" autocomplete="given-name"></label>
+    <label>¿Algo más?<textarea id="nota" rows="2" placeholder="Sin cebolla, 4 personas a las 3 pm…"></textarea></label>
+    <a class="b" id="mandar" href="#" target="_blank" rel="noopener">Mandar por WhatsApp</a>
+    <p class="nota" style="text-align:center">Te confirman disponibilidad y tiempo por WhatsApp.</p></div>
 </div>
-<div class="toast" id="toast"></div>
-
+<div id="ola" aria-hidden="true"><svg><use href="#onda"/></svg><i></i><svg><use href="#onda"/></svg></div>
 <script>
-// ⚠️ Cambiar por el WhatsApp real del negocio: 52 + 10 dígitos
-const WA = '52XXXXXXXXXX';
-const SALSA = {verde:'#7DBE3C', negro:'#3B2A20', rojo:'#E1352B'};
-const MENU = [
-  {id:'aguachiles', nom:'Aguachiles', nota:'Salseado a elegir: verde, negro o rojo.', ico:'🌶️', items:[
-    {id:'ag-curtido', n:'Aguachile de camarón curtido', p:230, s:1},
-    {id:'ag-cocido', n:'Aguachile de camarón cocido', p:230, s:1},
-    {id:'ag-mixto', n:'Aguachile mixto', d:'Pescado, camarón y pulpo', p:270, s:1},
-  ]},
-  {id:'ceviches', nom:'Ceviches', nota:'Salseado a elegir: verde, negro o rojo.', ico:'🍋', items:[
-    {id:'ce-pescado', n:'Ceviche de pescado', p:180, s:1},
-    {id:'ce-curtido', n:'Ceviche de camarón curtido', p:230, s:1},
-    {id:'ce-cocido', n:'Ceviche de camarón cocido', p:230, s:1},
-    {id:'ce-mixto', n:'Ceviche mixto', d:'Pescado, camarón y pulpo', p:270, s:1},
-  ]},
-  {id:'especialidades', nom:'Especialidades', ico:'⚓', items:[
-    {id:'tostadas', n:'Tostadas de carnitas de atún', d:'Tres tostadas sobre cama de aguacate, bañadas con salsa de la casa. 3 piezas.', p:200, tag:'Favorito de la casa'},
-    {id:'gober', n:'Tacos gobernador', d:'Tortilla dorada rellena de camarón y queso gratinado. 3 piezas.', p:200, tag:'Favorito de la casa'},
-    {id:'caldo-cam', n:'Caldo de camarón', d:'Preparado al momento.', p:150},
-    {id:'tosti', n:'Tostiaguachile', d:'Aguachile servido en la bolsa de totopos.', p:110, s:2},
-  ]},
-  {id:'nuevas', nom:'Nuevas especialidades', ico:'✨', items:[
-    {id:'caldo-mixto', n:'Caldo mixto', d:'Camarón, pulpo y pescado', p:200, tag:'Nuevo'},
-    {id:'pescadillas', n:'Pescadillas', p:120, tag:'Solo fin de semana'},
-    {id:'callos-pes', n:'Callos de pescado', p:180, tag:'Nuevo'},
-    {id:'coctel', n:'Cóctel de camarón', p:200, tag:'Nuevo'},
-    {id:'coctel-mixto', n:'Cóctel de camarón mixto', d:'Camarón con pulpo', p:250, tag:'Nuevo'},
-  ]},
-  {id:'especiales', nom:'Mariscos especiales', ico:'🦪', items:[
-    {id:'callo-hacha', n:'Callo de hacha', p:400},
-    {id:'botana', n:'Botana especial', d:'Camarón, pulpo y callo de hacha. Para compartir.', p:680},
-    {id:'tir-tropical', n:'Tiradito de atún tropical', p:200},
-    {id:'tir-sellado', n:'Tiradito sellado Aguachilín', p:200},
-  ]},
-  {id:'postres', nom:'Postres', ico:'🍰', items:[
-    {id:'pay-limon', n:'Pay de limón', p:59},
-    {id:'volcan', n:'Volcán de chocolate', d:'Con helado de vainilla', p:80},
-    {id:'paleta', n:'Paleta de hielo de fruta natural', p:25},
-    {id:'pay-datil', n:'Pay de dátil y nuez', p:68},
-    {id:'arroz', n:'Arroz con leche', p:45},
-  ]},
-  {id:'bebidas', nom:'Bebidas y chelas', ico:'🍺', items:[
-    {id:'agua', n:'Agua natural', p:30},
-    {id:'agua-sabor', n:'Agua de sabor', p:38},
-    {id:'refresco', n:'Refresco', d:'Familia Coca-Cola', p:40},
-    {id:'carta', n:'Carta Blanca', p:45, alc:1},
-    {id:'ultra', n:'Michelob Ultra', p:50, alc:1},
-    {id:'tecate', n:'Tecate', p:45, alc:1},
-    {id:'chelado', n:'Vaso chelado', p:25},
-    {id:'negras', n:'Vaso con salsas negras', p:35},
-    {id:'clamato', n:'Vaso con clamato', p:40},
-  ]},
-];
-const KIDS = [
-  {id:'nuggets', n:'Nuggets de pollo', p:105, em:'🐔', d:'Crujientes y doraditos'},
-  {id:'dedos-pes', n:'Dedos de pescado', p:109, em:'🐟', d:'Suavecitos y sin espinas'},
-  {id:'dedos-queso', n:'Dedos de queso', p:109, em:'🧀', d:'Queso derretido por dentro'},
-  {id:'pizzas', n:'Mini pizzas de peperoni', p:109, em:'🍕', d:'Tres minis'},
-  {id:'bebida-kid', n:'Bebida infantil', p:20, em:'🧃', d:'Agua de sabor o jugo'},
-];
-const ALL = {};
-MENU.forEach(c=>c.items.forEach(i=>ALL[i.id]=i)); KIDS.forEach(i=>ALL[i.id]=i);
-const $ = s=>document.querySelector(s);
-const money = n=>'$'+n.toLocaleString('es-MX');
-const wa = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
-document.querySelectorAll('.js-wa').forEach(a=>{a.href=wa(a.dataset.msg);a.target='_blank';a.rel='noopener'});
+// CAMBIAR por el WhatsApp real del negocio: 52 + 10 dígitos. Mientras tenga X, los botones abren WhatsApp para escoger a quién mandarlo.
+const WA='52XXXXXXXXXX';
+const S={verde:{c:'#7DBE3C',ola:'#7DBE3C',t:'#17401f',d:'Verde: fresca y cítrica, con chile verde. La que se pide la primera vez.'},negro:{c:'#3d2718',ola:'#3d2718',t:'#1b110c',d:'Negra: oscura y profunda, con salsas negras.'},rojo:{c:'#E1352B',ola:'#E1352B',t:'#a3190f',d:'Roja: intensa, con chile rojo. La que se siente.'}};
+const MENU=[
+{id:'aguachiles',n:'Aguachiles',i:[['ag-curtido','Aguachile de camarón curtido',230,'',3],['ag-cocido','Aguachile de camarón cocido',230,'',3],['ag-mixto','Aguachile mixto',270,'Pescado, camarón y pulpo',3]]},
+{id:'ceviches',n:'Ceviches',i:[['ce-pescado','Ceviche de pescado',180,'',3],['ce-curtido','Ceviche de camarón curtido',230,'',3],['ce-cocido','Ceviche de camarón cocido',230,'',3],['ce-mixto','Ceviche mixto',270,'Pescado, camarón y pulpo',3]]},
+{id:'especialidades',n:'Especialidades',i:[['tostadas','Tostadas de carnitas de atún',200,'Tres, sobre cama de aguacate y con salsa de la casa',0,'Favorito de la casa'],['gober','Tacos gobernador',200,'Tres, de tortilla dorada con camarón y queso gratinado',0,'Favorito de la casa'],['caldo-cam','Caldo de camarón',150,'Preparado al momento'],['tosti','Tostiaguachile',110,'Servido en la bolsa de totopos',2]]},
+{id:'nuevas',n:'Lo nuevo',i:[['caldo-mixto','Caldo mixto',200,'Camarón, pulpo y pescado'],['pescadillas','Pescadillas',120,'',0,'Solo fin de semana'],['callos-pes','Callos de pescado',180],['coctel','Cóctel de camarón',200],['coctel-mixto','Cóctel de camarón mixto',250,'Camarón con pulpo']]},
+{id:'especiales',n:'Mariscos especiales',i:[['callo-hacha','Callo de hacha',400],['botana','Botana especial',680,'Camarón, pulpo y callo de hacha'],['tir-tropical','Tiradito de atún tropical',200],['tir-sellado','Tiradito sellado Aguachilín',200]]},
+{id:'postres',n:'Postres',i:[['pay-limon','Pay de limón',59],['volcan','Volcán de chocolate',80,'Con helado de vainilla'],['paleta','Paleta de hielo de fruta natural',25],['pay-datil','Pay de dátil y nuez',68],['arroz','Arroz con leche',45]]},
+{id:'bebidas',n:'Bebidas',i:[['agua','Agua natural',30],['agua-sabor','Agua de sabor',38],['refresco','Refresco',40,'Familia Coca-Cola'],['carta','Carta Blanca',45],['ultra','Michelob Ultra',50],['tecate','Tecate',45],['chelado','Vaso chelado',25],['negras','Vaso con salsas negras',35],['clamato','Vaso con clamato',40]]}];
+const KIDS=[['nuggets','Nuggets de pollo',105,'Crujientes y doraditos'],['dedos-pes','Dedos de pescado',109,'Suavecitos y sin espinas'],['dedos-queso','Dedos de queso',109,'Queso derretido por dentro'],['pizzas','Mini pizzas de peperoni',109],['bebida-kid','Agua de sabor o jugo',20,'Para acompañar el platillo']];
+const ALL={};[...MENU.flatMap(c=>c.i),...KIDS].forEach(i=>ALL[i[0]]={n:i[1],p:i[2]});
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],lim=(v,a,b)=>Math.max(a,Math.min(b,v)),mon=n=>'$'+Math.round(n).toLocaleString('es-MX');
+const QUIETO=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const wa=m=>`https://wa.me/${/X/.test(WA)?'':WA}?text=${encodeURIComponent(m)}`;
+$$('.js-wa').forEach(a=>{a.href=wa(a.dataset.msg);a.target='_blank';a.rel='noopener'});
+const guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},lee=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 
-// ---- carta ----
-const tabs=$('#tabs'), carta=$('#carta');
-MENU.forEach((c,ix)=>{
-  const t=document.createElement('button'); t.className='tab'; t.role='tab'; t.textContent=c.nom; t.setAttribute('aria-selected',ix===0);
-  t.onclick=()=>document.getElementById('cat-'+c.id).scrollIntoView({behavior:'smooth'}); t.dataset.c=c.id; tabs.appendChild(t);
-  const sec=document.createElement('div'); sec.className='cat'; sec.id='cat-'+c.id;
-  sec.innerHTML=`<h3>${c.nom}</h3>${c.nota?`<p class="nota">${c.nota}</p>`:''}<div class="items"></div>`;
-  const box=sec.querySelector('.items');
-  c.items.forEach(i=>{
-    const el=document.createElement('article'); el.className='item';
-    const tagc = i.tag==='Nuevo'?'nuevo':i.tag==='Solo fin de semana'?'finde':'';
-    const sal = i.s ? Object.keys(SALSA).filter(k=>i.s===1||k!=='rojo') : [];
-    if(!sal.length){ el.classList.add('simple'); el.innerHTML=`<div class="row"><div>${i.tag?`<span class="tag ${tagc}">${i.tag}</span>`:''}<h4>${i.n}</h4>${i.d?`<p class="desc">${i.d}</p>`:''}</div><div class="pr"><span class="precio">${money(i.p)}</span><button class="add mini" aria-label="Agregar ${i.n}">+</button></div></div>`; }
-    else el.innerHTML=`<div class="row"><div>${i.tag?`<span class="tag ${tagc}">${i.tag}</span>`:''}<h4>${i.n}</h4>${i.d?`<p class="desc">${i.d}</p>`:''}</div><span class="precio">${money(i.p)}</span></div>
-      <div class="acc">${sal.length?`<div class="chips">${sal.map((k,j)=>`<button class="chip" data-k="${k}" aria-pressed="${j===0}" aria-label="Salsa ${k}"><i style="background:${SALSA[k]}"></i>${k}</button>`).join('')}</div>`:''}
-      <button class="add" aria-label="Agregar ${i.n}">+ Agregar</button></div>`;
-    el.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{el.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===ch))});
-    el.querySelector('.add').onclick=e=>{const s=el.querySelector('.chip[aria-pressed=true]'); agregar(i.id, s&&s.dataset.k, e.currentTarget)};
-    box.appendChild(el);
-  });
-  carta.appendChild(sec);
-});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id.slice(4);tabs.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.c===id;t.setAttribute('aria-selected',on);if(on)t.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})})}}),{rootMargin:'-40% 0px -55% 0px'});
-document.querySelectorAll('.cat').forEach(c=>io.observe(c));
+/* ---- dibujos ---- */
+function camaron(p,l){ // cuerpo en C con siete anillos y cola
+  let s='';const n=7,a0=-2.75,da=.62,P=(a,r)=>`${(Math.cos(a)*r).toFixed(1)} ${(Math.sin(a)*r).toFixed(1)}`;
+  const ae=a0+n*da;s+=[-.5,0,.5].map(k=>`<g transform="translate(${P(ae,31).replace(' ',',')}) rotate(${(ae*57.3+90+k*52).toFixed(0)})"><path d="M0 0C-7 9-7 21 0 29C7 21 7 9 0 0z" fill="${p[2]}" stroke="${l}" stroke-width="1.5"/></g>`).join('');
+  for(let i=n-1;i>=0;i--){const t=i/n,w=17-9.5*t,w2=17-9.5*(i+1.2)/n,a=a0+i*da,b=a+da*1.18,m=(a+b)/2;
+    s+=`<path d="M${P(a,31+w)}Q${P(m,31+w+7)} ${P(b,31+w2)}L${P(b,31-w2)}Q${P(m,31-w-1)} ${P(a,31-w)}Q${P(a-.14,31)} ${P(a,31+w)}z" fill="${p[i%2]}" stroke="${l}" stroke-width="1.5" stroke-linejoin="round"/><path d="M${P(a+.16,31+w-3)}Q${P(m,31+w+2)} ${P(b-.2,31+w2-3)}" stroke="#fff" stroke-opacity=".6" stroke-width="2.4" fill="none" stroke-linecap="round"/>`}
+  return s}
+const COC=[['#ff9d78','#ffb795','#f0603f'],'#d9532f'],CUR=[['#e9d9d2','#f5ebe5','#c98f8a'],'#b09a94'];
+const limon=()=>`<circle r="40" fill="#3f8f2a"/><circle r="36" fill="#eef7bf"/>${[...Array(9)].map((_,i)=>`<path transform="rotate(${i*40})" d="M0-5L-9.500-27Q0-37 9.500-27z" fill="#bfdc4c"/>`).join('')}<circle r="3.500" fill="#f4f9d6"/>`;
+const pepino=()=>`<circle r="42" fill="#2d6a2c"/><circle r="37.500" fill="#d3eba0"/><circle r="25" fill="#e8f6c6"/>${[...Array(9)].map((_,i)=>`<ellipse transform="rotate(${i*40}) translate(0-17)" rx="2.600" ry="6" fill="#fbffe9" stroke="#bcd98a"/>`).join('')}`;
+const cebolla=r=>`<g fill="none" stroke-linecap="round"><path d="M${-r} 8A${r} ${r} 0 1 1 ${r} 8" stroke="#8d2a72" stroke-width="10"/><path d="M${-r} 8A${r} ${r} 0 1 1 ${r} 8" stroke="#e9b8dd" stroke-width="5"/></g>`;
+const hoja=()=>`<g fill="#3c8a35" stroke="#256023" stroke-width="1.500"><path d="M0 26C-3 12-3 6 0 0" fill="none" stroke-width="3"/><path d="M0 4C-20 8-26-6-17-12C-22-24-8-30 0-20C8-30 22-24 17-12C26-6 20 8 0 4z"/></g>`;
+const aro=c=>`<circle r="10" fill="none" stroke="${c}" stroke-width="5"/><circle r="2" cx="3" fill="#fdf1b8"/>`;
+const blob=(r,k,t)=>{let d='';for(let i=0;i<=60;i++){const a=i/60*6.2832,q=r+Math.sin(a*5+t)*k+Math.sin(a*3-t*1.3)*k*.7;d+=(i?'L':'M')+(Math.cos(a)*q).toFixed(1)+' '+(Math.sin(a)*q).toFixed(1)}return d+'z'};
 
-// ---- peques ----
-KIDS.forEach(k=>{const d=document.createElement('div');d.className='kid';d.innerHTML=`<h4>${k.n}</h4><p style="font-size:14px;color:#6a667e">${k.d}</p><div class="precio">${money(k.p)}</div><button class="add">+ Agregar</button>`;d.querySelector('.add').onclick=e=>agregar(k.id,null,e.currentTarget);$('#kids').appendChild(d)});
+/* ---- salsa: cambia el color de toda la página ---- */
+let salsa=S[lee('ag-salsa')]?lee('ag-salsa'):'verde',ocup=0;
+$$('.sal3').forEach(g=>g.innerHTML=Object.keys(S).map(k=>`<button data-s="${k}" style="--c:${S[k].c}"><i></i>${k}</button>`).join(''));
+function pon(k){salsa=k;document.body.dataset.salsa=k;$('meta[name=theme-color]').content=S[k].t;$('#desc').textContent=S[k].d;$('#pidePico').textContent=`Pedir aguachile ${k} · $230`;
+  $$('.sal3 button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));$$('#cats .gotas').forEach(g=>elige(g,k))}
+function elige(g,k){const b=g.querySelector(`[data-s=${k}]`);if(!b)return;g.dataset.v=k;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));g.querySelector('span').textContent=k}
+async function tine(k){if(k===salsa||ocup)return;guarda('ag-salsa',k);if(QUIETO)return pon(k);ocup=1;const o=$('#ola');o.style.setProperty('--c',S[k].ola);o.style.visibility='visible';
+  try{await o.animate([{transform:'translateY(125%)'},{transform:'translateY(0)'}],{duration:520,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).finished;pon(k);
+  await o.animate([{transform:'translateY(0)'},{transform:'translateY(-125%)'}],{duration:640,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'}).finished}finally{o.getAnimations().forEach(a=>a.cancel());o.style.visibility='hidden';ocup=0}}
+$$('.sal3 button').forEach(b=>b.onclick=()=>tine(b.dataset.s));
 
-// ---- picómetro ----
-let pico='verde';
-document.querySelectorAll('.salsa').forEach(b=>b.onclick=()=>{pico=b.dataset.s;document.querySelectorAll('.salsa').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#caldo').setAttribute('fill',SALSA[pico]);$('#picoNom').textContent=pico});
-$('#pedirPico').onclick=e=>agregar('ag-curtido',pico,e.currentTarget);
-document.querySelectorAll('.js-add').forEach(b=>b.onclick=()=>agregar(b.dataset.id,b.dataset.s,b));
+/* ---- portada ---- */
+{let n=0;$$('.hero h1>span').forEach(sp=>{const f=(nodo,dst)=>nodo.childNodes.forEach(c=>{if(c.nodeType===3)for(const ch of c.data)dst.append(ch===' '?' ':Object.assign(document.createElement('b'),{textContent:ch,style:`--n:${n++}`}));else{const i=c.cloneNode();dst.append(i);f(c,i)}});const t=sp.cloneNode(true);sp.textContent='';f(t,sp)});
+const p=$('.pica');p.addEventListener('pointerdown',()=>{p.classList.remove('t');void p.offsetWidth;p.classList.add('t')})}
+{const iso=$('.marca .iso').outerHTML.replace('class="iso"','');$('#cinta').innerHTML=(`<span>Aquí sí pica sabroso${iso}</span><span>Aguachiles y ceviches${iso}</span><span>Verde, negro o rojo${iso}</span>`).repeat(4)}
 
-// ---- chela ----
-const CERV=['carta','ultra','tecate'], VAS=[null,'chelado','negras','clamato'];
-let cz='tecate', vs='chelado';
-const VCOL={null:'#f2b33d',chelado:'#f2b33d',negras:'#8a4a1e',clamato:'#d2452f'};
-function pintaChela(){
-  $('#cervezas').innerHTML=CERV.map(k=>`<button class="opt" data-k="${k}" aria-pressed="${k===cz}">${ALL[k].n}<span>${money(ALL[k].p)}</span></button>`).join('');
-  $('#vasos').innerHTML=VAS.map(k=>`<button class="opt" data-v="${k}" aria-pressed="${k===vs}">${k?ALL[k].n.replace('Vaso con ','').replace('Vaso ','vaso '):'Sola'}${k?`<span>+${money(ALL[k].p)}</span>`:''}</button>`).join('');
-  $('#cervezas').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{cz=b.dataset.k;pintaChela()});
-  $('#vasos').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{vs=b.dataset.v==='null'?null:b.dataset.v;pintaChela()});
-  const t=ALL[cz].p+(vs?ALL[vs].p:0);
-  $('#chelaTot').textContent=money(t);
-  $('#chelaNom').textContent=ALL[cz].n+(vs?' + '+ALL[vs].n.replace('Vaso con ','').replace('Vaso ','vaso '):' sola');
-  $('#liq').setAttribute('fill',VCOL[vs]); $('#escarcha').style.opacity=vs?1:0;
-}
-pintaChela();
-$('#chelaAdd').onclick=e=>{agregar(cz,null,e.currentTarget); if(vs) agregar(vs,null)};
+/* ---- plato ---- */
+const plato=$('#plato'),PZ=[];
+{let r='';for(let i=0;i<24;i++)r+=`<g transform="rotate(${i*15})">${i%2?'<circle cy="-250" r="7" fill="#f2b22e"/><path d="M0-268l5-9-5-9-5 9z" fill="#1E4FA8"/>':'<path d="M0-226C-20-242-18-266 0-284C18-266 20-242 0-226z" fill="#1E4FA8"/><path d="M0-238C-8-248-7-260 0-269C7-260 8-248 0-238z" fill="#fffaf0"/>'}</g>`;
+plato.innerHTML=`<ellipse cy="26" cx="8" rx="292" ry="290" fill="#000" opacity=".28"/><g id="aro"><circle r="296" fill="#fffaf0"/><circle r="293" fill="none" stroke="#1E4FA8" stroke-width="6"/>${r}<circle r="216" fill="none" stroke="#1E4FA8" stroke-width="5"/></g><circle r="209" fill="#efe4cc"/><circle r="200" cy="5" fill="#fbf5e6"/><path id="charco" fill="var(--salsa)"/><path id="brillo" fill="#fff" opacity=".13"/><g id="pz"></g>`;
+const add=(html,x,y,rot,esc,a,b)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=html;$('#pz').append(g);const an=Math.atan2(y,x)+.5;PZ.push({g,x,y,rot,esc,a,b,fx:Math.cos(an)*760,fy:Math.sin(an)*760})};
+const cam=camaron(...COC);
+[[-6,-10,20],[-112,-66,-40],[96,-92,70],[126,46,150],[24,120,200],[-98,88,265],[-4,-138,10]].forEach((c,i)=>add(cam,c[0],c[1],c[2],1.22,.07+i*.018,.17+i*.018));
+[[-172,14,10],[172,-34,40],[72,166,80]].forEach((c,i)=>add(limon(),c[0],c[1],c[2],.92,.26+i*.025,.37+i*.025));
+for(let i=0;i<9;i++){const a=i*.698+.35;add(pepino(),Math.cos(a)*181,Math.sin(a)*181,i*37,.86,.62+i*.011,.7+i*.011)}
+[[-46,-62,30,34],[58,-24,110,40],[-52,40,200,38],[70,92,300,30],[10,46,20,28],[-130,10,70,26]].forEach((c,i)=>add(cebolla(c[3]),c[0],c[1],c[2],1,.7+i*.014,.79+i*.014));
+[[-20,-84],[104,-18],[-84,34],[34,66],[-34,150],[134,-70]].forEach((c,i)=>add(aro(i%2?'#2f8f2f':'#E1352B'),c[0],c[1],i*50,1.1,.74+i*.01,.82+i*.01));
+[[-44,-14,-30],[44,22,40],[6,-46,0]].forEach((c,i)=>add(hoja(),c[0],c[1],c[2],1,.78+i*.015,.86+i*.015));}
+const suave=t=>1-Math.pow(1-t,3);let pas=0,pp=-1;
+function arma(p){const s=suave(lim((p-.44)/.15,0,1));$('#charco').dataset.r=s;if(p===pp)return;pp=p;
+  $('#aro').setAttribute('transform',`rotate(${p*70})`);
+  for(const z of PZ){const t=lim((p-z.a)/(z.b-z.a),0,1),e=suave(t);z.g.setAttribute('transform',`translate(${(z.x+z.fx*(1-e)).toFixed(1)} ${(z.y+z.fy*(1-e)).toFixed(1)}) rotate(${(z.rot+260*(1-e)).toFixed(1)}) scale(${(z.esc*(1+.7*(1-e))).toFixed(3)})`);z.g.style.display=t>0?'':'none'}
+  const k=p<.07?0:p<.25?1:p<.43?2:p<.61?3:p<.86?4:5;if(k!==pas){pas=k;$$('#pasos>div').forEach((d,i)=>{d.className=i===k?'on':i<k?'fue':'';d.inert=i!==k})}}
+$$('#pasos>div').forEach((d,i)=>d.inert=i>0);
+$('#pidePico').onclick=e=>agrega('ag-curtido',salsa,e.currentTarget);
 
-// ---- comanda ----
-let cmd=[]; try{cmd=JSON.parse(localStorage.getItem('aguachilin-cmd')||'[]')}catch(e){}
-let modo='Para comer allá';
-function key(id,s){return id+(s?':'+s:'')}
-function agregar(id,s,btn){
-  const k=key(id,s), l=cmd.find(x=>x.k===k);
-  l?l.q++:cmd.push({k,id,s,q:1});
-  guardar();
-  if(btn){const o=btn.innerHTML;btn.classList.add('ok');btn.innerHTML=btn.classList.contains('mini')?'✓':'✓ Listo';setTimeout(()=>{btn.classList.remove('ok');btn.innerHTML=o},900)}
-  toast(`${ALL[id].n}${s?' '+s:''} a tu comanda`);
-  const v=$('#ver');v.classList.remove('bump');void v.offsetWidth;v.classList.add('bump');
-}
-function guardar(){cmd=cmd.filter(l=>l.q>0);try{localStorage.setItem('aguachilin-cmd',JSON.stringify(cmd))}catch(e){};pinta()}
-function total(){return cmd.reduce((a,l)=>a+ALL[l.id].p*l.q,0)}
-function pinta(){
-  const n=cmd.reduce((a,l)=>a+l.q,0);
-  $('#n').textContent=n;$('#tot').textContent=money(total());$('#tot2').textContent=money(total());
-  $('#barra').classList.toggle('on',n>0);$('#fab').classList.toggle('hide',n>0);
-  $('#pie').style.display=n?'block':'none';
-  $('#lineas').innerHTML=n?cmd.map((l,i)=>`<div class="linea"><div class="nom">${ALL[l.id].n}${l.s?`<small>Salsa ${l.s}</small>`:''}</div><div class="cnt"><button data-i="${i}" data-d="-1" aria-label="Quitar uno">−</button><b>${l.q}</b><button data-i="${i}" data-d="1" aria-label="Agregar uno">+</button></div><div class="imp">${money(ALL[l.id].p*l.q)}</div></div>`).join(''):'<p class="vacio">Tu comanda está vacía.<br>Agrega algo del menú.</p>';
-  $('#lineas').querySelectorAll('button').forEach(b=>b.onclick=()=>{cmd[b.dataset.i].q+=+b.dataset.d;guardar()});
-}
-document.querySelectorAll('.modo button').forEach(b=>b.onclick=()=>{modo=b.dataset.m;document.querySelectorAll('.modo button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-function abrir(on){$('#ticket').classList.toggle('on',on);$('#velo').classList.toggle('on',on);document.body.style.overflow=on?'hidden':''}
-$('#ver').onclick=()=>abrir(true);$('#cerrar').onclick=()=>abrir(false);$('#velo').onclick=()=>abrir(false);
-$('#mandar').onclick=e=>{
-  const nom=$('#nombre').value.trim(), nota=$('#nota').value.trim();
-  const lin=cmd.map(l=>`• ${l.q} × ${ALL[l.id].n}${l.s?' (salsa '+l.s+')':''} — ${money(ALL[l.id].p*l.q)}`).join('\n');
-  const msg=`Hola, vengo de la página de Aguachilín\n\nMi comanda (${modo.toLowerCase()}):\n${lin}\n\nTotal: ${money(total())}${nom?'\nA nombre de: '+nom:''}${nota?'\nNota: '+nota:''}`;
-  e.currentTarget.href=wa(msg); e.currentTarget.target='_blank';
-};
-let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),1400)}
+/* ---- imperdibles ---- */
+const car=$('#car');$$('.fl').forEach(b=>b.onclick=()=>car.scrollBy({left:b.dataset.d*car.clientWidth*.6,behavior:'smooth'}));
+{let x0=null,s0,mv;car.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.target.closest('button,a')){x0=e.clientX;s0=car.scrollLeft;car.setPointerCapture(e.pointerId)}});car.addEventListener('pointermove',e=>{if(x0!==null){car.classList.add('dr');car.scrollLeft=s0-(e.clientX-x0)*1.3}});['pointerup','pointercancel'].forEach(t=>car.addEventListener(t,()=>{x0=null;car.classList.remove('dr')}))}
+const fcs=$$('.fc'),parCar=()=>{const v=innerWidth;for(const f of fcs){const r=f.getBoundingClientRect();if(r.right>0&&r.left<v)f.firstElementChild.style.transform=`translateX(${(((r.left+r.width/2)/v-.5)*-9).toFixed(2)}%)`}};
+car.addEventListener('scroll',parCar,{passive:true});
 
-// ---- carrusel y animaciones ----
-document.querySelectorAll('.fl').forEach(b=>b.onclick=()=>{const c=$('#carrusel');c.scrollBy({left:(+b.dataset.d)*(c.querySelector('.fcard').offsetWidth+16),behavior:'smooth'})});
-const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.rv').forEach(el=>rv.observe(el));
-pinta();
+/* ---- carta ---- */
+const fila=([id,n,p,d,s,t])=>`<li class="pl"><div>${t?`<em>${t}</em>`:''}<h4>${n}</h4>${d?`<p>${d}</p>`:''}${s?`<div class="gotas" role="group" aria-label="Salsa">${Object.keys(S).slice(0,s).map(k=>`<button data-s="${k}" style="--c:${S[k].c}" aria-label="Salsa ${k}"><i></i></button>`).join('')}<span></span></div>`:''}</div><b class="pr">${mon(p)}</b><button class="mas" data-id="${id}" aria-label="Agregar ${n}"></button></li>`;
+$('#cats').innerHTML=MENU.map(c=>`<div class="cat${c.id==='bebidas'?' todo':''}" id="c-${c.id}"><h3>${c.n}</h3><ul>${c.i.map(fila).join('')}</ul></div>`).join('');
+$('#kids').innerHTML=KIDS.map(fila).join('');
+$$('.gotas').forEach(g=>{elige(g,'verde');g.querySelectorAll('button').forEach(b=>b.onclick=()=>elige(g,b.dataset.s))});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const g=b.closest('.pl')?.querySelector('.gotas');agrega(b.dataset.id,b.dataset.s||g?.dataset.v,b)});
+const tabs=$('#tabs');tabs.insertAdjacentHTML('beforeend',MENU.map(c=>`<button data-c="${c.id}">${c.n}</button>`).join(''));let tAct,tLock=0;
+function tab(id){if(id===tAct)return;tAct=id;tabs.querySelectorAll('button').forEach(b=>{const o=b.dataset.c===id;b.setAttribute('aria-current',o);if(o){const i=tabs.firstElementChild;i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft}px)`;tabs.scrollTo({left:b.offsetLeft-tabs.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}})}
+tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{tLock=performance.now()+1100;tab(b.dataset.c);$('#c-'+b.dataset.c).scrollIntoView()});
+const cats=$$('.cat'),espia=()=>{if(performance.now()<tLock)return;let a=cats[0];for(const c of cats){const t=c.getBoundingClientRect().top;if(t<230&&t>a.getBoundingClientRect().top+4)a=c}tab(a.id.slice(2))};
+
+/* ---- tosti ---- */
+{let d='';for(let i=0;i<36;i++){const a=i/36*6.2832,r=i%2?76:98;d+=(i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1)}$('#est').setAttribute('d',d+'z')}
+const totopo=(c='#f2b33d')=>`<path d="M-22 17Q0 24 22 17Q15-8 0-24Q-15-8-22 17z" fill="${c}" stroke="#c9801f" stroke-width="2" stroke-linejoin="round"/><path d="M-6 6h.1M7 9h.1M1-6h.1" stroke="#b86f17" stroke-width="3.500" stroke-linecap="round"/>`;
+$('#bols').innerHTML=['verde','negro'].map((k,j)=>{const f=j?'#14213D':'#2c7a3f',f2=j?'#2a3b66':'#46a05b',tr=[[78,92,-24],[112,74,8],[150,66,-10],[190,76,18],[222,94,34],[96,112,-40],[206,112,50]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(1.35)">${totopo()}</g>`).join('');
+return`<button class="bol" data-id="tosti" data-s="${k}" aria-label="Agregar tostiaguachile ${k}, 110 pesos"><svg class="bo" viewBox="0 0 300 350">${tr}<path d="M58 118Q150 84 242 118L236 150H64z" fill="${S[k].c}"/><g transform="translate(112 112) scale(.92) rotate(20)">${camaron(...COC)}</g><g transform="translate(190 114) scale(.86) rotate(140)">${camaron(...COC)}</g><g transform="translate(150 104) scale(.62)">${pepino()}</g><g transform="translate(150 132)">${cebolla(24)}</g><path d="M44 128L62 116 78 132 96 122 114 138 132 127 150 141 168 127 186 138 204 122 222 132 238 116 256 128 270 336Q150 354 30 336z" fill="${f}"/><path d="M44 128L62 116 78 132 96 122 114 138 132 127 150 141 168 127 186 138 204 122 222 132 238 116 256 128 258 156Q150 176 42 156z" fill="${f2}"/><path d="M66 170Q56 260 62 326M236 172Q246 250 240 324" stroke="#fff" stroke-opacity=".22" stroke-width="7" fill="none" stroke-linecap="round"/><g transform="translate(92 186) scale(.78)" fill="#fffaf0">${$('.marca .iso').innerHTML.replace('class="ch"','')}</g></svg><b>+ ${k}s</b></button>`}).join('');
+function revienta(b){if(QUIETO)return;const r=b.getBoundingClientRect();for(let i=0;i<13;i++){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','-30 -30 60 60');s.setAttribute('class','tt');s.innerHTML=i%4===3?camaron(...COC).replace(/^/,'<g transform="scale(.55)">')+'</g>':totopo();b.append(s);const dx=(Math.random()-.5)*r.width*1.7,x=r.width/2-22,y=r.width*.3,h=130+Math.random()*190,g=(Math.random()-.5)*900;
+  s.animate([{transform:`translate(${x}px,${y}px) scale(.4)`},{transform:`translate(${x+dx*.5}px,${y-h}px) rotate(${g*.5}deg) scale(1.2)`,easing:'cubic-bezier(.5,0,.9,.6)',offset:.42},{transform:`translate(${x+dx}px,${y+r.height}px) rotate(${g}deg)`,opacity:.9}],{duration:1000+Math.random()*500,easing:'cubic-bezier(.1,.7,.4,1)'}).onfinish=()=>s.remove()}
+  b.firstElementChild.animate([{transform:'none'},{transform:'scale(1.1,.9)'},{transform:'scale(.95,1.07) rotate(3deg)'},{transform:'none'}],{duration:480})}
+
+/* ---- curtido / cocido ---- */
+$('#s1').innerHTML=`<g transform="scale(2.700) rotate(-14)">${camaron(...CUR)}</g>`+[[-205,-60,.9],[205,70,1]].map(q=>`<g transform="translate(${q[0]} ${q[1]}) scale(${q[2]})">${limon()}</g>`).join('');
+$('#s2').innerHTML=`<g transform="scale(2.700) rotate(-14)">${camaron(...COC)}</g><g stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".75"><path d="M-70-108q-14-12 0-24t0-24M0-122q-14-12 0-24t0-24M70-108q-14-12 0-24t0-24"/></g>`;
+{const c=$('#cc'),r=c.querySelector('input'),f=()=>c.style.setProperty('--x',r.value+'%');r.oninput=f;c.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){const q=c.getBoundingClientRect();r.value=(e.clientX-q.left)/q.width*100;f()}});
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();if(QUIETO)return;const t0=performance.now(),a=t=>{const k=(t-t0)/1700;if(k<1&&document.activeElement!==r){r.value=50+Math.sin(k*6.2832)*30*(1-k*.4);f();requestAnimationFrame(a)}else if(k>=1){r.value=50;f()}};requestAnimationFrame(a)}},{threshold:.5}).observe(c)}
+
+/* ---- chela ---- */
+const CZ=['carta','ultra','tecate'],VS=['','chelado','negras','clamato'],LIQ={'':['#f3b534','#ffd569'],chelado:['#f3b534','#ffd569'],negras:['#6b3416','#93512a'],clamato:['#c93a24','#e8583a']};let cz='tecate',vs='chelado',nv=430,nm=130;
+{const b=[...Array(16)].map((_,i)=>`<circle class="bur" cx="${72+(i*53)%156}" cy="${395-(i*17)%50}" r="${2+i%4}" fill="#fff" style="--t:${2.4+(i%5)*.6}s;--dl:${-i*.43}s"/>`).join('');
+$('#vaso').innerHTML=`<defs><clipPath id="cv"><path d="M44 60H256L234 414Q150 428 66 414z"/></clipPath></defs><ellipse cx="150" cy="420" rx="110" ry="12" fill="#000" opacity=".3"/><g clip-path="url(#cv)"><rect width="300" height="440" fill="#ffffff1f"/><path id="l2" opacity=".75"/><path id="l1"/>${b}<path id="esp" fill="#fffaf0"/></g><path d="M44 60H256L234 414Q150 428 66 414z" fill="none" stroke="#fffaf0" stroke-width="7" stroke-linejoin="round"/><path d="M72 100L88 380" stroke="#fff" stroke-opacity=".4" stroke-width="12" stroke-linecap="round"/><g id="rim"></g><g id="gar" transform="translate(246 58)">${limon()}</g>`}
+const RIM={'':'',chelado:'#fffaf0',negras:'#c33a22',clamato:'#c33a22'};
+function chela(m){$('#cz').innerHTML=CZ.map(k=>`<button data-k="${k}" aria-pressed="${k===cz}">${ALL[k].n}<small>$${ALL[k].p}</small></button>`).join('');
+ $('#vs').innerHTML=VS.map(k=>`<button data-v="${k}" aria-pressed="${k===vs}">${{'':'Sin preparar',chelado:'Chelado',negras:'Salsas negras',clamato:'Clamato'}[k]}${k?`<small>+$${ALL[k].p}</small>`:''}</button>`).join('');
+ $$('#cz button').forEach(b=>b.onclick=()=>{cz=b.dataset.k;chela(1);$(`#cz [data-k="${cz}"]`).focus({preventScroll:true})});$$('#vs button').forEach(b=>b.onclick=()=>{vs=b.dataset.v;chela(1);$(`#vs [data-v="${vs}"]`).focus({preventScroll:true})});
+ $('#ct').textContent=mon(ALL[cz].p+(vs?ALL[vs].p:0));$('#l1').setAttribute('fill',LIQ[vs][0]);$('#l2').setAttribute('fill',LIQ[vs][1]);
+ let r='';if(vs)for(let i=0;i<46;i++)r+=`<circle cx="${42+i*4.800}" cy="${58+(i*7)%9-4}" r="${4+(i*5)%4}" fill="${RIM[vs]}"/>`;$('#rim').innerHTML=r;$('#gar').style.display=vs?'':'none';if(m){nv=430}}
+function vaso(t){nv+=(nm-nv)*.035;const o=(b,k,v,f)=>{let d=`M0 440L0 ${b}`;for(let x=0;x<=300;x+=12)d+=`L${x} ${(b+Math.sin(x*.026+t*v+f)*k).toFixed(1)}`;return d+'L300 440z'},q=5+Math.min(12,Math.abs(nm-nv)*.08);
+ $('#l2').setAttribute('d',o(nv-7,q,1.7,2));$('#l1').setAttribute('d',o(nv,q,2.3,0));let d=`M0 ${nv+22}`;for(let x=0;x<=300;x+=4)d+=`L${x} ${(nv-13+Math.sin(x*.026+t*2.3)*q-9*Math.abs(Math.sin(x*.085+t*.35))-5*Math.abs(Math.sin(x*.19-t*.5))).toFixed(1)}`;$('#esp').setAttribute('d',d+`L300 ${nv+22}z`)}
+chela();$('#cadd').onclick=e=>{agrega(cz,null,e.currentTarget);if(vs)agrega(vs)};
+
+/* ---- peces ---- */
+const zp=$('#peces'),PC=[['#ffd257','#f29a2e'],['#ff8f6b','#e1523a'],['#fffaf0','#1E4FA8'],['#b4e04f','#5b9a2a'],['#ffb3d1','#c2477f']].map(([a,b],i)=>{const e=document.createElement('div');e.className='pez';e.innerHTML=`<svg viewBox="0 0 120 80"><g class="cola"><path d="M34 40L4 14Q14 40 4 66z" fill="${b}"/></g><path d="M56 16Q70-4 88 18z" fill="${b}"/><path d="M26 40Q56 4 98 22Q118 32 116 42Q100 72 66 68Q42 64 26 40z" fill="${a}"/><path d="M62 17Q54 42 66 68L78 67Q67 42 74 15z" fill="${b}"/><circle cx="98" cy="36" r="7" fill="#fff"/><circle cx="100" cy="36" r="3.800" fill="#14213D"/><path d="M104 50q-6 5-12 2" fill="none" stroke="#14213D" stroke-width="2.500" stroke-linecap="round"/></svg>`;zp.append(e);return{e,x:Math.random()*innerWidth,y:60+i*110,vx:(i%2?-1:1)*(34+i*9),vy:0,b:60+i*8,f:i*2,s:.65+(i*37%50)/100}});
+const huye=(cx,cy,R)=>{const q=zp.parentNode.getBoundingClientRect(),x=cx-q.left,y=cy-q.top;for(const p of PC){const dx=p.x+50-x,dy=p.y+35-y,d=Math.hypot(dx,dy)||1;if(d<R){p.vx+=dx/d*(R-d)*3;p.vy+=dy/d*(R-d)*2.200}}};
+$('.peq').addEventListener('pointermove',e=>huye(e.clientX,e.clientY,130));$('.peq').addEventListener('pointerdown',e=>huye(e.clientX,e.clientY,230));
+function peces(t,dt){const W=zp.parentNode.clientWidth,H=zp.parentNode.clientHeight;for(const p of PC){const s=Math.sign(p.vx)||1;p.vx+=(s*p.b-p.vx)*dt*1.6;p.vy+=(Math.sin(t*.9+p.f)*16-p.vy)*dt*1.6;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.x>W+40&&p.vx>0){p.vx*=-1;p.y=80+Math.random()*(H-220)}if(p.x<-150&&p.vx<0){p.vx*=-1;p.y=80+Math.random()*(H-220)}p.y=lim(p.y,20,H-130);p.e.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) rotate(${lim(p.vy*.12*s,-22,22).toFixed(1)}deg) scale(${(p.vx<0?-1:1)*p.s},${p.s})`}}
+
+/* ---- comanda ---- */
+let cmd=[];try{cmd=(JSON.parse(lee('aguachilin-cmd'))||[]).filter(l=>ALL[l.id]&&l.q>0)}catch(e){}
+let modo='para comer allá',vt=0,af;
+const total=()=>cmd.reduce((a,l)=>a+ALL[l.id].p*l.q,0);
+function agrega(id,s,btn){s=s||null;const k=id+(s?':'+s:''),l=cmd.find(x=>x.k===k);l?l.q++:cmd.push({k,id,s,q:1});pinta();$('#aviso').textContent=`${ALL[id].n}${s?' '+s:''} en tu comanda. Total ${mon(total())}`;if(!btn)return;if(btn.classList.contains('bol'))revienta(btn);vuela(btn,s)}
+function vuela(b,s){if(QUIETO)return;const r=b.getBoundingClientRect(),e=document.createElementNS('http://www.w3.org/2000/svg','svg'),x=lim(r.left+r.width/2,30,innerWidth-30)-32,y=lim(r.top+r.height/2,40,innerHeight-40)-32,X=innerWidth/2-Math.min(innerWidth-24,520)/2+4,Y=innerHeight-76;
+ e.setAttribute('class','vol');e.setAttribute('viewBox','-64 -64 128 128');e.innerHTML=`${s?`<circle r="60" fill="${S[s].c}"/>`:'<circle r="60" fill="#fffaf0"/>'}${camaron(...COC)}`;document.body.append(e);
+ e.animate([{transform:`translate(${x}px,${y}px) scale(.2)`},{transform:`translate(${x+(X-x)*.25}px,${Math.min(y,Y)-120}px) rotate(-120deg) scale(1.15)`,offset:.35,easing:'cubic-bezier(.5,0,.8,.5)'},{transform:`translate(${X}px,${Y}px) rotate(-420deg) scale(.4)`}],{duration:760,easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish=()=>{e.remove();$('#ver').animate([{transform:'none'},{transform:'scale(1.04,.88)'},{transform:'scale(.98,1.08)'},{transform:'none'}],{duration:380})}}
+function pinta(){cmd=cmd.filter(l=>l.q>0);guarda('aguachilin-cmd',JSON.stringify(cmd));const n=cmd.reduce((a,l)=>a+l.q,0),T=total();$('#n').textContent=n;$('#tot2').textContent=mon(T);$('#barra').classList.toggle('on',n>0);fab();
+ cancelAnimationFrame(af);const v0=vt,t0=performance.now(),g=t=>{const k=QUIETO?1:lim((t-t0)/600,0,1);vt=v0+(T-v0)*suave(k);$('#tot').textContent=mon(vt);if(k<1)af=requestAnimationFrame(g)};g(t0);
+ $('#pt').hidden=!n;$('#lns').innerHTML=n?cmd.map((l,i)=>`<div class="ln"><div>${ALL[l.id].n}${l.s?`<small>Salsa ${{verde:'verde',negro:'negra',rojo:'roja'}[l.s]}</small>`:''}</div><button data-i="${i}" data-q="-1" aria-label="Quitar ${ALL[l.id].n}">−</button><b class="q">${l.q}</b><button data-i="${i}" data-q="1" aria-label="Agregar otro ${ALL[l.id].n}">+</button><span class="im">${mon(ALL[l.id].p*l.q)}</span></div>`).join(''):'<p style="padding:34px 0;text-align:center">Todavía no hay nada.<br>Agrega algo de la carta.</p>'}
+$('#lns').onclick=e=>{const b=e.target.closest('[data-i]');if(b){cmd[b.dataset.i].q+=+b.dataset.q;pinta()}};
+let antes;function abre(o){const t=$('#tk');t.inert=!o;t.classList.toggle('on',o);$('#velo').classList.toggle('on',o);document.documentElement.style.overflow=o?'hidden':'';if(o){antes=document.activeElement;$('#x').focus({preventScroll:true})}else antes?.focus({preventScroll:true})}
+$$('[data-ver]').forEach(b=>b.onclick=()=>abre(true));$('#x').onclick=$('#velo').onclick=()=>abre(false);addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#tk').inert)abre(false)});
+$$('.mo button').forEach(b=>b.onclick=()=>{modo=b.dataset.m;$$('.mo button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#mandar').onclick=e=>{const nm=$('#nombre').value.trim(),nt=$('#nota').value.trim();e.currentTarget.href=wa(`Hola, vengo de la página de Aguachilín.\n\nMi comanda (${modo}):\n${cmd.map(l=>`• ${l.q} × ${ALL[l.id].n}${l.s?` (salsa ${{verde:'verde',negro:'negra',rojo:'roja'}[l.s]})`:''}: ${mon(ALL[l.id].p*l.q)}`).join('\n')}\n\nTotal: ${mon(total())}${nm?`\nA nombre de: ${nm}`:''}${nt?`\nNota: ${nt}`:''}`)};
+function fab(){$('#fab').classList.toggle('no',cmd.length>0||scrollY<innerHeight*.7||!!V.get($('#menu'))||!!V.get($('.peq')))}
+
+/* ---- un solo reloj para todo; cada pieza corre solo si se ve ---- */
+$$('.firma path').forEach((p,i)=>p.style.setProperty('--k',110+i*16));
+const V=new Map(),vis=new IntersectionObserver(es=>(es.forEach(e=>{V.set(e.target,e.isIntersecting)}),fab()),{rootMargin:'80px'}),ve=s=>{const e=$(s);vis.observe(e);return()=>V.get(e)};
+const vA=ve('.arma'),vC=ve('.cinta'),vH=ve('.hero'),vT=ve('.tosti'),vB=ve('#vaso'),vP=ve('.peq'),vV=ve('.vis'),vF=ve('#favoritos'),vM=ve('#menu');
+let ys=scrollY,vel=0,cx=0,ta=0,pr=0;
+function reloj(ms){const t=ms/1000,dt=Math.min(.05,t-ta);ta=t;const y=scrollY,dy=y-ys;ys=y;vel+=(dy-vel)*.12;const H=innerHeight;
+ if(vH())$('.foto').style.transform=`translate3d(0,${(y*.24).toFixed(1)}px,0)`;
+ if(vC()){const c=$('#cinta'),m=c.scrollWidth/4;cx=(cx-(70*dt+vel*.9))%m;if(cx>0)cx-=m;c.style.transform=`translate3d(${cx.toFixed(1)}px,0,0) skewX(${lim(-vel*.35,-16,16).toFixed(1)}deg)`}
+ if(vA()){const r=$('.arma').getBoundingClientRect(),q=lim(-r.top/(r.height-H),0,1);pr+=(q-pr)*Math.min(1,dt*9);if(Math.abs(q-pr)<.0005)pr=q;arma(pr);const s=+$('#charco').dataset.r;$('#charco').setAttribute('d',s>.01?blob(196*s,6*(1-s)+2.200,t*1.5):'');$('#brillo').setAttribute('d',s>.01?blob(150*s,5,t*1.1+2):'')}
+ if(vF()&&Math.abs(dy)>0)parCar();
+ if(vM()&&Math.abs(dy)>0)espia();
+ if(vT()){const r=$('.tosti').getBoundingClientRect(),q=(r.top+r.height/2-H/2)/H;$$('[data-lat]').forEach(e=>e.style.transform=`translate3d(${(q*e.dataset.lat*innerWidth).toFixed(1)}px,0,0)`)}
+ if(vB())vaso(t);if(vP())peces(t,dt);
+ if(vV()){const r=$('.vis').getBoundingClientRect();$('.mar').style.transform=`translate3d(0,${(lim(r.top/H,-1,1)*-5).toFixed(2)}%,0)`;const f=$('#firma').getBoundingClientRect();$('#firma').style.setProperty('--p',lim((H-f.top)/(f.height+90),0,1).toFixed(3))}
+ if(dy){$('#top').classList.toggle('s',y>H*.75);fab()}
+ requestAnimationFrame(reloj)}
+if(QUIETO){$('.arma').style.height='auto';arma(1);$('#charco').setAttribute('d',blob(196,2,0));nv=nm;vaso(0);PC.forEach(p=>p.s*=1);peces(0,.01);addEventListener('scroll',()=>{$('#top').classList.toggle('s',scrollY>innerHeight*.75);fab();espia()},{passive:true})}else requestAnimationFrame(reloj);
+const ap=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ap.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});$$('.apa').forEach(e=>ap.observe(e));
+pon(salsa);pinta();parCar();document.fonts.ready.then(()=>{tAct=0;tab('aguachiles')});addEventListener('resize',()=>{const a=tAct;tAct=0;tab(a);parCar()});
+$('#top').classList.toggle('s',scrollY>innerHeight*.75);
 </script>
 </body>
 </html>
