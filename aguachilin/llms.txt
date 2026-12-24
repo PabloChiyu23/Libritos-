@@ -10,4 +10,4 @@
 - Bebidas: agua natural $30, aguas de sabor $38, refrescos $40; cervezas Carta Blanca $45, Michelob Ultra $50, Tecate $45; vaso chelado $25, salsas negras $35, clamato $40.
 - Pedidos: se arma la comanda en la página y se envía por WhatsApp.
 - Dirección, horario y WhatsApp: por confirmar.
-- Página: https://aguachilin.vercel.app
+- Página: https://aguachilin.com

@@ -19,4 +19,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://aguachilin.vercel.app/sitemap.xml
+Sitemap: https://aguachilin.com/sitemap.xml
