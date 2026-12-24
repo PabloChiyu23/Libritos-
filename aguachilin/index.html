@@ -104,7 +104,7 @@ a{color:inherit}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding-top:56px;padding-bottom:86px}
 .kicker{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--lima)}
 .kicker:before{content:"";width:22px;height:2px;background:var(--lima)}
-.hero h1{font-family:"Alfa Slab One";font-size:clamp(50px,8.4vw,104px);line-height:.92;margin:18px 0 18px}
+.hero h1{font-family:"Alfa Slab One";font-size:clamp(48px,7vw,92px);line-height:.92;margin:18px 0 18px}
 .hero h1 em{font-style:normal;color:var(--chile);display:inline-block;animation:pica 2.6s ease-in-out infinite}
 @keyframes pica{0%,90%,100%{transform:none}93%{transform:translateX(-3px) rotate(-1.5deg)}96%{transform:translateX(3px) rotate(1.5deg)}}
 .hero p.lead{font-size:19px;max-width:30ch;opacity:.86}
@@ -122,7 +122,7 @@ a{color:inherit}
 .tiles{height:34px;background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' fill='%23FBF3E6'/%3E%3Cpath d='M17 3c3 6 8 9 14 14-6 5-11 8-14 14-3-6-8-9-14-14 6-5 11-8 14-14z' fill='%231E4FA8'/%3E%3Ccircle cx='17' cy='17' r='4' fill='%23FBF3E6'/%3E%3Ccircle cx='17' cy='17' r='2' fill='%23E1352B'/%3E%3Cpath d='M0 0h5L0 5zM34 0h-5l5 5zM0 34h5l-5-5zM34 34h-5l5-5z' fill='%231E4FA8'/%3E%3C/svg%3E") repeat-x;background-size:34px 34px}
 .wave{display:block;width:100%;height:46px;margin-top:-1px}
 @media(max-width:820px){
-  .hero .wrap{grid-template-columns:1fr;padding-top:34px;padding-bottom:60px;gap:8px}
+  .hero .wrap{grid-template-columns:1fr;padding-top:34px;padding-bottom:70px;gap:44px}
   .hero .bowlbox{max-width:230px;order:-1}
   .sticker{font-size:20px}
 }
@@ -283,10 +283,79 @@ footer .word{font-family:"Alfa Slab One";color:#fff;font-size:20px}
 .leyenda{font-size:13px;color:#7b778d;text-align:center;margin-top:10px}
 .toast{position:fixed;top:76px;left:50%;transform:translate(-50%,-30px);opacity:0;background:var(--navy);color:#fff;padding:10px 16px;border-radius:99px;font-weight:700;z-index:90;transition:.3s;pointer-events:none;white-space:nowrap;font-size:15px}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- v2: fotos y detalles ---------- */
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero h1 em{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M2 8c12-6 22 4 34-2s22 4 34-2 22 4 34-2 12 2 14 0' stroke='%23DDEB6B' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") bottom/100% 14px no-repeat;padding-bottom:10px}
+.hfoto{position:relative;justify-self:center;width:100%;max-width:500px}
+.arco{border-radius:260px 260px 28px 28px;overflow:hidden;aspect-ratio:4/5;border:8px solid #FBF3E6;box-shadow:0 0 0 3px var(--talavera),0 30px 60px rgba(0,0,0,.45);background:#22305a}
+.arco img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 6s ease}
+.hfoto:hover .arco img{transform:scale(1.1)}
+.sello{position:absolute;width:132px;height:132px;top:-14px;right:-14px;animation:gira 22s linear infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.etiqueta{position:absolute;left:-18px;bottom:34px;background:rgba(251,243,230,.96);color:var(--navy);border-radius:18px;padding:14px 18px;box-shadow:0 14px 30px rgba(0,0,0,.35);transform:rotate(-3deg)}
+.etiqueta small{display:block;font-family:"Caveat Brush";font-size:19px;color:var(--chile);line-height:1}
+.etiqueta b{display:block;font-family:"Alfa Slab One";font-size:20px;line-height:1.1;margin-top:2px}
+.etiqueta span{font-size:14px;font-weight:600;opacity:.75}
+.hfoto .sticker.s2{top:auto;bottom:-14px;right:10px}
+.hdatos{list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-size:14.5px;opacity:.85}
+.hdatos b{display:block;font-family:"Alfa Slab One";font-size:22px;color:var(--lima);font-weight:400}
+.ticker{background:var(--chile);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;border-top:3px solid #fff;font-family:"Alfa Slab One";font-size:20px;letter-spacing:.5px}
+.cinta{display:inline-flex;animation:cinta 28s linear infinite}
+.cinta span{padding-right:20px}
+@keyframes cinta{to{transform:translateX(-50%)}}
+@media(max-width:820px){.hfoto{max-width:340px}.sello{width:100px;height:100px}.etiqueta{left:-6px;bottom:24px;padding:10px 14px}.etiqueta b{font-size:17px}.ticker{font-size:16px;padding:11px 0}}
+.fav{background:var(--cream);padding-bottom:40px}
+.favhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.flechas{display:flex;gap:8px}
+@media(max-width:820px){.flechas{display:none}}
+.fl{width:48px;height:48px;border-radius:50%;border:2px solid var(--navy);font-size:20px;font-weight:800;color:var(--navy);transition:.15s}
+.fl:hover{background:var(--navy);color:#fff}
+.carrusel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 20px 18px;margin:0 -20px;scrollbar-width:none}
+.carrusel::-webkit-scrollbar{display:none}
+.fcard{flex:0 0 300px;scroll-snap-align:start;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 4px 0 #eadcc6,0 18px 40px rgba(20,33,61,.08);transition:transform .25s,box-shadow .25s}
+.fcard:hover{transform:translateY(-6px);box-shadow:0 4px 0 #eadcc6,0 28px 50px rgba(20,33,61,.16)}
+.fimg{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--sand)}
+.fimg img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.fcard:hover .fimg img{transform:scale(1.07)}
+.fimg .tag{position:absolute;top:12px;left:12px;margin:0;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.fbody{padding:18px 20px 20px}
+.fbody h3{font-family:"Alfa Slab One";font-size:22px;color:var(--navy);line-height:1.1}
+.fbody p{font-size:15px;color:#6a667e;margin:6px 0 14px;min-height:44px}
+.frow{display:flex;align-items:center;justify-content:space-between}
+.frow .precio{font-family:"Alfa Slab One";font-size:24px;color:var(--chile)}
+.frow a.add{text-decoration:none}
+.muestra{font-size:13px;color:#8a8699;margin-top:6px}
+.pasos{background:var(--cream);padding:10px 0 70px}
+.ptres{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:p}
+.ptres li{background:var(--navy);color:#fff;border-radius:24px;padding:24px;position:relative;overflow:hidden}
+.ptres li:after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;border:14px solid rgba(255,255,255,.06)}
+.ptres .num{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--chile);font-family:"Alfa Slab One";font-size:20px;margin-bottom:12px}
+.ptres h3{font-family:"Alfa Slab One";font-size:24px}
+.ptres p{opacity:.8;font-size:15.5px;margin-top:4px}
+.ptres li:nth-child(2) .num{background:var(--verde)}.ptres li:nth-child(3) .num{background:#25D366}
+@media(max-width:820px){.ptres{grid-template-columns:1fr}.ptres li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;padding:18px}.ptres .num{grid-row:span 2;margin:0}}
+.costa{position:relative;color:#fff;padding:120px 0;overflow:hidden;background:var(--navy2)}
+.costa .cfondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.costa:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,21,48,.92) 0%,rgba(11,21,48,.6) 55%,rgba(11,21,48,.2) 100%)}
+.costa .wrap{position:relative;z-index:2}
+.costa .h2{color:#fff;max-width:14ch}
+.costa p{font-size:19px;max-width:44ch;margin:16px 0 26px;opacity:.9}
+@media(max-width:820px){.costa{padding:80px 0}.costa:before{background:linear-gradient(0deg,rgba(11,21,48,.95) 10%,rgba(11,21,48,.55) 100%)}}
+.armar{grid-template-columns:.8fr 1fr 1fr auto}
+.chfoto{border-radius:var(--r);overflow:hidden;min-height:220px;background:var(--navy)}
+.chfoto img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:820px){.armar{grid-template-columns:1fr}.chfoto{aspect-ratio:16/10;min-height:0}}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.ptres li.rv:nth-child(2){transition-delay:.1s}.ptres li.rv:nth-child(3){transition-delay:.2s}
+
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add("js")</script>
 
 <header class="top">
   <div class="wrap">
@@ -307,19 +376,7 @@ footer .word{font-family:"Alfa Slab One";color:#fff;font-size:20px}
 
 <main id="inicio">
 <!-- HERO -->
-<section class="hero" style="padding:0">
-  <div class="wrap">
-    <div>
-      <span class="kicker">Marisquería mexicana · Puebla</span>
-      <h1>Aquí sí <em>pica</em> sabroso.</h1>
-      <p class="lead">Aguachiles verdes, negros y rojos, ceviches, tostadas de atún y tacos gobernador. Escoge tu salsa, arma tu comanda y mándala por WhatsApp.</p>
-      <div class="ctas">
-        <a class="btn chile" href="#menu">Ver el menú →</a>
-        <a class="btn ghost" href="#picometro">¿Verde, negro o rojo?</a>
-      </div>
-    </div>
-    <div class="bowlbox" aria-hidden="true">
-      <svg class="bowl" viewBox="0 0 400 400">
+<div class="defs" aria-hidden="true"><svg class="bowl" viewBox="0 0 400 400">
         <defs>
           <radialGradient id="g1" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#9fd35a"/><stop offset="1" stop-color="#5a9a2a"/></radialGradient>
         </defs>
@@ -342,18 +399,67 @@ footer .word{font-family:"Alfa Slab One";color:#fff;font-size:20px}
           <path d="M150 210c20-30 70-30 96-6"/><path d="M170 246c24 10 54 6 70-14"/><path d="M226 150c18 8 28 24 26 44"/>
         </g>
         <g fill="#E1352B"><circle cx="186" cy="200" r="3"/><circle cx="222" cy="214" r="3"/><circle cx="206" cy="180" r="3"/><circle cx="240" cy="190" r="2.5"/><circle cx="168" cy="230" r="2.5"/></g>
-      </svg>
-      <span class="sticker s1">¡fresquecito!</span>
+      </svg></div>
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div class="htxt">
+      <span class="kicker">Marisquería mexicana · Puebla</span>
+      <h1>Aquí sí <em>pica</em> sabroso.</h1>
+      <p class="lead">Aguachiles verdes, negros y rojos, ceviches, tostadas de atún y tacos gobernador. Escoge tu salsa, arma tu comanda y mándala por WhatsApp.</p>
+      <div class="ctas">
+        <a class="btn chile" href="#menu">Ver el menú →</a>
+        <a class="btn ghost" href="#picometro">¿Verde, negro o rojo?</a>
+      </div>
+      <ul class="hdatos">
+        <li><b>3</b> salsas a elegir</li>
+        <li><b>$110</b> tostiaguachiles</li>
+        <li><b>WhatsApp</b> para pedir</li>
+      </ul>
+    </div>
+    <div class="hfoto">
+      <div class="arco"><img class="" src="https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=800&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=480&q=70&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=800&q=70&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=1200&q=70&auto=format&fit=crop 1200w" sizes="(max-width:820px) 90vw, 560px" alt="Aguachile de camarón con pepino y cebolla morada" fetchpriority="high" decoding="async"></div>
+      <svg class="sello" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><circle cx="100" cy="100" r="98" fill="#E1352B"/><circle cx="100" cy="100" r="60" fill="#14213D"/><text font-family="Alfa Slab One" font-size="15" fill="#FBF3E6"><textPath href="#circ" textLength="486" lengthAdjust="spacing">¡AQUÍ SÍ PICA SABROSO! • VERDE • NEGRO • ROJO •</textPath></text><path d="M108 66c-2 6 2 8 0 14-4 12-14 22-26 26 14 2 30-6 34-22 2-8-2-12-8-18z" fill="#E1352B"/><path d="M110 65c2-3 5-3 6-1" stroke="#7DBE3C" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M114 86c6 0 10 5 9 11-1 7-8 11-15 9" stroke="#FBF3E6" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <div class="etiqueta"><small>La firma de la casa</small><b>Aguachile de camarón</b><span>curtido o cocido · $230</span></div>
       <span class="sticker s2">verde · negro · rojo</span>
     </div>
   </div>
+  <div class="ticker" aria-hidden="true"><div class="cinta"><span>Aguachiles ✦ Ceviches ✦ Tostadas de atún ✦ Tacos gobernador ✦ Tostiaguachiles ✦ Callo de hacha ✦ Chelas preparadas ✦ </span><span>Aguachiles ✦ Ceviches ✦ Tostadas de atún ✦ Tacos gobernador ✦ Tostiaguachiles ✦ Callo de hacha ✦ Chelas preparadas ✦ </span></div></div>
   <div class="tiles"></div>
+</section>
+
+<!-- IMPERDIBLES -->
+<section class="fav" id="favoritos">
+  <div class="wrap">
+    <div class="favhead rv">
+      <div><span class="eyebrow">los imperdibles</span><h2 class="h2">Para abrir boca.</h2></div>
+      <div class="flechas"><button class="fl" data-d="-1" aria-label="Anterior">←</button><button class="fl" data-d="1" aria-label="Siguiente">→</button></div>
+    </div>
+    <div class="carrusel" id="carrusel">
+      <article class="fcard"><div class="fimg"><img class="" src="https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=640&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=400&q=70&auto=format&fit=crop 400w, https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=640&q=70&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=900&q=70&auto=format&fit=crop 900w" sizes="320px" alt="Aguachile de camarón" loading="lazy" decoding="async"><span class="tag">Firma de la casa</span></div><div class="fbody"><h3>Aguachile de camarón</h3><p>Curtido o cocido, en salsa verde, negra o roja.</p><div class="frow"><span class="precio">$230</span><button class="add js-add" data-id="ag-curtido" data-s="verde">+ Agregar</button></div></div></article>
+      <article class="fcard"><div class="fimg"><img class="" src="https://images.unsplash.com/photo-1611250188496-e966043a0629?w=640&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1611250188496-e966043a0629?w=400&q=70&auto=format&fit=crop 400w, https://images.unsplash.com/photo-1611250188496-e966043a0629?w=640&q=70&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1611250188496-e966043a0629?w=900&q=70&auto=format&fit=crop 900w" sizes="320px" alt="Tacos de camarón" loading="lazy" decoding="async"><span class="tag">Favorito de la casa</span></div><div class="fbody"><h3>Tacos gobernador</h3><p>Tortilla dorada rellena de camarón y queso gratinado. 3 piezas.</p><div class="frow"><span class="precio">$200</span><button class="add js-add" data-id="gober">+ Agregar</button></div></div></article>
+      <article class="fcard"><div class="fimg"><img class="" src="https://images.unsplash.com/photo-1533658266890-8bd362930725?w=640&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1533658266890-8bd362930725?w=400&q=70&auto=format&fit=crop 400w, https://images.unsplash.com/photo-1533658266890-8bd362930725?w=640&q=70&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1533658266890-8bd362930725?w=900&q=70&auto=format&fit=crop 900w" sizes="320px" alt="Ceviche de pescado con cebolla morada" loading="lazy" decoding="async"></div><div class="fbody"><h3>Ceviche de pescado</h3><p>Curado en limón, salseado a tu gusto.</p><div class="frow"><span class="precio">$180</span><button class="add js-add" data-id="ce-pescado" data-s="verde">+ Agregar</button></div></div></article>
+      <article class="fcard"><div class="fimg"><img class="" src="https://images.unsplash.com/photo-1691201659377-978b28daa417?w=640&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1691201659377-978b28daa417?w=400&q=70&auto=format&fit=crop 400w, https://images.unsplash.com/photo-1691201659377-978b28daa417?w=640&q=70&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1691201659377-978b28daa417?w=900&q=70&auto=format&fit=crop 900w" sizes="320px" alt="Camarones con salsa coctelera y limón" loading="lazy" decoding="async"><span class="tag nuevo">Nuevo</span></div><div class="fbody"><h3>Cóctel de camarón</h3><p>También mixto, con pulpo, por $250.</p><div class="frow"><span class="precio">$200</span><button class="add js-add" data-id="coctel">+ Agregar</button></div></div></article>
+      <article class="fcard"><div class="fimg"><img class="" src="https://images.unsplash.com/photo-1726514736662-39440f265356?w=640&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1726514736662-39440f265356?w=400&q=70&auto=format&fit=crop 400w, https://images.unsplash.com/photo-1726514736662-39440f265356?w=640&q=70&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1726514736662-39440f265356?w=900&q=70&auto=format&fit=crop 900w" sizes="320px" alt="Michelada con camarón en tarro escarchado" loading="lazy" decoding="async"></div><div class="fbody"><h3>Chela preparada</h3><p>Tu cerveza con vaso chelado, salsas negras o clamato.</p><div class="frow"><span class="precio">desde $70</span><a class="add" href="#chela">Armar →</a></div></div></article>
+    </div>
+    <p class="muestra">Fotos de muestra mientras llegan las fotos reales del restaurante.</p>
+  </div>
+</section>
+
+<!-- CÓMO PEDIR -->
+<section class="pasos">
+  <div class="wrap">
+    <ol class="ptres">
+      <li class="rv"><span class="num">1</span><h3>Escoge</h3><p>Toca "+ Agregar" en lo que se te antoje.</p></li>
+      <li class="rv"><span class="num">2</span><h3>Salsea</h3><p>Verde, negra o roja para tus aguachiles y ceviches.</p></li>
+      <li class="rv"><span class="num">3</span><h3>Manda</h3><p>Tu comanda llega por WhatsApp con el total.</p></li>
+    </ol>
+  </div>
 </section>
 
 <!-- PICÓMETRO -->
 <section class="pico" id="picometro">
   <div class="wrap">
-    <span class="eyebrow">el picómetro</span>
+    <span class="eyebrow rv">el picómetro</span>
     <h2 class="h2">¿De qué color lo quieres?</h2>
     <p class="sub">Aguachiles y ceviches se salsean a tu gusto. Toca un color y mira cómo cambia tu plato.</p>
     <div class="grid">
@@ -390,6 +496,17 @@ footer .word{font-family:"Alfa Slab One";color:#fff;font-size:20px}
   </div>
 </section>
 
+<!-- HISTORIA -->
+<section class="costa">
+  <img class="cfondo" src="https://images.unsplash.com/photo-1534715960457-62713a563bf6?w=1400&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1534715960457-62713a563bf6?w=800&q=70&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1534715960457-62713a563bf6?w=1400&q=70&auto=format&fit=crop 1400w, https://images.unsplash.com/photo-1534715960457-62713a563bf6?w=2000&q=70&auto=format&fit=crop 2000w" sizes="100vw" alt="Atardecer en el mar del Pacífico mexicano" loading="lazy" decoding="async">
+  <div class="wrap rv">
+    <span class="eyebrow" style="color:var(--lima)">sabor de costa, corazón poblano</span>
+    <h2 class="h2">El Pacífico se sirve en talavera.</h2>
+    <p>Aguachiles al estilo de la costa del Pacífico mexicano, ceviches y mariscos, servidos aquí en Puebla. Tres salsas, una barra de talavera y la chela bien preparada.</p>
+    <a class="btn chile" href="#menu">Ver el menú →</a>
+  </div>
+</section>
+
 <!-- TOSTIAGUACHILES -->
 <section class="tosti">
   <div class="wrap grid">
@@ -415,7 +532,7 @@ footer .word{font-family:"Alfa Slab One";color:#fff;font-size:20px}
   <div class="wrap">
     <span class="eyebrow">diccionario marisquero</span>
     <h2 class="h2">Para pedir como experto.</h2>
-    <div class="bento">
+    <div class="bento rv">
       <div class="card c1">
         <h3>¿Curtido o cocido?</h3>
         <div class="vs">
@@ -446,6 +563,7 @@ footer .word{font-family:"Alfa Slab One";color:#fff;font-size:20px}
     <h2 class="h2">Arma tu chela.</h2>
     <p class="sub">Escoge cerveza y vaso preparado. El ceviche sabe distinto con chela al lado.</p>
     <div class="armar">
+      <figure class="chfoto"><img class="" src="https://images.unsplash.com/photo-1726514736662-39440f265356?w=640&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1726514736662-39440f265356?w=400&q=70&auto=format&fit=crop 400w, https://images.unsplash.com/photo-1726514736662-39440f265356?w=640&q=70&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1726514736662-39440f265356?w=900&q=70&auto=format&fit=crop 900w" sizes="(max-width:820px) 90vw, 300px" alt="Michelada con camarón" loading="lazy" decoding="async"></figure>
       <div class="paso"><h3>1 · La cerveza</h3><div class="opts" id="cervezas"></div></div>
       <div class="paso"><h3>2 · El vaso</h3><div class="opts" id="vasos"></div></div>
       <div class="vaso">
@@ -465,7 +583,7 @@ footer .word{font-family:"Alfa Slab One";color:#fff;font-size:20px}
     <span class="eyebrow" style="color:var(--talavera)">menú infantil</span>
     <h2 class="h2">Para los peques del puerto.</h2>
     <p class="sub">Crujientes, sin espinas y con papas. Para que toda la familia coma a gusto.</p>
-    <div class="kids" id="kids"></div>
+    <div class="kids rv" id="kids"></div>
     <div class="incluye">🍟 Nuggets y dedos van con <b>papas a la francesa, pepino y zanahoria</b>. 🧃 Agrega agua de sabor o jugo por <b>$20</b>.</div>
   </div>
 </section>
@@ -475,7 +593,7 @@ footer .word{font-family:"Alfa Slab One";color:#fff;font-size:20px}
   <div class="wrap">
     <span class="eyebrow" style="color:var(--lima)">visítanos</span>
     <h2 class="h2">Te esperamos con la mesa puesta.</h2>
-    <div class="vgrid">
+    <div class="vgrid rv">
       <div class="vcard"><h3>Dónde</h3><p>[Calle y número], [Colonia], Puebla <span class="porconf">POR CONFIRMAR</span></p><a class="pill" style="margin-top:14px;background:#fff;color:var(--navy)" href="https://www.google.com/maps/search/?api=1&query=Aguachil%C3%ADn%20Marisquer%C3%ADa%20Mexicana%20Puebla" target="_blank" rel="noopener">Cómo llegar →</a></div>
       <div class="vcard"><h3>Horario</h3><p>[Días y horas] <span class="porconf">POR CONFIRMAR</span></p><p style="font-size:15px;opacity:.75;margin-top:8px">Las pescadillas salen solo en fin de semana.</p></div>
       <div class="vcard"><h3>Pedidos</h3><p>Arma tu comanda aquí y mándala por WhatsApp.</p><a class="pill wa js-wa" style="margin-top:14px" href="#" data-msg="Hola, vengo de la página de Aguachilín. ¿Me pasan su ubicación?">Escribir por WhatsApp</a></div>
@@ -487,7 +605,7 @@ footer .word{font-family:"Alfa Slab One";color:#fff;font-size:20px}
 <footer>
   <div class="wrap">
     <div><span class="word">AGUACH<i style="font-style:normal;color:#E1352B">i</i>LIN</span><br>Marisquería Mexicana · Puebla · ¡Aquí sí pica sabroso!</div>
-    <div>Precios en pesos mexicanos, sujetos a cambio.<br>Página hecha en Puebla.</div>
+    <div>Precios en pesos mexicanos, sujetos a cambio.<br>Fotos de muestra: Carlos Dávila Cepeda, Daniel Arriola, Silvia Trigo, Sheri Silver, Alimentos Fotogénicos y Carlos Gomezcésar en Unsplash.</div>
   </div>
 </footer>
 
@@ -661,6 +779,11 @@ $('#mandar').onclick=e=>{
   e.currentTarget.href=wa(msg); e.currentTarget.target='_blank';
 };
 let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),1400)}
+
+// ---- carrusel y animaciones ----
+document.querySelectorAll('.fl').forEach(b=>b.onclick=()=>{const c=$('#carrusel');c.scrollBy({left:(+b.dataset.d)*(c.querySelector('.fcard').offsetWidth+16),behavior:'smooth'})});
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>rv.observe(el));
 pinta();
 </script>
 </body>
