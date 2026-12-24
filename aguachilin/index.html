@@ -297,6 +297,13 @@ html,main>section{overflow-x:clip}main>section.arma{overflow:visible}
 .cc{height:440px}.cc svg{height:72%}
 }
 .bol svg.tt{width:46px;transition:none}
+@media(min-width:861px){
+.hero h1{font-size:clamp(84px,min(12.4vw,25svh),220px)}
+.hero .foto img{object-position:100% 40%}
+.hero .foto{left:26%;right:0}
+.hero .som{background:linear-gradient(90deg,var(--deep) 27%,color-mix(in srgb,var(--deep) 78%,transparent) 44%,transparent 68%),linear-gradient(0deg,var(--deep),transparent 34%),linear-gradient(180deg,color-mix(in srgb,var(--deep) 80%,transparent),transparent 18%)}
+}
+@media(max-width:860px){.hero .foto{bottom:30%}.hero .foto img{object-position:62% 50%}.hero .som{background:linear-gradient(0deg,var(--deep) 31%,color-mix(in srgb,var(--deep) 80%,transparent) 44%,transparent 66%),linear-gradient(180deg,color-mix(in srgb,var(--deep) 80%,transparent),transparent 16%)}}
 .marca .iso,.marca .pal,.pasos{fill:currentColor}
 </style>
 </head>
@@ -549,7 +556,7 @@ function agrega(id,s,btn){s=s||null;const k=id+(s?':'+s:''),l=cmd.find(x=>x.k===
 function vuela(b,s){if(QUIETO)return;const r=b.getBoundingClientRect(),e=document.createElementNS('http://www.w3.org/2000/svg','svg'),x=lim(r.left+r.width/2,30,innerWidth-30)-32,y=lim(r.top+r.height/2,40,innerHeight-40)-32,X=innerWidth/2-Math.min(innerWidth-24,520)/2+4,Y=innerHeight-76;
  e.setAttribute('class','vol');e.setAttribute('viewBox','-64 -64 128 128');e.innerHTML=`${s?`<circle r="60" fill="${S[s].c}"/>`:'<circle r="60" fill="#fffaf0"/>'}${camaron(...COC)}`;document.body.append(e);
  e.animate([{transform:`translate(${x}px,${y}px) scale(.2)`},{transform:`translate(${x+(X-x)*.25}px,${Math.min(y,Y)-120}px) rotate(-120deg) scale(1.15)`,offset:.35,easing:'cubic-bezier(.5,0,.8,.5)'},{transform:`translate(${X}px,${Y}px) rotate(-420deg) scale(.4)`}],{duration:760,easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish=()=>{e.remove();$('#ver').animate([{transform:'none'},{transform:'scale(1.04,.88)'},{transform:'scale(.98,1.08)'},{transform:'none'}],{duration:380})}}
-function pinta(){cmd=cmd.filter(l=>l.q>0);guarda('aguachilin-cmd',JSON.stringify(cmd));const n=cmd.reduce((a,l)=>a+l.q,0),T=total();$('#n').textContent=n;$('#tot2').textContent=mon(T);$('#barra').classList.toggle('on',n>0);fab();
+function pinta(){cmd=cmd.filter(l=>l.q>0);guarda('aguachilin-cmd',JSON.stringify(cmd));const n=cmd.reduce((a,l)=>a+l.q,0),T=total();$('#n').textContent=n;$('#tot2').textContent=mon(T);fab();
  cancelAnimationFrame(af);const v0=vt,t0=performance.now(),g=t=>{const k=QUIETO?1:lim((t-t0)/600,0,1);vt=v0+(T-v0)*suave(k);$('#tot').textContent=mon(vt);if(k<1)af=requestAnimationFrame(g)};g(t0);
  $('#pt').hidden=!n;$('#lns').innerHTML=n?cmd.map((l,i)=>`<div class="ln"><div>${ALL[l.id].n}${l.s?`<small>Salsa ${{verde:'verde',negro:'negra',rojo:'roja'}[l.s]}</small>`:''}</div><button data-i="${i}" data-q="-1" aria-label="Quitar ${ALL[l.id].n}">−</button><b class="q">${l.q}</b><button data-i="${i}" data-q="1" aria-label="Agregar otro ${ALL[l.id].n}">+</button><span class="im">${mon(ALL[l.id].p*l.q)}</span></div>`).join(''):'<p style="padding:34px 0;text-align:center">Todavía no hay nada.<br>Agrega algo de la carta.</p>'}
 $('#lns').onclick=e=>{const b=e.target.closest('[data-i]');if(b){cmd[b.dataset.i].q+=+b.dataset.q;pinta()}};
@@ -557,7 +564,7 @@ let antes;function abre(o){const t=$('#tk');t.inert=!o;t.classList.toggle('on',o
 $$('[data-ver]').forEach(b=>b.onclick=()=>abre(true));$('#x').onclick=$('#velo').onclick=()=>abre(false);addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#tk').inert)abre(false)});
 $$('.mo button').forEach(b=>b.onclick=()=>{modo=b.dataset.m;$$('.mo button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 $('#mandar').onclick=e=>{const nm=$('#nombre').value.trim(),nt=$('#nota').value.trim();e.currentTarget.href=wa(`Hola, vengo de la página de Aguachilín.\n\nMi comanda (${modo}):\n${cmd.map(l=>`• ${l.q} × ${ALL[l.id].n}${l.s?` (salsa ${{verde:'verde',negro:'negra',rojo:'roja'}[l.s]})`:''}: ${mon(ALL[l.id].p*l.q)}`).join('\n')}\n\nTotal: ${mon(total())}${nm?`\nA nombre de: ${nm}`:''}${nt?`\nNota: ${nt}`:''}`)};
-function fab(){$('#fab').classList.toggle('no',cmd.length>0||scrollY<innerHeight*.7||!!V.get($('#menu'))||!!V.get($('.peq')))}
+function fab(){$('#barra').classList.toggle('on',cmd.length>0&&scrollY>innerHeight*.45);$('#fab').classList.toggle('no',cmd.length>0||scrollY<innerHeight*.7||!!V.get($('#menu'))||!!V.get($('.peq')))}
 
 /* ---- un solo reloj para todo; cada pieza corre solo si se ve ---- */
 $$('.firma path').forEach((p,i)=>p.style.setProperty('--k',110+i*16));
