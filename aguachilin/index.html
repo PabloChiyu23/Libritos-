@@ -306,6 +306,34 @@ html,main>section{overflow-x:clip}main>section.arma{overflow:visible}
 @media(max-width:860px){.hero .foto{bottom:30%}.hero .foto img{object-position:62% 50%}.hero .som{background:linear-gradient(0deg,var(--deep) 31%,color-mix(in srgb,var(--deep) 80%,transparent) 44%,transparent 66%),linear-gradient(180deg,color-mix(in srgb,var(--deep) 80%,transparent),transparent 16%)}}
 #ola .iso{position:absolute;inset:0;margin:auto;width:min(44vw,240px);height:auto;fill:#fffaf0;opacity:0}#ola .iso .ch{fill:#fffaf0}
 #ola.viaje .iso{opacity:1;animation:tiembla .5s .45s linear 2}
+/* platillos recortados */
+[data-salsa=verde] .hero .p-negro,[data-salsa=verde] .real .p-negro,body:not([data-salsa=verde]) .hero .p-verde,body:not([data-salsa=verde]) .real .p-verde{display:none}
+.hero .foto,.hero .foto img{inset:auto;object-fit:fill}
+.hero .foto{position:absolute;aspect-ratio:1.64}
+.hero .foto img{height:auto;position:absolute;left:0;top:0;filter:drop-shadow(0 34px 26px rgba(0,0,0,.42));animation:cae 1.25s .1s var(--ease) both}
+@keyframes cae{from{opacity:0;transform:translateY(-60%) rotate(-38deg) scale(.5)}35%{opacity:1}}
+.flota{position:absolute;inset:0;will-change:transform}
+.mancha{position:absolute;left:4%;width:92%;top:50%;height:auto;aspect-ratio:1;transform:translateY(-50%);fill:var(--salsa);overflow:visible}
+.hero .pie{position:relative}
+@media(min-width:861px){
+.hero .foto{left:auto;right:-4vw;bottom:auto;top:max(76px,calc(44svh - 19vw));width:min(60vw,112svh)}
+.hero h1{font-size:clamp(84px,min(12.6vw,21.5svh),230px)}.hero h1 .pica{display:block}
+}
+@media(max-width:860px){.hero .foto{bottom:auto;top:max(74px,calc(29svh - 41vw));width:134vw;left:-17vw}}
+.mesa{position:relative;width:100%;height:min(88svh,760px)}.mesa .plato{height:100%}
+.real{position:absolute;inset:0;display:grid;place-items:center;opacity:0;z-index:2;pointer-events:none}
+.real img{width:112%;max-width:none;height:auto;filter:drop-shadow(0 30px 24px rgba(0,0,0,.4))}
+@media(max-width:860px){.mesa{height:100%}.real img{width:122%}}
+.fc,.fc:first-child{flex:0 0 min(82vw,520px);height:min(74svh,620px)}
+.fc:after{display:none}
+.fc>img{left:-7%;width:114%;height:auto;top:7%;object-fit:fill;filter:drop-shadow(0 22px 18px rgba(0,0,0,.32))}
+.fc.c-coctel>img{width:74%;left:13%;top:4%}
+.fc>img{transition:scale .7s var(--ease),rotate .7s var(--ease)}@media(hover:hover){.fc:hover>img{scale:1.07;rotate:-3deg}}
+.c-verde{background:#b4e04f;color:#10240f}.c-tacos{background:#c9291f}.c-coctel{background:#1E4FA8}.c-negro{background:#ffcf3d;color:#23130a}
+.fc .f b{color:inherit}.c-verde .b,.c-negro .b{background:var(--ink);color:var(--cream)}.c-tacos .b,.c-coctel .b{background:var(--cream);color:var(--ink)}
+.c-tacos .b:before,.c-coctel .b:before{background:#ffcf3d}
+@media(min-width:861px){.mancha{left:12%;width:78%;top:57%}}
+@media(min-width:861px){.fc>img{width:104%;left:-2%;top:5%}.fc.c-tacos>img{width:96%;left:2%;top:4%}.fc.c-coctel>img{width:58%;left:21%;top:3%}}
 .marca .iso,.marca .pal,.pasos{fill:currentColor}
 </style>
 </head>
@@ -323,7 +351,7 @@ html,main>section{overflow-x:clip}main>section.arma{overflow:visible}
 
 <main id="inicio">
 <section class="hero">
-  <div class="foto" data-par=".18"><img src="https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=1600&amp;q=70&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=900&amp;q=70&amp;auto=format&amp;fit=crop 900w, https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=1600&amp;q=70&amp;auto=format&amp;fit=crop 1600w, https://images.unsplash.com/photo-1595531507616-1f5347ee003b?w=2200&amp;q=70&amp;auto=format&amp;fit=crop 2200w" sizes="100vw" alt="Aguachile de camarón con pepino y cebolla morada" decoding="async" fetchpriority="high"></div><div class="som"></div>
+  <div class="foto"><svg class="mancha" viewBox="-300 -300 600 600" aria-hidden="true"><path id="mancha"/></svg><div class="flota"><img class="p-verde" src="img/verde.webp" srcset="img/verde-m.webp 680w, img/verde.webp 1109w" sizes="(max-width:860px) 130vw, 62vw" width="1109" height="678" alt="Aguachile verde con camarones, pepino y cebolla morada" decoding="async" draggable="false" fetchpriority="high"><img class="p-negro" src="img/negro.webp" srcset="img/negro-m.webp 680w, img/negro.webp 959w" sizes="(max-width:860px) 130vw, 62vw" width="959" height="575" alt="Aguachile en salsa oscura con pepino y cebolla morada" decoding="async" draggable="false" fetchpriority="low"></div></div>
   <div class="w">
     <h1 aria-label="Aquí sí pica sabroso"><span aria-hidden="true">Aquí sí <i class="pica" style="font-style:normal">pica</i></span><span aria-hidden="true">sabroso</span></h1>
     <div class="pie">
@@ -345,14 +373,13 @@ html,main>section{overflow-x:clip}main>section.arma{overflow:visible}
     <div><h3>Pepino y cebolla</h3><p>Lo fresco y lo crujiente, para que aguante el picor.</p></div>
     <div><h3>Listo. ¿De qué color?</h3><div class="sal3" role="group" aria-label="Escoge tu salsa"></div><button class="b" id="pidePico"></button></div>
   </div>
-  <svg class="plato" id="plato" viewBox="-310 -310 620 620" role="img" aria-label="Un plato de aguachile armándose paso a paso"></svg>
+  <div class="mesa"><div class="real" id="real" aria-hidden="true"><img class="p-verde" src="img/verde.webp" srcset="img/verde-m.webp 680w, img/verde.webp 1109w" sizes="60vw" width="1109" height="678" alt="" decoding="async" draggable="false" ><img class="p-negro" src="img/negro.webp" srcset="img/negro-m.webp 680w, img/negro.webp 959w" sizes="60vw" width="959" height="575" alt="" decoding="async" draggable="false" ></div><svg class="plato" id="plato" viewBox="-310 -310 620 620" role="img" aria-label="Un plato de aguachile armándose paso a paso"></svg></div>
 </div></div></section>
 
 <section class="fav" id="favoritos">
   <svg class="onda" style="bottom:auto;top:-1px;transform:none;fill:var(--deep);animation-name:ondaI"><use href="#onda" transform="scale(1 -1) translate(0 -70)"/></svg>
   <div class="w cab"><h2 class="apa">Para abrir boca</h2><div class="fls"><button class="fl" data-d="-1" aria-label="Anterior">←</button><button class="fl" data-d="1" aria-label="Siguiente">→</button></div></div>
-  <div class="car" id="car" tabindex="0" role="region" aria-label="Platillos para abrir boca"><article class="fc"><img src="https://images.unsplash.com/photo-1611250188496-e966043a0629?w=1000&amp;q=70&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/photo-1611250188496-e966043a0629?w=640&amp;q=70&amp;auto=format&amp;fit=crop 640w, https://images.unsplash.com/photo-1611250188496-e966043a0629?w=1000&amp;q=70&amp;auto=format&amp;fit=crop 1000w, https://images.unsplash.com/photo-1611250188496-e966043a0629?w=1400&amp;q=70&amp;auto=format&amp;fit=crop 1400w" sizes="(max-width:860px) 105vw, 780px" alt="Tacos de camarón" decoding="async" loading="lazy" draggable="false"><div><h3>Tacos gobernador</h3><p>Tortilla dorada con camarón y queso gratinado. Tres piezas.</p><div class="f"><b>$200</b><button class="b" data-id="gober">Agregar</button></div></div></article><article class="fc"><img src="https://images.unsplash.com/photo-1533658266890-8bd362930725?w=1000&amp;q=70&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/photo-1533658266890-8bd362930725?w=640&amp;q=70&amp;auto=format&amp;fit=crop 640w, https://images.unsplash.com/photo-1533658266890-8bd362930725?w=1000&amp;q=70&amp;auto=format&amp;fit=crop 1000w, https://images.unsplash.com/photo-1533658266890-8bd362930725?w=1400&amp;q=70&amp;auto=format&amp;fit=crop 1400w" sizes="(max-width:860px) 105vw, 780px" alt="Ceviche de pescado con cebolla morada" decoding="async" loading="lazy" draggable="false"><div><h3>Ceviche de pescado</h3><p>Curado en limón y salseado a tu gusto.</p><div class="f"><b>$180</b><button class="b" data-id="ce-pescado" data-s="verde">Agregar</button></div></div></article><article class="fc"><img src="https://images.unsplash.com/photo-1691201659377-978b28daa417?w=1000&amp;q=70&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/photo-1691201659377-978b28daa417?w=640&amp;q=70&amp;auto=format&amp;fit=crop 640w, https://images.unsplash.com/photo-1691201659377-978b28daa417?w=1000&amp;q=70&amp;auto=format&amp;fit=crop 1000w, https://images.unsplash.com/photo-1691201659377-978b28daa417?w=1400&amp;q=70&amp;auto=format&amp;fit=crop 1400w" sizes="(max-width:860px) 105vw, 780px" alt="Camarones con salsa y limón" decoding="async" loading="lazy" draggable="false"><div><h3>Cóctel de camarón</h3><p>También mixto, con pulpo, por $250.</p><div class="f"><b>$200</b><button class="b" data-id="coctel">Agregar</button></div></div></article><article class="fc"><img src="https://images.unsplash.com/photo-1726514736662-39440f265356?w=1000&amp;q=70&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/photo-1726514736662-39440f265356?w=640&amp;q=70&amp;auto=format&amp;fit=crop 640w, https://images.unsplash.com/photo-1726514736662-39440f265356?w=1000&amp;q=70&amp;auto=format&amp;fit=crop 1000w, https://images.unsplash.com/photo-1726514736662-39440f265356?w=1400&amp;q=70&amp;auto=format&amp;fit=crop 1400w" sizes="(max-width:860px) 105vw, 780px" alt="Michelada con camarón en tarro escarchado" decoding="async" loading="lazy" draggable="false"><div><h3>Chela preparada</h3><p>Tu cerveza con vaso chelado, salsas negras o clamato.</p><div class="f"><b>desde $70</b><a class="b" href="#chela">Armarla</a></div></div></article></div>
-  <div class="w"><p class="nota">Fotos de muestra mientras llegan las del restaurante.</p></div>
+  <div class="car" id="car" tabindex="0" role="region" aria-label="Platillos para abrir boca"><article class="fc c-verde"><img class="p-verde" src="img/verde.webp" srcset="img/verde-m.webp 680w, img/verde.webp 1109w" sizes="(max-width:860px) 85vw, 640px" width="1109" height="678" alt="Aguachile verde con camarones, pepino y cebolla morada" decoding="async" draggable="false" loading="lazy"><div><h3>Aguachile verde</h3><p>De camarón, curtido o cocido. Mixto, con pescado y pulpo, por $270.</p><div class="f"><b>$230</b><button class="b" data-id="ag-curtido" data-s="verde">Agregar</button></div></div></article><article class="fc c-tacos"><img class="p-tacos" src="img/tacos.webp" srcset="img/tacos-m.webp 680w, img/tacos.webp 1184w" sizes="(max-width:860px) 85vw, 640px" width="1184" height="800" alt="Tacos gobernador en tabla y un plato de pescadillas" decoding="async" draggable="false" loading="lazy"><div><h3>Tacos gobernador</h3><p>Tortilla dorada con camarón y queso gratinado. Tres piezas.</p><div class="f"><b>$200</b><button class="b" data-id="gober">Agregar</button></div></div></article><article class="fc c-coctel"><img class="p-coctel" src="img/coctel.webp" srcset="img/coctel-m.webp 680w, img/coctel.webp 886w" sizes="(max-width:860px) 85vw, 640px" width="886" height="1032" alt="Dos copas de cóctel de camarón con aguacate" decoding="async" draggable="false" loading="lazy"><div><h3>Cóctel de camarón</h3><p>También mixto, con pulpo, por $250.</p><div class="f"><b>$200</b><button class="b" data-id="coctel">Agregar</button></div></div></article><article class="fc c-negro"><img class="p-negro" src="img/negro.webp" srcset="img/negro-m.webp 680w, img/negro.webp 959w" sizes="(max-width:860px) 85vw, 640px" width="959" height="575" alt="Aguachile en salsa oscura con pepino y cebolla morada" decoding="async" draggable="false" loading="lazy"><div><h3>Aguachile negro</h3><p>Con salsas negras, pepino y cebolla morada.</p><div class="f"><b>$230</b><button class="b" data-id="ag-curtido" data-s="negro">Agregar</button></div></div></article></div>
 </section>
 
 <section class="carta" id="menu"><div class="w">
@@ -407,7 +434,7 @@ html,main>section{overflow-x:clip}main>section.arma{overflow:visible}
     <div><h3>Pedidos</h3><p>Arma tu comanda y mándala, o escríbenos.</p><a class="b js-wa" data-msg="Hola, vengo de la página de Aguachilín. ¿Me pasan su ubicación?" href="#">WhatsApp</a></div>
   </div>
   <div class="firma" id="firma"><svg class="pal2" viewBox="0 -2 678.4 76" role="img" aria-label="Aguachilín"><path d="M-0.9 72 30.3 2H46.3L77.6 72H60.6L35 10.2H41.4L15.7 72ZM14.7 57 19 44.7H55L59.4 57Z"/><path d="M119.9 73.2Q111.6 73.2 104.7 70.6Q97.7 67.9 92.6 63Q87.4 58.1 84.6 51.5Q81.7 44.9 81.7 37Q81.7 29.1 84.6 22.5Q87.4 15.9 92.6 11Q97.8 6.1 104.8 3.4Q111.8 0.8 120.2 0.8Q129.5 0.8 137 3.9Q144.4 7 149.5 12.9L139.1 22.5Q135.3 18.5 130.8 16.5Q126.3 14.6 121 14.6Q115.9 14.6 111.7 16.2Q107.5 17.8 104.5 20.8Q101.4 23.8 99.8 27.9Q98.1 32 98.1 37Q98.1 41.9 99.8 46Q101.4 50.1 104.5 53.1Q107.5 56.2 111.7 57.8Q115.8 59.4 120.8 59.4Q125.6 59.4 130.2 57.8Q134.7 56.3 139 52.6L148.2 64.3Q142.5 68.6 134.9 70.9Q127.4 73.2 119.9 73.2ZM148.2 64.3 133.4 62.2V35.9H148.2Z"/><path d="M195.5 73.2Q180.6 73.2 172.2 64.9Q163.8 56.6 163.8 41.2V2H180V40.6Q180 50.6 184.1 55Q188.2 59.4 195.6 59.4Q203 59.4 207.1 55Q211.2 50.6 211.2 40.6V2H227.2V41.2Q227.2 56.6 218.8 64.9Q210.4 73.2 195.5 73.2Z"/><path d="M235.2 72 266.4 2H282.4L313.7 72H296.7L271.1 10.2H277.5L251.8 72ZM250.8 57 255.1 44.7H291.1L295.5 57Z"/><path d="M355.7 73.2Q347.6 73.2 340.7 70.6Q333.7 67.9 328.6 63Q323.5 58.1 320.7 51.5Q317.8 44.9 317.8 37Q317.8 29.1 320.7 22.5Q323.5 15.9 328.7 11Q333.8 6.1 340.7 3.4Q347.6 0.8 355.8 0.8Q364.9 0.8 372.2 3.9Q379.6 7.1 384.6 13.2L374.2 22.8Q370.6 18.7 366.2 16.6Q361.8 14.6 356.6 14.6Q351.7 14.6 347.6 16.2Q343.5 17.8 340.5 20.8Q337.5 23.8 335.9 27.9Q334.2 32 334.2 37Q334.2 42 335.9 46.1Q337.5 50.2 340.5 53.2Q343.5 56.2 347.6 57.8Q351.7 59.4 356.6 59.4Q361.8 59.4 366.2 57.3Q370.6 55.3 374.2 51.1L384.6 60.7Q379.6 66.8 372.2 70Q364.9 73.2 355.7 73.2Z"/><path d="M443.8 72V2H460V72ZM395.8 72V2H412V72ZM410.8 43.3V29.6H445V43.3Z"/><path class=i d="M476.7 72V18.2H492.3V72ZM484.5 10.7Q480.2 10.7 477.5 8.2Q474.8 5.7 474.8 2Q474.8 -1.7 477.5 -4.2Q480.2 -6.7 484.5 -6.7Q488.8 -6.7 491.5 -4.4Q494.2 -2 494.2 1.7Q494.2 5.6 491.6 8.1Q488.9 10.7 484.5 10.7Z"/><path d="M509.1 72V2H525.3V58.8H560.4V72Z"/><path d="M570.7 72V2H586.9V72Z"/><path d="M604.7 72V2H618.1L659.4 52.4H652.9V2H668.9V72H655.6L614.2 21.6H620.7V72Z"/></svg></div>
-  <div class="cred"><span>Precios en pesos mexicanos, sujetos a cambio.</span><span>Fotos de muestra en Unsplash: Carlos Dávila Cepeda, Daniel Arriola, Silvia Trigo, Sheri Silver, Alimentos Fotogénicos y Carlos Gomezcésar.</span></div>
+  <div class="cred"><span>Precios en pesos mexicanos, sujetos a cambio.</span><span>Foto del mar: Carlos Gomezcésar, Unsplash.</span></div>
 </div></section>
 </main>
 
@@ -500,6 +527,7 @@ const suave=t=>1-Math.pow(1-t,3);let pas=0,pp=-1;
 function arma(p){const s=suave(lim((p-.44)/.15,0,1));$('#charco').dataset.r=s;if(p===pp)return;pp=p;
   $('#aro').setAttribute('transform',`rotate(${p*70})`);
   for(const z of PZ){const t=lim((p-z.a)/(z.b-z.a),0,1),e=suave(t);z.g.setAttribute('transform',`translate(${(z.x+z.fx*(1-e)).toFixed(1)} ${(z.y+z.fy*(1-e)).toFixed(1)}) rotate(${(z.rot+260*(1-e)).toFixed(1)}) scale(${(z.esc*(1+.7*(1-e))).toFixed(3)})`);z.g.style.display=t>0?'':'none'}
+  const q=suave(lim((p-.87)/.09,0,1)),R=$('#real');R.style.opacity=q;R.style.transform=`scale(${(.55+.45*q).toFixed(3)}) rotate(${((1-q)*-14).toFixed(1)}deg)`;plato.style.opacity=1-lim(q*1.5,0,1);plato.style.transform=`scale(${(1-.3*q).toFixed(3)},${(1-.55*q).toFixed(3)})`;
   const k=p<.07?0:p<.25?1:p<.43?2:p<.61?3:p<.86?4:5;if(k!==pas){pas=k;$$('#pasos>div').forEach((d,i)=>{d.className=i===k?'on':i<k?'fue':'';d.inert=i!==k})}}
 $$('#pasos>div').forEach((d,i)=>d.inert=i>0);
 $('#pidePico').onclick=e=>agrega('ag-curtido',salsa,e.currentTarget);
@@ -507,7 +535,7 @@ $('#pidePico').onclick=e=>agrega('ag-curtido',salsa,e.currentTarget);
 /* ---- imperdibles ---- */
 const car=$('#car');$$('.fl').forEach(b=>b.onclick=()=>car.scrollBy({left:b.dataset.d*car.clientWidth*.6,behavior:'smooth'}));
 {let x0=null,s0,mv;car.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.target.closest('button,a')){x0=e.clientX;s0=car.scrollLeft;car.setPointerCapture(e.pointerId)}});car.addEventListener('pointermove',e=>{if(x0!==null){car.classList.add('dr');car.scrollLeft=s0-(e.clientX-x0)*1.3}});['pointerup','pointercancel'].forEach(t=>car.addEventListener(t,()=>{x0=null;car.classList.remove('dr')}))}
-const fcs=$$('.fc'),parCar=()=>{const v=innerWidth;for(const f of fcs){const r=f.getBoundingClientRect();if(r.right>0&&r.left<v)f.firstElementChild.style.transform=`translateX(${(((r.left+r.width/2)/v-.5)*-9).toFixed(2)}%)`}};
+const fcs=$$('.fc'),parCar=()=>{const v=innerWidth;for(const f of fcs){const r=f.getBoundingClientRect();if(r.right>0&&r.left<v)f.firstElementChild.style.transform=`translateX(${(((r.left+r.width/2)/v-.5)*-14).toFixed(2)}%)`}};
 car.addEventListener('scroll',parCar,{passive:true});
 
 /* ---- carta ---- */
@@ -578,9 +606,10 @@ function fab(){$('#barra').classList.toggle('on',cmd.length>0&&scrollY>innerHeig
 $$('.firma path').forEach((p,i)=>p.style.setProperty('--k',110+i*16));
 const V=new Map(),vis=new IntersectionObserver(es=>(es.forEach(e=>{V.set(e.target,e.isIntersecting)}),fab()),{rootMargin:'80px'}),ve=s=>{const e=$(s);vis.observe(e);return()=>V.get(e)};
 const vA=ve('.arma'),vC=ve('.cinta'),vH=ve('.hero'),vT=ve('.tosti'),vB=ve('#vaso'),vP=ve('.peq'),vV=ve('.vis'),vF=ve('#favoritos'),vM=ve('#menu');
+let mx=0,my=0,tx=0,ty=0;$('.hero').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5}});
 let ys=scrollY,vel=0,cx=0,ta=0,pr=0;
 function reloj(ms){const t=ms/1000,dt=Math.min(.05,t-ta);ta=t;const y=scrollY,dy=y-ys;ys=y;vel+=(dy-vel)*.12;const H=innerHeight;
- if(vH())$('.foto').style.transform=`translate3d(0,${(y*.24).toFixed(1)}px,0)`;
+ if(vH()){$('.foto').style.transform=`translate3d(0,${(y*.2).toFixed(1)}px,0)`;$('#mancha').setAttribute('d',blob(262,13,t*.8));mx+=(tx-mx)*.06;my+=(ty-my)*.06;$('.flota').style.transform=`translate(${(mx*-22).toFixed(1)}px,${(my*-14+Math.sin(t*1.1)*9).toFixed(1)}px) rotate(${(Math.sin(t*.7)*1.3+mx*2+Math.min(y,900)*.012).toFixed(2)}deg)`}
  if(vC()){const c=$('#cinta'),m=c.scrollWidth/4;cx=(cx-(70*dt+vel*.9))%m;if(cx>0)cx-=m;c.style.transform=`translate3d(${cx.toFixed(1)}px,0,0) skewX(${lim(-vel*.35,-16,16).toFixed(1)}deg)`}
  if(vA()){const r=$('.arma').getBoundingClientRect(),q=lim(-r.top/(r.height-H),0,1);pr+=(q-pr)*Math.min(1,dt*9);if(Math.abs(q-pr)<.0005)pr=q;arma(pr);const s=+$('#charco').dataset.r;$('#charco').setAttribute('d',s>.01?blob(196*s,6*(1-s)+2.200,t*1.5):'');$('#brillo').setAttribute('d',s>.01?blob(150*s,5,t*1.1+2):'')}
  if(vF()&&Math.abs(dy)>0)parCar();
@@ -590,7 +619,7 @@ function reloj(ms){const t=ms/1000,dt=Math.min(.05,t-ta);ta=t;const y=scrollY,dy
  if(vV()){const r=$('.vis').getBoundingClientRect();$('.mar').style.transform=`translate3d(0,${(lim(r.top/H,-1,1)*-5).toFixed(2)}%,0)`;const f=$('#firma').getBoundingClientRect();$('#firma').style.setProperty('--p',lim((H-f.top)/(f.height+90),0,1).toFixed(3))}
  if(dy){$('#top').classList.toggle('s',y>H*.75);fab()}
  requestAnimationFrame(reloj)}
-if(QUIETO){$('.arma').style.height='auto';arma(1);$('#charco').setAttribute('d',blob(196,2,0));nv=nm;vaso(0);PC.forEach(p=>p.s*=1);peces(0,.01);addEventListener('scroll',()=>{$('#top').classList.toggle('s',scrollY>innerHeight*.75);fab();espia()},{passive:true})}else requestAnimationFrame(reloj);
+if(QUIETO){$('#mancha').setAttribute('d',blob(262,13,1));$('.arma').style.height='auto';arma(1);$('#charco').setAttribute('d',blob(196,2,0));nv=nm;vaso(0);PC.forEach(p=>p.s*=1);peces(0,.01);addEventListener('scroll',()=>{$('#top').classList.toggle('s',scrollY>innerHeight*.75);fab();espia()},{passive:true})}else requestAnimationFrame(reloj);
 const ap=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ap.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});$$('.apa').forEach(e=>ap.observe(e));
 pon(salsa);pinta();parCar();document.fonts.ready.then(()=>{tAct=0;tab('aguachiles')});addEventListener('resize',()=>{const a=tAct;tAct=0;tab(a);parCar()});
 $('#top').classList.toggle('s',scrollY>innerHeight*.75);
